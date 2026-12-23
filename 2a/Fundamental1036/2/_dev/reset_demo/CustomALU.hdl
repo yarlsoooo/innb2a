@@ -1,0 +1,202 @@
+// ============================================================================
+// CustomALU.hdl
+// COMP1036 课程作业 2026-2027 - 项目 1（三输入算术 / 比较单元）
+// 学生：<填入学号和姓名>
+//
+// 功能：根据 5 位操作码 op，对三个有符号 16 位数 x、y、z 做选择、加减、
+//       比较、求最值、求中值、动态钳位或饱和运算，结果放到 out。
+//
+//   输入 x[16], y[16], z[16] : 有符号 16 位操作数
+//   输入 op[5]               : 5 位操作选择码
+//   输出 out[16]             : 有符号 16 位结果
+//   输出 overflow            : 精确有符号溢出 / 饱和标志
+//
+// 设计总览
+// --------
+// 1. 精确算术：有符号溢出必须看“精确的数学结果”，不能只看半路的 16 位和。
+//    所以每个操作数都先符号扩展到 18 位（第 17、16 位 = 第 15 位），
+//    再用 Add18（18 位行波进位加法器）求和。三个数相加的最大幅值是
+//    3 × 32768 = 98304，18 位一定装得下。判断 16 位装不装得下：看精确和
+//    的高三位（第 17、16、15 位）是否全相等——全相等就装得下，否则溢出。
+//    两输入、三输入模式共用这一条统一规则（详见 Ovf18.hdl）。
+// 2. 减法：-v 记作 (~v) + 1，所以 Add18 用取反后的 b 端，并把 ci 置 1。
+// 3. 排序/比较：有符号比较和相等判断都交给 Cmp16（内置 ALU + 符号规则，
+//    ALU 本身就会给出 zr 和 ng 标志）。min / max 用比较结果驱动 Mux16；
+//    中值 median 用 (x + y + z) - min - max，在 16 位模运算下算；
+//    动态钳位则用两级串联的 Mux16 实现。
+// 4. 饱和：三个饱和模式复用精确的三输入和；一旦超出范围就换成
+//    0x7FFF / 0x8000；只有真的发生替换时，overflow 才置 1。
+// 5. 操作码译码：32 个候选结果全部并行算好，再用三级 mux 树选一个：
+//       8 × Mux4Way16 (op[1:0]) -> 2 × Mux4Way16 (op[3:2]) -> 1 × Mux16 (op[4])
+//    overflow 标志用同一套 op 编码、但只有 1 位的 mux 树来选择。
+//    保留操作码（11000..11111）两个输出都选常数 0。
+//
+// 阅读提示：文件里所有“候选”信号都只是中间值，真正送到 out 的只有一个，
+//           由文件末尾的三级 mux 树按 op 选出。想改某个 op 时，通常只需
+//           改它对应的候选信号，或者改它在 mux 树里接的位置。
+//           （每个 op 对应哪个候选，见 CustomALU-实现讲解.md 第 3.2 节）
+// ============================================================================
+
+CHIP CustomALU {
+    IN x[16], y[16], z[16], op[5];
+    OUT out[16], overflow;
+
+    PARTS:
+    // ------------------------------------------------------------------
+    // 常量：max = 0x7FFF（32767）、min = 0x8000（-32768）、one = 0x0001
+    // ------------------------------------------------------------------
+    // 0x7FFF 不能直接写数字，只能一位一位拼（封装在 Const16 里）；min16 和
+    // one16 偷懒用内置芯片：min16 = ~max16，one16 = 0 + 1。
+    Const16(max=max16);
+    Not16(in=max16, out=min16);
+    Inc16(in=false, out=one16);
+
+    // ------------------------------------------------------------------
+    // 精确的 18 位加法（16 位的 Add16 会丢掉最高位进位，不够用）。
+    // 把 18 位的操作数记成 (V17, V16, V15..V0) = (符号位, 符号位, 原 16 位)；
+    // 取负就是 (~v, ~sign, ~sign)，再把进位输入 ci 置 1。
+    // ------------------------------------------------------------------
+    Not16(in=y, out=notY);
+    Not(in=y[15], out=notYsign);
+    Not16(in=z, out=notZ);
+    Not(in=z[15], out=notZsign);
+
+    // t1 = x + y（加法：ci=0）
+    Add18(a=x, aExt1=x[15], aExt2=x[15], b=y, bExt1=y[15], bExt2=y[15], ci=false,
+          s=t1, sExt1=t1E1, sExt2=t1E2);
+    // t2 = x - y（减法：b 取反，ci=1）
+    Add18(a=x, aExt1=x[15], aExt2=x[15], b=notY, bExt1=notYsign, bExt2=notYsign, ci=true,
+          s=t2, sExt1=t2E1, sExt2=t2E2);
+    // t3 = x + y + z：在 t1 的基础上 + z
+    Add18(a=t1, aExt1=t1E1, aExt2=t1E2, b=z, bExt1=z[15], bExt2=z[15], ci=false,
+          s=t3, sExt1=t3E1, sExt2=t3E2);
+    // t4 = x + y - z：在 t1 的基础上 - z
+    Add18(a=t1, aExt1=t1E1, aExt2=t1E2, b=notZ, bExt1=notZsign, bExt2=notZsign, ci=true,
+          s=t4, sExt1=t4E1, sExt2=t4E2);
+    // t5 = x - y + z：在 t2 的基础上 + z
+    Add18(a=t2, aExt1=t2E1, aExt2=t2E2, b=z, bExt1=z[15], bExt2=z[15], ci=false,
+          s=t5, sExt1=t5E1, sExt2=t5E2);
+    // t6 = x - y - z：在 t2 的基础上 - z
+    Add18(a=t2, aExt1=t2E1, aExt2=t2E2, b=notZ, bExt1=notZsign, bExt2=notZsign, ci=true,
+          s=t6, sExt1=t6E1, sExt2=t6E2);
+
+    // 每个精确和各自的溢出标志，以及饱和方向（pos=太大，neg=太小）
+    Ovf18(s=t1, sExt1=t1E1, sExt2=t1E2, ovf=ovf1, pos=pos1, neg=neg1);
+    Ovf18(s=t2, sExt1=t2E1, sExt2=t2E2, ovf=ovf2, pos=pos2, neg=neg2);
+    Ovf18(s=t3, sExt1=t3E1, sExt2=t3E2, ovf=ovf3, pos=pos3, neg=neg3);
+    Ovf18(s=t4, sExt1=t4E1, sExt2=t4E2, ovf=ovf4, pos=pos4, neg=neg4);
+    Ovf18(s=t5, sExt1=t5E1, sExt2=t5E2, ovf=ovf5, pos=pos5, neg=neg5);
+    Ovf18(s=t6, sExt1=t6E1, sExt2=t6E2, ovf=ovf6, pos=pos6, neg=neg6);
+
+    // ------------------------------------------------------------------
+    // 有符号比较：Cmp16 用内置 ALU 做 a-b，再按符号规则判断 less / eq
+    // ------------------------------------------------------------------
+    Cmp16(a=x, b=y, less=ltXY);
+    Cmp16(a=x, b=z, less=ltXZ);
+    Cmp16(a=y, b=z, less=ltYZ);
+    Cmp16(a=x, b=y, eq=eqXY);
+    Cmp16(a=x, b=z, eq=eqXZ);
+    Cmp16(a=y, b=z, eq=eqYZ);
+
+    // op 01001 / 01010：min(x,y) 和 max(x,y)
+    Mux16(a=y, b=x, sel=ltXY, out=minXY);
+    Mux16(a=x, b=y, sel=ltXY, out=maxXY);
+
+    // op 01011 / 01100：min(x,y,z) 和 max(x,y,z)
+    Cmp16(a=minXY, b=z, less=ltMinZ);
+    Mux16(a=z, b=minXY, sel=ltMinZ, out=minXYZ);
+    Cmp16(a=maxXY, b=z, less=ltMaxZ);
+    Mux16(a=maxXY, b=z, sel=ltMaxZ, out=maxXYZ);
+
+    // op 01101：中值 = x + y + z - min - max。用 16 位模运算就够，
+    // 因为中值本身就是三个输入之一，一定落在 16 位范围内。
+    Not16(in=minXYZ, out=notMinXYZ);
+    Inc16(in=notMinXYZ, out=minusMinXYZ);
+    Not16(in=maxXYZ, out=notMaxXYZ);
+    Inc16(in=notMaxXYZ, out=minusMaxXYZ);
+    Add16(a=t3, b=minusMinXYZ, out=median1);
+    Add16(a=median1, b=minusMaxXYZ, out=median);
+
+    // op 10100：把 x 夹到 [min(y,z), max(y,z)] 区间里（y、z 谁大谁小都行）
+    Mux16(a=z, b=y, sel=ltYZ, out=lowYZ);
+    Mux16(a=y, b=z, sel=ltYZ, out=highYZ);
+    Cmp16(a=x, b=lowYZ, less=ltXLow);
+    Cmp16(a=highYZ, b=x, less=ltHighX);
+    Mux16(a=x, b=lowYZ, sel=ltXLow, out=clampedLow);
+    Mux16(a=clampedLow, b=highYZ, sel=ltHighX, out=clamped);
+
+    // op 01110..10011：比较结果要输出成 16 位的 0 或 1（不是 1 位布尔）
+    Mux16(a=false, b=one16, sel=ltXY, out=resultLTXY);
+    Mux16(a=false, b=one16, sel=eqXY, out=resultEQXY);
+    Mux16(a=false, b=one16, sel=ltXZ, out=resultLTXZ);
+    Mux16(a=false, b=one16, sel=eqXZ, out=resultEQXZ);
+    Mux16(a=false, b=one16, sel=ltYZ, out=resultLTYZ);
+    Mux16(a=false, b=one16, sel=eqYZ, out=resultEQYZ);
+
+    // ------------------------------------------------------------------
+    // op 10101..10111：三输入饱和运算
+    //   r > 32767 输出 0x7FFF；r < -32768 输出 0x8000；其余原样输出
+    // ------------------------------------------------------------------
+    Mux16(a=t3, b=max16, sel=pos3, out=satXYZPos);
+    Mux16(a=satXYZPos, b=min16, sel=neg3, out=satXYZ);
+    Mux16(a=t4, b=max16, sel=pos4, out=satXYmZPos);
+    Mux16(a=satXYmZPos, b=min16, sel=neg4, out=satXYmZ);
+    Mux16(a=t5, b=max16, sel=pos5, out=satXmYZPos);
+    Mux16(a=satXmYZPos, b=min16, sel=neg5, out=satXmYZ);
+
+    // ==================================================================
+    // 结果选择器：每个 op 一个候选，用三级 mux 树选出唯一一个
+    // 第一级按 op[1:0]（组内槽位），第二级按 op[3:2]（组号），第三级按 op[4]
+    // ==================================================================
+    // 第 0 组：op 00000..00011（选 x、选 y、选 z、x+y）
+    Mux4Way16(a=x, b=y, c=z, d=t1, sel=op[0..1], out=resultGroup0);
+    // 第 1 组：op 00100..00111（x-y、x+y+z、x+y-z、x-y+z）
+    Mux4Way16(a=t2, b=t3, c=t4, d=t5, sel=op[0..1], out=resultGroup1);
+    // 第 2 组：op 01000..01011（x-y-z、min(x,y)、max(x,y)、min(x,y,z)）
+    Mux4Way16(a=t6, b=minXY, c=maxXY, d=minXYZ, sel=op[0..1], out=resultGroup2);
+    // 第 3 组：op 01100..01111（max(x,y,z)、中值、x<y、x=y）
+    Mux4Way16(a=maxXYZ, b=median, c=resultLTXY, d=resultEQXY, sel=op[0..1], out=resultGroup3);
+    // 第 4 组：op 10000..10011（x<z、x=z、y<z、y=z）
+    Mux4Way16(a=resultLTXZ, b=resultEQXZ, c=resultLTYZ, d=resultEQYZ, sel=op[0..1], out=resultGroup4);
+    // 第 5 组：op 10100..10111（钳位、sat(x+y+z)、sat(x+y-z)、sat(x-y+z)）
+    Mux4Way16(a=clamped, b=satXYZ, c=satXYmZ, d=satXmYZ, sel=op[0..1], out=resultGroup5);
+    // 第 6、7 组：op 11000..11111 是保留码 → 结果 0
+    Mux4Way16(a=false, b=false, c=false, d=false, sel=op[0..1], out=resultGroup6);
+    Mux4Way16(a=false, b=false, c=false, d=false, sel=op[0..1], out=resultGroup7);
+
+    // 第二级：按 op[3:2] 在 4 个组里选一个（低半区 / 高半区各一个 mux）
+    Mux4Way16(a=resultGroup0, b=resultGroup1, c=resultGroup2, d=resultGroup3,
+              sel=op[2..3], out=resultLowGroups);
+    Mux4Way16(a=resultGroup4, b=resultGroup5, c=resultGroup6, d=resultGroup7,
+              sel=op[2..3], out=resultHighGroups);
+    // 第三级：按 op[4] 决定要低 16 个 op 还是高 16 个 op
+    Mux16(a=resultLowGroups, b=resultHighGroups, sel=op[4], out=out);
+
+    // ==================================================================
+    // 溢出标志选择器：同样是 mux 树，只不过候选是 1 位。
+    // 只有 op 3..8 和 21..23 可能溢出，其余 op 的候选位都接 0。
+    // ==================================================================
+    // A 组：op[4:3] = 00，即 op 0..7
+    Mux(a=false, b=ovf1, sel=op[0], out=ovfA23);
+    Mux(a=ovf2, b=ovf3, sel=op[0], out=ovfA45);
+    Mux(a=ovf4, b=ovf5, sel=op[0], out=ovfA67);
+    Mux(a=false, b=ovfA23, sel=op[1], out=ovfA03);
+    Mux(a=ovfA45, b=ovfA67, sel=op[1], out=ovfA47);
+    Mux(a=ovfA03, b=ovfA47, sel=op[2], out=ovfGroupA);
+
+    // B 组：op[4:3] = 01，即 op 8..15（只有 01000 = x-y-z 会溢出）
+    Mux(a=ovf6, b=false, sel=op[0], out=ovfB89);
+    Mux(a=ovfB89, b=false, sel=op[1], out=ovfB811);
+    Mux(a=ovfB811, b=false, sel=op[2], out=ovfGroupB);
+
+    // C 组：op[4:3] = 10，即 op 16..23（只有 10101..10111 会溢出）
+    Mux(a=false, b=ovf3, sel=op[0], out=ovfC2021);
+    Mux(a=ovf4, b=ovf5, sel=op[0], out=ovfC2223);
+    Mux(a=ovfC2021, b=ovfC2223, sel=op[1], out=ovfC1623);
+    Mux(a=false, b=ovfC1623, sel=op[2], out=ovfGroupC);
+
+    // D 组：op[4:3] = 11，即 op 24..31，全是保留码 → 0
+    Mux(a=ovfGroupA, b=ovfGroupB, sel=op[3], out=ovfGroupAB);
+    Mux(a=ovfGroupC, b=false, sel=op[3], out=ovfGroupCD);
+    Mux(a=ovfGroupAB, b=ovfGroupCD, sel=op[4], out=overflow);
+}

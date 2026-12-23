@@ -1,0 +1,71 @@
+School of Computer Science – Coursework Issue Sheet
+
+ Session                            2026 – 2027                                        Semester       Autumn
+ Module Name                        Databases and Interfaces                           Code           COMP1048
+ Module Convenor(s)                 Matthew Pike & Yanwen Mao
+ (CW Convenor in Bold)
+
+
+ Coursework Name                    In-lab Quiz                                        Weight         25%
+ Deliverable                        Completion of an in-person, in-lab SQL quiz, which will assess students' SQL
+ (a brief description of what is    skills based on content covered in the module to date.
+ to be handed-in; e.g.
+ ‘software’, ‘report’,
+ ‘presentation’, etc.)
+ Format                             The quiz will be delivered via the Moodle Quiz system, with SQL queries
+ (summary of the technical          submitted directly online during the lab session.
+ format of deliverable, e.g.
+ “C source code as zip file”,
+ “pdf file, 2000 word max”,
+ “ppt file, 10 slides max”, etc.)
+
+
+ Issue Date                         09 November 2026
+ Submission Date                        •   Quiz Date: 18 November 2026
+ Submission Mechanism               Via Moodle
+
+
+
+
+ Late Policy                        Due to the in-person nature of the quiz, late submissions are not accepted.
+ (University of Nottingham
+ default will apply, if blank)
+ Feedback Date                      University standard feedback policy – 15 working days.
+ Feedback Mechanism                 Feedback will be provided via Moodle.
+
+
+
+
+ Instructions                       See the detailed quiz instruction sheet.
+
+                                    The quiz will consist of SQL queries run automatically by the Moodle quiz
+                                    system for accuracy. All students should:
+                                        •   Go to the quiz room by the following table based on which lab
+                                            session you attend:
+                                                    Group          Lab Session            Quiz Room
+
+                                                       A            12-2pm               IAMET406
+
+                                                       B            2-4pm                PB226
+
+                                                      C             4-6pm                PMB306
+
+
+                                        •   Bring student ID cards.
+                                        •   Prepare by reviewing lab exercises and practicing with the Chinook
+                                            database (available on Moodle one week prior).
+                      Allowed Materials:
+                          •   Open book: lecture slides, printed notes, and textbooks.
+                          •   Restrictions: No electronic devices (tablets, laptops, etc.) and no
+                              internet access. Only printed materials are allowed.
+
+                      You are not allowed to bring or use any personal computing device (Mobile,
+                      Laptop, iPad, etc.) – all students will be required to use the provided desktop
+                      machines. Anyone caught using a personal computing device during the quiz
+                      will receive a mark of zero.
+Assessment Criteria   Each query will be evaluated for correctness based on the automatic grading
+                      system in Moodle. Answers should be concise, accurate SQL queries without
+                      additional commands (e.g., .headers ON or .mode column). Incorrect syntax
+                      or extra commands may result in marking errors, and appeals cannot be
+                      made on this basis.
+

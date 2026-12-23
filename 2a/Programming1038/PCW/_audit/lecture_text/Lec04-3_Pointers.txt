@@ -1,0 +1,736 @@
+                                                              Hearts
+COMP1038 · PROGRAMMING AND ALGORITHMS
+
+
+
+
+Pointers, Part 3                                              Diamonds
+
+
+
+arrays of pointers and pointer arithmetic: lists, steps and
+traces                                                         Clubs
+
+
+
+Created by Nazia Anwar                                        Spades
+Lecture 4-3 · Autumn 2026
+WARM-UP
+
+Last time in 60 seconds
+
+ const int *p;      Which one protects the   p. const before the star protects
+ int *const q;
+                    data?                    the data.
+
+
+
+
+ arr[i]
+                    Same thing as...?        *(arr + i)
+
+
+
+
+ char *s = "hi";
+                                             A crash: string literals are read-
+ s[0] = 'x';        What happens?
+                                             only.
+
+
+
+
+                                                                                  2
+WARM-UP
+
+Puzzle: which one wastes memory?
+
+  char a[4][40];
+  const char *b[4] = {"Hearts", "Diamonds", "Clubs", "Spades"};
+
+
+ Both can store the four suit names. Which uses less memory?
+ VOTE NOW
+
+
+  A a (the 2D array)                  B b (the array of pointers)            C exactly the same
+
+
+ We will count the bytes together, and reveal the answer with the numbers.
+
+
+
+
+                                                                                                  3
+ROADMAP
+
+Today: lists of strings and steps
+
+
+      1                           2                             3                      4
+    Arrays of pointers          Pointer arithmetic            Trace like a machine   Practice
+
+
+    One array, many strings     Steps, subtraction,           Follow every line in   Seven predict-the-output
+                                comparison                    memory                 questions
+
+
+
+BY THE END YOU CAN
+
+■   Declare and use an array of strings, and say why it can beat a 2D array
+■   Add, subtract and compare pointers, and predict the result in elements
+■   Trace a pointer program line by line without running it
+
+
+
+                                                                                                                4
+ARRAYS OF POINTERS
+
+The problem: a 2D array reserves the worst case
+
+  char str[3][40];
+
+                                                       The bill
+
+  Hi             3 used                                3 × 40
+                                                       = 120 bytes reserved
+  Programming              12 bytes used of 40         17 bytes used
+                                                       103 wasted
+
+  C              2 used
+
+
+
+ Every row is 40 bytes wide, however short the word.
+
+
+                                                                              5
+ARRAYS OF POINTERS
+
+The fix: an array of pointers
+
+  const char *suit[4] = {"Hearts", "Diamonds", "Clubs", "Spades"};
+
+
+  THE ARRAY (4 POINTERS)              THE STRINGS (EXACT SIZE)
+
+       suit[0]                              Hearts\0                 The count
+                                                                     4 pointers: 32 bytes (64-bit)
+       suit[1]                                Diamonds\0             29 bytes of text
+                                                                     Total: 61 bytes
+
+       suit[2]                             Clubs\0
+
+
+       suit[3]                              Spades\0
+
+
+
+
+                                                                                                     6
+ARRAYS OF POINTERS
+
+Reading the declaration
+
+  char *arr[3];                                           arr is an array of 3 pointers to char
+
+
+
+  int *p[5];                                              p is an array of 5 pointers to int
+
+
+
+  const char *s[4];                                       s is an array of 4 pointers to const char
+
+
+
+
+   Read outward from the name: [3] first (an array of 3), then * (pointers), then the type.
+
+                                                                                                      7
+ARRAYS OF POINTERS
+
+See it run: walking an array of strings
+
+                                                          OUTPUT
+  const char *suit[4] = {"Hearts", "Diamonds",
+                          "Clubs", "Spades"};              Hearts starts with H
+                                                           Diamonds starts with D
+  for (int i = 0; i < 4; i++)                              Clubs starts with C
+      printf("%s starts with %c\n", suit[i], *suit[i]);    Spades starts with S
+
+
+
+
+                                                           Two levels
+                                                           suit[i] is a pointer: a whole string with %s.
+                                                           *suit[i] is one char: the first letter.
+
+
+
+
+       LIVE DEMO                                                                                           8
+ARRAYS OF POINTERS
+
+An array of pointers to ints
+
+  int p[3] = {10, 20, 30};
+  int *arr[3];
+                                   arr[0]   arr[1]   arr[2]
+
+  for (int i = 0; i < 3; i++)
+      arr[i] = &p[i];
+
+
+
+
+   arr[i] points at p[i]
+                                    10       20       30
+   *arr[i] is the number itself.
+                                    p[0]     p[1]     p[2]
+
+
+
+
+                                                              9
+ARRAYS OF POINTERS
+
+Two ways to store four words
+
+   char a[4][40]                                                            const char *b[4]
+   4 × 40 = 160 bytes                                                       32 + 29 = 61 bytes
+   Rows can be modified                                                     Literals are read-only
+   Swapping two rows copies 3 × 40 bytes                                    Swapping two entries swaps 2 pointers
+
+
+
+
+    Back to the puzzle
+    Answer B: 61 bytes beats 160.
+    The pointer version wins when the row width is much larger than a typical word.
+
+
+ 64-bit system: a pointer is 8 bytes. For tiny, equal-length words a 2D array can be smaller.
+
+                                                                                                                    10
+ARRAYS OF POINTERS
+
+Sorting is cheap: swap pointers, not strings
+
+  const char *tmp = s[0];
+  s[0] = s[1];                                                 s[0]    Hearts
+  s[1] = tmp;
+
+
+                                                               s[1]   Diamonds
+
+
+ Three pointer copies, no characters moved.
+ Sorting a million names this way moves 8-byte pointers, not
+ long strings.
+                                                               tmp
+
+
+
+
+        LIVE DEMO                                                                11
+POINTER ARITHMETIC
+
+Pointer arithmetic: the step depends on the type
+
+
+ char *                                                        ptr + 1 → +1 byte
+
+                     ptr   ptr + 1
+
+
+
+ int *                                                         ptr + 1 → +4 bytes
+
+                     ptr         ptr + 1
+
+
+
+ double *                                                      ptr + 1 → +8 bytes
+
+                     ptr                   ptr + 1
+
+
+   ptr + n moves n × sizeof(type) bytes. The compiler does the multiplying for you.
+
+                                                                                      12
+POINTER ARITHMETIC
+
+See it run: three pointers, three step sizes
+
+                                               OUTPUT
+  char c[2]; int n[2]; double d[2];
+  char *pc = c; int *pn = n; double *pd = d;
+                                                1 4 8
+  printf("%td %td %td\n",
+         (char *)(pc + 1) - (char *)pc,
+         (char *)(pn + 1) - (char *)pn,
+         (char *)(pd + 1) - (char *)pd);        What we measured
+                                                Cast to char * to count bytes.
+                                                One char step: 1 byte.
+                                                One int step: 4. One double step: 8.
+
+
+
+
+       LIVE DEMO                                                                       13
+POINTER ARITHMETIC
+
+Subtracting pointers
+
+  int a[11];                                                      Vote now
+  int *p1 = &a[0];     // address 1000
+  int *p2 = &a[10];    // address 1040
+  printf("%td\n", p2 - p1);
+                                                           A 40
+
+
+                                                           B 10
+  0     1     2      3     4     5   6   7   8   9   10
+
+   p1                                                 p2   C 4
+ The addresses are 40 bytes apart.
+
+
+
+
+                                                                             14
+POINTER ARITHMETIC
+
+Subtracting pointers: answer
+
+  int a[11];
+  int *p1 = &a[0];     // address 1000
+  int *p2 = &a[10];    // address 1040                                                  p2 − p1 = 10
+  printf("%td\n", p2 - p1);                                                              (1040 − 1000) / 4
+                                                                                           elements, not bytes
+
+
+
+
+   The rule
+   Subtracting two pointers gives the number of elements between them.
+   Only valid when both point into the same array, and the result is a ptrdiff_t (print it with %td).
+
+
+
+
+                                                                                                                 15
+POINTER ARITHMETIC
+
+Comparing pointers
+
+   == and !=                                        < > <= >=
+   Do two pointers hold the same address?           Which one is further along?
+   Allowed for any two pointers of the same type.   Meaningful only inside the same array.
+
+
+
+
+  if (p == q)        printf("same element\n");
+  if (p < q)         printf("p is earlier in the array\n");
+
+
+
+
+                                                                                             16
+POINTER ARITHMETIC
+
+The idiom: loop until p reaches the end
+
+  int arr[5] = {10, 20, 30, 40, 50};                         The end marker
+  int sum = 0;
+                                                             arr + 5 is one past the last element.
+
+  for (int *p = arr; p < arr + 5; p++)                       Compare with it, never dereference it.
+      sum += *p;          // sum is 150
+
+      p
+
+
+
+
+      10         20      30        40      50
+    arr[0]     arr[1]   arr[2]   arr[3]   arr[4]
+                                                   arr + 5
+
+
+
+
+                                                                                                      17
+AVOID THE CRASH
+
+Four pointer arithmetic traps
+
+   1 Walking off the ends                          2 Reading the end
+
+   int *p = arr;                                   int arr[5];
+   p--;      // before arr[0]                      int x = *(arr + 5);            //
+
+   Undefined behaviour: C does not check bounds.   arr + 5 is one past the end: never dereference it.
+
+
+
+
+   3 Thinking in bytes                             4 Mixing two arrays
+
+   int *p = arr;                                   p2 - p1;        // different arrays
+   p = p + 4;   // 4 ELEMENTS                      p1 < p2;         // different arrays
+
+   p + 4 moves 16 bytes, not 4.                    Subtraction and ordering only make sense in one array.
+
+
+
+
+                                                                                                            18
+PULLING IT TOGETHER
+
+Week 4 on one page
+
+   LECTURE 1                        LECTURE 2                           LECTURE 3
+
+   Addresses and pointers           const, arrays, strings              Lists and arithmetic
+
+   ■   & and *                      ■   const before / after the star   ■   array of pointers: lists of strings
+   ■   declare, initialise, NULL    ■   arr == &arr[0], ptr + 1         ■   p2 - p1 counts elements
+   ■   read and write through p     ■   strings end with \0             ■   trace programs line by line
+
+
+
+
+   One idea underneath: a pointer is an address, and everything else is a rule about what you may
+   do with it.
+
+                                                                                                                  19
+PRACTICE TIME
+
+
+Seven questions. Two animated traces.
+
+
+   1     Predict                   2     Vote                     3      Reveal
+  Work it out alone. Draw boxes   Vote now and watch the class   The last two answers run line by
+  and arrows on paper.            results.                       line, one click each.
+
+
+
+
+                                                                                                    20
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q13: What is the output?
+
+
+  int p[3] = {5, 6, 7};                        30 seconds
+
+  int *arr[3];                      Hint: where does arr[0] point?
+
+  for (int i = 0; i < 3; i++) {     Vote now, then we reveal.
+
+      arr[i] = &p[2 - i];
+      printf("%d ", *arr[i]);
+  }
+
+
+
+
+                                                                 21
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q13: Answer
+
+                                                   OUTPUT
+    int p[3] = {5, 6, 7};                           7 6 5
+    int *arr[3];
+    for (int i = 0; i < 3; i++) {
+        arr[i] = &p[2 - i];
+        printf("%d ", *arr[i]);
+    }
+
+
+WHY
+■   arr[0] points at p[2], which is 7.
+■   arr[1] points at p[1]: 6. arr[2] at p[0]: 5.
+■   The array of pointers lists p backwards.
+
+                                                            22
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q14: What is the output?
+
+  char *arr[3];                                         30 seconds
+  arr[0] = "This is";
+                                             Hint: %s takes a pointer, %c
+  arr[1] = "a new";                          takes a char.
+  arr[2] = "message";                        Vote now, then we reveal.
+  for (int i = 0; i < 3; i++)
+      printf("%s: %c\n", arr[i], *arr[i]);
+
+
+
+
+                                                                            23
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q14: Answer
+
+                                                       OUTPUT
+    char *arr[3];                                       This is: T
+    arr[0] = "This is";                                 a new: a
+    arr[1] = "a new";                                   message: m
+    arr[2] = "message";
+    for (int i = 0; i < 3; i++)
+        printf("%s: %c\n", arr[i], *arr[i]);
+
+
+WHY
+■   arr[i] is a pointer: %s prints the whole string.
+■   *arr[i] is one char: the first letter.
+
+
+
+
+                                                                     24
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q15: What is the output?
+
+  char *names[] = {"Ann", "Bob", "Cy"};                     30 seconds
+  printf("%c %s\n", names[1][0], names[2] + 1);
+                                                  Hint: names[2] + 1 moves one
+                                                  char along.
+                                                  Vote now, then we reveal.
+
+
+
+
+                                                                              25
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q15: Answer
+
+                                                    OUTPUT
+    char *names[] = {"Ann", "Bob", "Cy"};
+                                                     B y
+    printf("%c %s\n", names[1][0], names[2] + 1);
+
+
+WHY
+■   names[1][0] is the first letter of Bob: B.
+■   names[2] + 1 skips the C of Cy, leaving: y.
+
+
+
+
+                                                             26
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q16: What is the output?
+
+  int a[] = {10, 20, 30, 40, 50};                        30 seconds
+  int *p = a + 1, *q = a + 4;
+                                              Hint: q - p counts elements; *q -
+  printf("%d %d\n", (int)(q - p), *q - *p);
+                                              *p subtracts values.
+                                              Vote now, then we reveal.
+
+
+
+
+                                                                            27
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q16: Answer
+
+                                                 OUTPUT
+    int a[] = {10, 20, 30, 40, 50};               3 30
+    int *p = a + 1, *q = a + 4;
+    printf("%d %d\n", (int)(q - p), *q - *p);
+
+
+WHY
+■   q - p: elements between a[1] and a[4] = 3.
+■   *q - *p: 50 − 20 = 30.
+
+
+
+
+                                                          28
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q17: What is the output?
+
+  int i = 0, *ptr = &i;                                            30 seconds
+  int *start = ptr;
+  ptr -= 10;                                            Hint: how many bytes is 10 ints?
+  printf("%d\n", (int)((char *)start - (char *)ptr));   Vote now, then we reveal.
+
+
+
+
+                                                                                     29
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q17: Answer
+
+                                                                  OUTPUT
+    int i = 0, *ptr = &i;
+    int *start = ptr;                                              40
+    ptr -= 10;
+    printf("%d\n", (int)((char *)start - (char *)ptr));
+
+
+WHY
+■   ptr -= 10 moves back 10 ints.
+■   10 × 4 bytes = 40 bytes.
+■(Outside any array this is undefined behaviour; 40 is only the
+hypothetical distance, not a guaranteed result.)
+
+
+
+
+                                                                           30
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q18: What is the output?
+
+  int *ptr, i = 10, j = 20, k = 30;                        30 seconds
+  ptr = &i;
+  *ptr = 40;                                   Hint: draw i, j, k and ptr, and
+  ptr = &j;                                    redraw after each line.
+  *ptr += i;                                   Vote now, then we reveal.
+  ptr = &k;
+  *ptr += i + j;
+  printf("i = %d j = %d k = %d\n", i, j, k);
+
+
+
+
+                                                                                 31
+YOUR TURN · STEP THROUGH THE TRACE
+
+Q18: Answer
+
+  int *ptr, i = 10, j = 20, k = 30;
+  ptr = &i;
+  *ptr = 40;                                                       ptr
+  ptr = &j;
+  *ptr += i;
+  ptr = &k;
+  *ptr += i + j;
+  printf("i = %d j = %d k = %d\n", i, j, k);
+
+
+
+                                                    40
+                                                    10             20
+                                                                   60          30
+                                                                               130
+                                                i   @1000      j   @2000   k   @3000
+
+
+                                               i = 40 j = 60 k = 130
+
+
+
+                                                                                       32
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q19: What is the output?
+
+  int *ptr1, *ptr2, i = 10, j = 20;              30 seconds
+  ptr1 = &i;
+  *ptr1 = 150;
+                                      Hint: two pointers, but only two
+  ptr2 = &j;
+                                      variables.
+  *ptr2 = 50;
+  ptr2 = ptr1;                        Vote now, then we reveal.
+  *ptr2 = 250;
+  ptr2 = &j;
+  *ptr2 += *ptr1;
+  printf("Val = %d\n", j);
+
+
+
+
+                                                                   33
+YOUR TURN · STEP THROUGH THE TRACE
+
+Q19: Answer
+
+  int *ptr1, *ptr2, i = 10, j = 20;
+  ptr1 = &i;
+  *ptr1 = 150;                             ptr1         ptr2
+  ptr2 = &j;
+  *ptr2 = 50;
+  ptr2 = ptr1;
+  *ptr2 = 250;
+  ptr2 = &j;
+  *ptr2 += *ptr1;
+  printf("Val = %d\n", j);
+
+
+                                           150
+                                           10
+                                           250          20
+                                                        50
+                                                        300
+                                       i    @1000   j    @2000
+
+
+                                      Val = 300
+
+
+
+                                                                 34
+WRAP-UP
+
+Recap: five things to remember
+
+   1      An array of pointers is a list of strings   Each entry says where a string starts; no wasted space.
+
+
+
+   2      Swap pointers, not strings                  Sorting moves 8-byte pointers, not whole words.
+
+
+
+
+   3      ptr + n moves n × sizeof(type)              char 1, int 4, double 8 bytes per step.
+
+
+
+   4      p2 - p1 counts elements                     Same array only. Compare with ==, <, > in one array.
+
+
+
+
+   5      Trace: arrow first, then value              Redraw the boxes after every line.
+
+
+
+
+                                                                                                                35
+THINK ABOUT IT
+
+
+You can now point at any variable. How could a
+function change one that is not its own?
+
+
+COMING UP
+
+pointers and functions · pass by reference · practice in the lab
+
+
+
+
+                                                                   36
+

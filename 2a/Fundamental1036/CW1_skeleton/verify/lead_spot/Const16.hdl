@@ -1,0 +1,21 @@
+CHIP Const16 {
+OUT max[16];
+
+PARTS:
+Or(a=true,b=false,out=max[0]);
+Or(a=true,b=false,out=max[1]);
+Or(a=true,b=false,out=max[2]);
+Or(a=true,b=false,out=max[3]);
+Or(a=true,b=false,out=max[4]);
+Or(a=true,b=false,out=max[5]);
+Or(a=true,b=false,out=max[6]);
+Or(a=true,b=false,out=max[7]);
+Or(a=true,b=false,out=max[8]);
+Or(a=true,b=false,out=max[9]);
+Or(a=true,b=false,out=max[10]);
+Or(a=true,b=false,out=max[11]);
+Or(a=true,b=false,out=max[12]);
+Or(a=true,b=false,out=max[13]);
+Or(a=true,b=false,out=max[14]);
+And(a=false,b=false,out=max[15]);
+}

@@ -1,0 +1,402 @@
+// Student: <fill in your student ID and name>
+// Filename: StockFlow.hdl
+/*
+ * StockFlow - Project 2 of COMP1036 Coursework 2026-2027.
+ *
+ * An eight-record stock-control unit.  Each record slot stores a 16-bit itemID,
+ * a 16-bit unsigned unitCost, an 8-bit unsigned quantity and a 1-bit valid
+ * state.  The valid bit - not the data values - decides whether a slot is
+ * occupied.  A load (direct or sequential) writes one slot; a probe computes
+ * one of eight operations, either on one record or over all valid records.
+ *
+ * Data path overview:
+ *   storage      : id / cost / quantity registers and valid bits for slots 0..7,
+ *                  plus a 3-bit sequential-write pointer.
+ *   write path   : direct load decodes 'address'; sequential load scans the slots
+ *                  in circular order from the pointer and picks the first invalid
+ *                  one (the pointer itself when all slots are valid).
+ *   read path    : direct probe reads 'address'; sequential probe compares itemID
+ *                  against every valid slot and keeps the lowest matching address.
+ *   arithmetic   : one 16x8 multiplier per slot for the selected item value,
+ *                  a 32-bit accumulator for the exact total stock value, a 16-bit
+ *                  accumulator for the total quantity, and one shared 27-step
+ *                  restoring divider for both division operations.
+ *   output stage : every output is forced to 0 unless probe=1 and op != 111, and
+ *                  the record-level fields are additionally gated by 'found'.
+ *
+ * Operation summary (only meaningful while probe=1):
+ *   000 read record      001 unitCost*quantity     010 quantity/packSize
+ *   011 valid record count   100 total quantity    101 exact total value
+ *   110 exact weighted average unit cost           111 reserved (all outputs 0)
+ */
+
+CHIP StockFlow {
+    IN itemID[16],
+        unitCost[16],
+        quantity[8],
+        address[3],
+        load,
+        probe,
+        sequential,
+        reset,
+        op[3],
+        packSize[8];
+    OUT outID[16],
+        outCost[16],
+        outQuantity[8],
+        outAddress[3],
+        result[16],
+        quotient[16],
+        remainder[16],
+        found,
+        overflow,
+        divZero;
+    PARTS:
+
+    // ---------------------------------------------------------------------
+    // Section 1: control signals
+    // ---------------------------------------------------------------------
+    // notReset disables all writes while reset is asserted.
+    Not(in=reset, out=notReset);
+    And(a=load, b=notReset, out=writeEnable);
+
+    // isRecordOp is 1 for op = 000, 001 or 010 (record-level operations).
+    Not(in=op[2], out=notOp2);
+    And(a=op[1], b=op[0], out=op11);
+    Not(in=op11, out=notOp11);
+    And(a=notOp2, b=notOp11, out=isRecordOp);
+
+    // isReservedOp is 1 for op = 111; outputEnable is 0 for probe=0 and op=111.
+    And(a=op[2], b=op11, out=isReservedOp);
+    Not(in=isReservedOp, out=notReservedOp);
+    And(a=probe, b=notReservedOp, out=outputEnable);
+
+    // ---------------------------------------------------------------------
+    // Section 2: sequential-write scan (circular first-invalid search)
+    // ---------------------------------------------------------------------
+    // scanAddr<k> = (pointer + k) mod 8, the circular inspection order.
+    SfInc3(in=pointer, out=scanAddr1);
+    SfInc3(in=scanAddr1, out=scanAddr2);
+    SfInc3(in=scanAddr2, out=scanAddr3);
+    SfInc3(in=scanAddr3, out=scanAddr4);
+    SfInc3(in=scanAddr4, out=scanAddr5);
+    SfInc3(in=scanAddr5, out=scanAddr6);
+    SfInc3(in=scanAddr6, out=scanAddr7);
+
+    // validAt<k> = valid state of the slot inspected at offset k.
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=pointer, out=validAt0);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=scanAddr1, out=validAt1);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=scanAddr2, out=validAt2);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=scanAddr3, out=validAt3);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=scanAddr4, out=validAt4);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=scanAddr5, out=validAt5);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=scanAddr6, out=validAt6);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=scanAddr7, out=validAt7);
+
+    // pick<k> = 1 when the first invalid slot is at circular offset k.
+    // allValid<..> is 1 when every slot before offset k is valid.
+    Not(in=validAt1, out=notValidAt1);
+    And(a=notValidAt1, b=validAt0, out=pick1);
+    And(a=validAt0, b=validAt1, out=allValid01);
+    Not(in=validAt2, out=notValidAt2);
+    And(a=notValidAt2, b=allValid01, out=pick2);
+    And(a=allValid01, b=validAt2, out=allValid012);
+    Not(in=validAt3, out=notValidAt3);
+    And(a=notValidAt3, b=allValid012, out=pick3);
+    And(a=allValid012, b=validAt3, out=allValid0123);
+    Not(in=validAt4, out=notValidAt4);
+    And(a=notValidAt4, b=allValid0123, out=pick4);
+    And(a=allValid0123, b=validAt4, out=allValid01234);
+    Not(in=validAt5, out=notValidAt5);
+    And(a=notValidAt5, b=allValid01234, out=pick5);
+    And(a=allValid01234, b=validAt5, out=allValid012345);
+    Not(in=validAt6, out=notValidAt6);
+    And(a=notValidAt6, b=allValid012345, out=pick6);
+    And(a=allValid012345, b=validAt6, out=allValid0123456);
+    Not(in=validAt7, out=notValidAt7);
+    And(a=notValidAt7, b=allValid0123456, out=pick7);
+
+    // Stay on the pointer by default (offset 0 or all slots valid), otherwise
+    // take the address of the first invalid slot.
+    SfMux3(a=pointer, b=scanAddr1, sel=pick1, out=seqWrite0);
+    SfMux3(a=seqWrite0, b=scanAddr2, sel=pick2, out=seqWrite1);
+    SfMux3(a=seqWrite1, b=scanAddr3, sel=pick3, out=seqWrite2);
+    SfMux3(a=seqWrite2, b=scanAddr4, sel=pick4, out=seqWrite3);
+    SfMux3(a=seqWrite3, b=scanAddr5, sel=pick5, out=seqWrite4);
+    SfMux3(a=seqWrite4, b=scanAddr6, sel=pick6, out=seqWrite5);
+    SfMux3(a=seqWrite5, b=scanAddr7, sel=pick7, out=seqWriteAddr);
+
+    // ---------------------------------------------------------------------
+    // Section 3: write address, slot write enables and pointer update
+    // ---------------------------------------------------------------------
+    SfMux3(a=address, b=seqWriteAddr, sel=sequential, out=writeAddr);
+    // Built-in DMux8Way with in=true is exactly a 3-to-8 one-hot decoder.
+    DMux8Way(in=true, sel=writeAddr, a=dec0, b=dec1, c=dec2, d=dec3, e=dec4, f=dec5, g=dec6, h=dec7);
+    And(a=writeEnable, b=dec0, out=load0);
+    And(a=writeEnable, b=dec1, out=load1);
+    And(a=writeEnable, b=dec2, out=load2);
+    And(a=writeEnable, b=dec3, out=load3);
+    And(a=writeEnable, b=dec4, out=load4);
+    And(a=writeEnable, b=dec5, out=load5);
+    And(a=writeEnable, b=dec6, out=load6);
+    And(a=writeEnable, b=dec7, out=load7);
+
+    // After a sequential write the pointer advances to (writeAddr + 1) mod 8;
+    // a reset forces it back to 0.  Direct loads leave it untouched.
+    SfInc3(in=seqWriteAddr, out=nextPointerSeq);
+    And(a=load, b=sequential, out=sequentialPointerLoad);
+    SfMux3(a=nextPointerSeq, b=false, sel=reset, out=nextPointer);
+    Or(a=reset, b=sequentialPointerLoad, out=pointerLoad);
+    SfReg3(in=nextPointer, load=pointerLoad, out=pointer);
+
+    // The quantity input is 8-bit but the slots use the built-in 16-bit
+    // Register, so it is zero extended once here (no hand-made register).
+    SfZext8(in=quantity, out=quantity16);
+
+    // ---------------------------------------------------------------------
+    // Section 4: record storage (8 slots)
+    // ---------------------------------------------------------------------
+    // Slot 0
+    Register(in=itemID, load=load0, out=id0);
+    Register(in=unitCost, load=load0, out=cost0);
+    Register(in=quantity16, load=load0, out=qty0);
+    Or(a=load0, b=reset, out=validLoad0);
+    Bit(in=notReset, load=validLoad0, out=valid0);
+    // Slot 1
+    Register(in=itemID, load=load1, out=id1);
+    Register(in=unitCost, load=load1, out=cost1);
+    Register(in=quantity16, load=load1, out=qty1);
+    Or(a=load1, b=reset, out=validLoad1);
+    Bit(in=notReset, load=validLoad1, out=valid1);
+    // Slot 2
+    Register(in=itemID, load=load2, out=id2);
+    Register(in=unitCost, load=load2, out=cost2);
+    Register(in=quantity16, load=load2, out=qty2);
+    Or(a=load2, b=reset, out=validLoad2);
+    Bit(in=notReset, load=validLoad2, out=valid2);
+    // Slot 3
+    Register(in=itemID, load=load3, out=id3);
+    Register(in=unitCost, load=load3, out=cost3);
+    Register(in=quantity16, load=load3, out=qty3);
+    Or(a=load3, b=reset, out=validLoad3);
+    Bit(in=notReset, load=validLoad3, out=valid3);
+    // Slot 4
+    Register(in=itemID, load=load4, out=id4);
+    Register(in=unitCost, load=load4, out=cost4);
+    Register(in=quantity16, load=load4, out=qty4);
+    Or(a=load4, b=reset, out=validLoad4);
+    Bit(in=notReset, load=validLoad4, out=valid4);
+    // Slot 5
+    Register(in=itemID, load=load5, out=id5);
+    Register(in=unitCost, load=load5, out=cost5);
+    Register(in=quantity16, load=load5, out=qty5);
+    Or(a=load5, b=reset, out=validLoad5);
+    Bit(in=notReset, load=validLoad5, out=valid5);
+    // Slot 6
+    Register(in=itemID, load=load6, out=id6);
+    Register(in=unitCost, load=load6, out=cost6);
+    Register(in=quantity16, load=load6, out=qty6);
+    Or(a=load6, b=reset, out=validLoad6);
+    Bit(in=notReset, load=validLoad6, out=valid6);
+    // Slot 7
+    Register(in=itemID, load=load7, out=id7);
+    Register(in=unitCost, load=load7, out=cost7);
+    Register(in=quantity16, load=load7, out=qty7);
+    Or(a=load7, b=reset, out=validLoad7);
+    Bit(in=notReset, load=validLoad7, out=valid7);
+
+    // ---------------------------------------------------------------------
+    // Section 5: record selection (direct address or lowest-address ID search)
+    // ---------------------------------------------------------------------
+    ALU(x=id0, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual0);
+    ALU(x=id1, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual1);
+    ALU(x=id2, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual2);
+    ALU(x=id3, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual3);
+    ALU(x=id4, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual4);
+    ALU(x=id5, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual5);
+    ALU(x=id6, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual6);
+    ALU(x=id7, y=itemID, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=idEqual7);
+    And(a=valid0, b=idEqual0, out=match0);
+    And(a=valid1, b=idEqual1, out=match1);
+    And(a=valid2, b=idEqual2, out=match2);
+    And(a=valid3, b=idEqual3, out=match3);
+    And(a=valid4, b=idEqual4, out=match4);
+    And(a=valid5, b=idEqual5, out=match5);
+    And(a=valid6, b=idEqual6, out=match6);
+    And(a=valid7, b=idEqual7, out=match7);
+    Or(a=match0, b=match1, out=anyMatch01);
+    Or(a=anyMatch01, b=match2, out=anyMatch012);
+    Or(a=anyMatch012, b=match3, out=anyMatch0123);
+    Or(a=anyMatch0123, b=match4, out=anyMatch01234);
+    Or(a=anyMatch01234, b=match5, out=anyMatch012345);
+    Or(a=anyMatch012345, b=match6, out=anyMatch0123456);
+    Or(a=anyMatch0123456, b=match7, out=anyMatch);
+    SfPriEnc3(m0=match0, m1=match1, m2=match2, m3=match3, m4=match4, m5=match5, m6=match6, m7=match7, out=searchAddr);
+    SfMux3(a=address, b=searchAddr, sel=sequential, out=readAddr);
+    SfMux8Way1(a=valid0, b=valid1, c=valid2, d=valid3, e=valid4, f=valid5, g=valid6, h=valid7, sel=address, out=directFound);
+    Mux(a=directFound, b=anyMatch, sel=sequential, out=recordFound);
+
+    // ---------------------------------------------------------------------
+    // Section 6: record data of the selected slot
+    // ---------------------------------------------------------------------
+    Mux8Way16(a=id0, b=id1, c=id2, d=id3, e=id4, f=id5, g=id6, h=id7, sel=readAddr, out=readID);
+    Mux8Way16(a=cost0, b=cost1, c=cost2, d=cost3, e=cost4, f=cost5, g=cost6, h=cost7, sel=readAddr, out=readCost);
+    Mux8Way16(a=qty0, b=qty1, c=qty2, d=qty3, e=qty4, f=qty5, g=qty6, h=qty7, sel=readAddr, out=readQuantity16);
+
+    // recordDataGate enables the record-level fields only when a record op has
+    // actually selected a valid record.
+    And(a=outputEnable, b=isRecordOp, out=recordEnable);
+    And(a=recordEnable, b=recordFound, out=recordDataGate);
+    Mux16(a=false, b=readID, sel=recordDataGate, out=outID);
+    Mux16(a=false, b=readCost, sel=recordDataGate, out=outCost);
+    Mux16(a=false, b=readQuantity16, sel=recordDataGate, out=readQuantityGated);
+    SfLow8(in=readQuantityGated, out=outQuantity);
+    SfMux3(a=false, b=readAddr, sel=recordDataGate, out=outAddress);
+    And(a=recordEnable, b=recordFound, out=found);
+
+    // ---------------------------------------------------------------------
+    // Section 7: per-record value and exact total stock value (32 bits)
+    // ---------------------------------------------------------------------
+    SfMul16x8(a=cost0, b=qty0, lo=productLo0, hi=productHi0);
+    SfMul16x8(a=cost1, b=qty1, lo=productLo1, hi=productHi1);
+    SfMul16x8(a=cost2, b=qty2, lo=productLo2, hi=productHi2);
+    SfMul16x8(a=cost3, b=qty3, lo=productLo3, hi=productHi3);
+    SfMul16x8(a=cost4, b=qty4, lo=productLo4, hi=productHi4);
+    SfMul16x8(a=cost5, b=qty5, lo=productLo5, hi=productHi5);
+    SfMul16x8(a=cost6, b=qty6, lo=productLo6, hi=productHi6);
+    SfMul16x8(a=cost7, b=qty7, lo=productLo7, hi=productHi7);
+    // Invalid slots contribute zero to every aggregate.
+    Mux16(a=false, b=productLo0, sel=valid0, out=validProductLo0);
+    Mux16(a=false, b=productHi0, sel=valid0, out=validProductHi0);
+    Mux16(a=false, b=productLo1, sel=valid1, out=validProductLo1);
+    Mux16(a=false, b=productHi1, sel=valid1, out=validProductHi1);
+    Mux16(a=false, b=productLo2, sel=valid2, out=validProductLo2);
+    Mux16(a=false, b=productHi2, sel=valid2, out=validProductHi2);
+    Mux16(a=false, b=productLo3, sel=valid3, out=validProductLo3);
+    Mux16(a=false, b=productHi3, sel=valid3, out=validProductHi3);
+    Mux16(a=false, b=productLo4, sel=valid4, out=validProductLo4);
+    Mux16(a=false, b=productHi4, sel=valid4, out=validProductHi4);
+    Mux16(a=false, b=productLo5, sel=valid5, out=validProductLo5);
+    Mux16(a=false, b=productHi5, sel=valid5, out=validProductHi5);
+    Mux16(a=false, b=productLo6, sel=valid6, out=validProductLo6);
+    Mux16(a=false, b=productHi6, sel=valid6, out=validProductHi6);
+    Mux16(a=false, b=productLo7, sel=valid7, out=validProductLo7);
+    Mux16(a=false, b=productHi7, sel=valid7, out=validProductHi7);
+    SfAdd32(alo=false, ahi=false, blo=validProductLo0, bhi=validProductHi0, slo=totalValueLo1, shi=totalValueHi1);
+    SfAdd32(alo=totalValueLo1, ahi=totalValueHi1, blo=validProductLo1, bhi=validProductHi1, slo=totalValueLo2, shi=totalValueHi2);
+    SfAdd32(alo=totalValueLo2, ahi=totalValueHi2, blo=validProductLo2, bhi=validProductHi2, slo=totalValueLo3, shi=totalValueHi3);
+    SfAdd32(alo=totalValueLo3, ahi=totalValueHi3, blo=validProductLo3, bhi=validProductHi3, slo=totalValueLo4, shi=totalValueHi4);
+    SfAdd32(alo=totalValueLo4, ahi=totalValueHi4, blo=validProductLo4, bhi=validProductHi4, slo=totalValueLo5, shi=totalValueHi5);
+    SfAdd32(alo=totalValueLo5, ahi=totalValueHi5, blo=validProductLo5, bhi=validProductHi5, slo=totalValueLo6, shi=totalValueHi6);
+    SfAdd32(alo=totalValueLo6, ahi=totalValueHi6, blo=validProductLo6, bhi=validProductHi6, slo=totalValueLo7, shi=totalValueHi7);
+    SfAdd32(alo=totalValueLo7, ahi=totalValueHi7, blo=validProductLo7, bhi=validProductHi7, slo=totalValueLo, shi=totalValueHi);
+
+    // Selected item value (op=001): product of the selected record.
+    Mux8Way16(a=productLo0, b=productLo1, c=productLo2, d=productLo3, e=productLo4, f=productLo5, g=productLo6, h=productLo7, sel=readAddr, out=selectedProductLo);
+    Mux8Way16(a=productHi0, b=productHi1, c=productHi2, d=productHi3, e=productHi4, f=productHi5, g=productHi6, h=productHi7, sel=readAddr, out=selectedProductHi);
+    Mux16(a=false, b=selectedProductLo, sel=recordDataGate, out=selectedValue);
+    ALU(x=selectedProductHi, y=false, zx=false, nx=false, zy=true, ny=false, f=true, no=false, zr=selectedProductHiIsZero);
+    Not(in=selectedProductHiIsZero, out=selectedProductOverflow);
+    And(a=selectedProductOverflow, b=recordDataGate, out=selectedValueOverflow);
+
+    // ---------------------------------------------------------------------
+    // Section 8: total stock quantity and valid record count
+    // ---------------------------------------------------------------------
+    Mux16(a=false, b=qty0, sel=valid0, out=validQuantity0);
+    Mux16(a=false, b=qty1, sel=valid1, out=validQuantity1);
+    Mux16(a=false, b=qty2, sel=valid2, out=validQuantity2);
+    Mux16(a=false, b=qty3, sel=valid3, out=validQuantity3);
+    Mux16(a=false, b=qty4, sel=valid4, out=validQuantity4);
+    Mux16(a=false, b=qty5, sel=valid5, out=validQuantity5);
+    Mux16(a=false, b=qty6, sel=valid6, out=validQuantity6);
+    Mux16(a=false, b=qty7, sel=valid7, out=validQuantity7);
+    Add16(a=false, b=validQuantity0, out=totalQuantity1);
+    Add16(a=totalQuantity1, b=validQuantity1, out=totalQuantity2);
+    Add16(a=totalQuantity2, b=validQuantity2, out=totalQuantity3);
+    Add16(a=totalQuantity3, b=validQuantity3, out=totalQuantity4);
+    Add16(a=totalQuantity4, b=validQuantity4, out=totalQuantity5);
+    Add16(a=totalQuantity5, b=validQuantity5, out=totalQuantity6);
+    Add16(a=totalQuantity6, b=validQuantity6, out=totalQuantity7);
+    Add16(a=totalQuantity7, b=validQuantity7, out=totalQuantity);
+
+    // Zero-extend the valid bits to the value 1: one16 = 0x0001 is built
+    // from the built-in Inc16 applied to the constant 0.
+    Inc16(in=false, out=one16);
+    Mux16(a=false, b=one16, sel=valid0, out=validBit0);
+    Mux16(a=false, b=one16, sel=valid1, out=validBit1);
+    Mux16(a=false, b=one16, sel=valid2, out=validBit2);
+    Mux16(a=false, b=one16, sel=valid3, out=validBit3);
+    Mux16(a=false, b=one16, sel=valid4, out=validBit4);
+    Mux16(a=false, b=one16, sel=valid5, out=validBit5);
+    Mux16(a=false, b=one16, sel=valid6, out=validBit6);
+    Mux16(a=false, b=one16, sel=valid7, out=validBit7);
+    Add16(a=false, b=validBit0, out=validCount1);
+    Add16(a=validCount1, b=validBit1, out=validCount2);
+    Add16(a=validCount2, b=validBit2, out=validCount3);
+    Add16(a=validCount3, b=validBit3, out=validCount4);
+    Add16(a=validCount4, b=validBit4, out=validCount5);
+    Add16(a=validCount5, b=validBit5, out=validCount6);
+    Add16(a=validCount6, b=validBit6, out=validCount7);
+    Add16(a=validCount7, b=validBit7, out=validCount);
+
+    // Zero must be tested after zero-extension so the 8-bit packSize is handled
+    // as the 16-bit divisor that the divider uses.
+    SfZext8(in=packSize, out=packSize16);
+    ALU(x=packSize16, y=false, zx=false, nx=false, zy=true, ny=false, f=true, no=false, zr=packSizeIsZero);
+    Not(in=packSizeIsZero, out=packSizeNonZero);
+    ALU(x=totalQuantity, y=false, zx=false, nx=false, zy=true, ny=false, f=true, no=false, zr=totalQuantityIsZero);
+    Not(in=totalQuantityIsZero, out=totalQuantityNonZero);
+
+    // ---------------------------------------------------------------------
+    // Section 9: shared divider - packaging (op=010) and weighted average (op=110)
+    // ---------------------------------------------------------------------
+    // op=010 divides the selected quantity by packSize; op=110 divides the exact
+    // total value by the total quantity.  Every other op leaves the divider
+    // inputs at zero and ignores its quotient/remainder.
+    Mux8Way16(a=false, b=false, c=readQuantity16, d=false, e=false, f=false, g=totalValueLo, h=false, sel=op, out=dividerNumeratorLo);
+    Mux8Way16(a=false, b=false, c=false, d=false, e=false, f=false, g=totalValueHi, h=false, sel=op, out=dividerNumeratorHi);
+    Mux8Way16(a=false, b=false, c=packSize16, d=false, e=false, f=false, g=totalQuantity, h=false, sel=op, out=dividerDivisor);
+    SfDiv27x16(nlo=dividerNumeratorLo, nhi=dividerNumeratorHi, d=dividerDivisor, q=dividerQuotient, r=dividerRemainder);
+
+    // Packaging result: ceil(quantity / packSize) when packSize > 0.
+    And(a=recordDataGate, b=packSizeNonZero, out=packValid);
+    ALU(x=dividerRemainder, y=false, zx=false, nx=false, zy=true, ny=false, f=true, no=false, zr=dividerRemainderIsZero);
+    Not(in=dividerRemainderIsZero, out=dividerRemainderNonZero);
+    Inc16(in=dividerQuotient, out=packageCountPlusOne);
+    Mux16(a=dividerQuotient, b=packageCountPlusOne, sel=dividerRemainderNonZero, out=packageCountRaw);
+    Mux16(a=false, b=packageCountRaw, sel=packValid, out=packageCount);
+    Mux16(a=false, b=dividerQuotient, sel=packValid, out=packageQuotient);
+    Mux16(a=false, b=dividerRemainder, sel=packValid, out=packageRemainder);
+    And(a=recordDataGate, b=packSizeIsZero, out=packageDivZero);
+
+    // Weighted average: quotient and remainder of the exact total value; both
+    // are forced to zero when the total quantity is zero (divZero is then 1).
+    Mux16(a=false, b=dividerQuotient, sel=totalQuantityNonZero, out=averageQuotient);
+    Mux16(a=false, b=dividerRemainder, sel=totalQuantityNonZero, out=averageRemainder);
+
+    // ---------------------------------------------------------------------
+    // Section 10: output operation multiplexers and final probe enable
+    // ---------------------------------------------------------------------
+    // Result select: a(000)=record, b(001)=item value, c(010)=package count,
+    // d(011)=valid count, e(100)=total quantity, f(101)=total value low half,
+    // g(110)=weighted average, h(111)=reserved.
+    Mux8Way16(a=false, b=selectedValue, c=packageCount, d=validCount, e=totalQuantity, f=totalValueLo, g=averageQuotient, h=false, sel=op, out=resultMuxed);
+    Mux16(a=false, b=resultMuxed, sel=outputEnable, out=result);
+
+    Mux8Way16(a=false, b=false, c=packageQuotient, d=false, e=false, f=false, g=averageQuotient, h=false, sel=op, out=quotientMuxed);
+    Mux16(a=false, b=quotientMuxed, sel=outputEnable, out=quotient);
+
+    Mux8Way16(a=false, b=false, c=packageRemainder, d=false, e=false, f=false, g=averageRemainder, h=false, sel=op, out=remainderMuxed);
+    Mux16(a=false, b=remainderMuxed, sel=outputEnable, out=remainder);
+
+    // overflow is set by op=001 (product > 65535) and op=101 (exact total
+    // value > 65535); it is 0 for every other operation.
+    ALU(x=totalValueHi, y=false, zx=false, nx=false, zy=true, ny=false, f=true, no=false, zr=totalValueHiIsZero);
+    Not(in=totalValueHiIsZero, out=totalValueOverflow);
+    SfMux8Way1(a=false, b=selectedValueOverflow, c=false, d=false, e=false, f=totalValueOverflow, g=false, h=false, sel=op, out=overflowMuxed);
+    And(a=overflowMuxed, b=outputEnable, out=overflow);
+
+    // divZero is set by op=010 (packSize = 0) and op=110 (total quantity = 0).
+    SfMux8Way1(a=false, b=false, c=packageDivZero, d=false, e=false, f=false, g=totalQuantityIsZero, h=false, sel=op, out=divZeroMuxed);
+    And(a=divZeroMuxed, b=outputEnable, out=divZero);
+}

@@ -1,0 +1,68 @@
+// StockFlow helper: SfMul16x8
+// Exact unsigned 16-bit x 8-bit multiplier (the selected item value,
+// unitCost * quantity).  The 24-bit product is returned as (lo, hi);
+// overflow is simply hi != 0.  Horner form, most significant multiplier
+// bit first:  P <- 2*P + b[j]*a  for j = 7..0.
+CHIP SfMul16x8 {
+    IN a[16], b[8];
+    OUT lo[16], hi[16];
+    PARTS:
+    // multiplier bit 7: 2*P + b[7]*a
+    SfAdd16C(a=false, b=false, s=dbl0lo, carry=dbl0c);
+    Add16(a=false, b=false, out=dbl0hi0);
+    Add16(a=dbl0hi0, b[0]=dbl0c, out=dbl0hi);
+    Mux16(a=false, b=a, sel=b[7], out=term0);
+    SfAdd16C(a=dbl0lo, b=term0, s=p1lo, carry=sum0c);
+    Add16(a=dbl0hi, b[0]=sum0c, out=p1hi);
+    // multiplier bit 6: 2*P + b[6]*a
+    SfAdd16C(a=p1lo, b=p1lo, s=dbl1lo, carry=dbl1c);
+    Add16(a=p1hi, b=p1hi, out=dbl1hi0);
+    Add16(a=dbl1hi0, b[0]=dbl1c, out=dbl1hi);
+    Mux16(a=false, b=a, sel=b[6], out=term1);
+    SfAdd16C(a=dbl1lo, b=term1, s=p2lo, carry=sum1c);
+    Add16(a=dbl1hi, b[0]=sum1c, out=p2hi);
+    // multiplier bit 5: 2*P + b[5]*a
+    SfAdd16C(a=p2lo, b=p2lo, s=dbl2lo, carry=dbl2c);
+    Add16(a=p2hi, b=p2hi, out=dbl2hi0);
+    Add16(a=dbl2hi0, b[0]=dbl2c, out=dbl2hi);
+    Mux16(a=false, b=a, sel=b[5], out=term2);
+    SfAdd16C(a=dbl2lo, b=term2, s=p3lo, carry=sum2c);
+    Add16(a=dbl2hi, b[0]=sum2c, out=p3hi);
+    // multiplier bit 4: 2*P + b[4]*a
+    SfAdd16C(a=p3lo, b=p3lo, s=dbl3lo, carry=dbl3c);
+    Add16(a=p3hi, b=p3hi, out=dbl3hi0);
+    Add16(a=dbl3hi0, b[0]=dbl3c, out=dbl3hi);
+    Mux16(a=false, b=a, sel=b[4], out=term3);
+    SfAdd16C(a=dbl3lo, b=term3, s=p4lo, carry=sum3c);
+    Add16(a=dbl3hi, b[0]=sum3c, out=p4hi);
+    // multiplier bit 3: 2*P + b[3]*a
+    SfAdd16C(a=p4lo, b=p4lo, s=dbl4lo, carry=dbl4c);
+    Add16(a=p4hi, b=p4hi, out=dbl4hi0);
+    Add16(a=dbl4hi0, b[0]=dbl4c, out=dbl4hi);
+    Mux16(a=false, b=a, sel=b[3], out=term4);
+    SfAdd16C(a=dbl4lo, b=term4, s=p5lo, carry=sum4c);
+    Add16(a=dbl4hi, b[0]=sum4c, out=p5hi);
+    // multiplier bit 2: 2*P + b[2]*a
+    SfAdd16C(a=p5lo, b=p5lo, s=dbl5lo, carry=dbl5c);
+    Add16(a=p5hi, b=p5hi, out=dbl5hi0);
+    Add16(a=dbl5hi0, b[0]=dbl5c, out=dbl5hi);
+    Mux16(a=false, b=a, sel=b[2], out=term5);
+    SfAdd16C(a=dbl5lo, b=term5, s=p6lo, carry=sum5c);
+    Add16(a=dbl5hi, b[0]=sum5c, out=p6hi);
+    // multiplier bit 1: 2*P + b[1]*a
+    SfAdd16C(a=p6lo, b=p6lo, s=dbl6lo, carry=dbl6c);
+    Add16(a=p6hi, b=p6hi, out=dbl6hi0);
+    Add16(a=dbl6hi0, b[0]=dbl6c, out=dbl6hi);
+    Mux16(a=false, b=a, sel=b[1], out=term6);
+    SfAdd16C(a=dbl6lo, b=term6, s=p7lo, carry=sum6c);
+    Add16(a=dbl6hi, b[0]=sum6c, out=p7hi);
+    // multiplier bit 0: 2*P + b[0]*a
+    SfAdd16C(a=p7lo, b=p7lo, s=dbl7lo, carry=dbl7c);
+    Add16(a=p7hi, b=p7hi, out=dbl7hi0);
+    Add16(a=dbl7hi0, b[0]=dbl7c, out=dbl7hi);
+    Mux16(a=false, b=a, sel=b[0], out=term7);
+    SfAdd16C(a=dbl7lo, b=term7, s=p8lo, carry=sum7c);
+    Add16(a=dbl7hi, b[0]=sum7c, out=p8hi);
+    And16(a=p8lo, b=true, out=lo);
+    And16(a=p8hi, b=true, out=hi);
+}

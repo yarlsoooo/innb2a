@@ -1,0 +1,11 @@
+// StockFlow helper: SfNeq0
+// out = 1 when the 16-bit input is not zero. Work on the chip's own IN pin may
+// be sliced, so the two 8-bit halves are fed to two Or8Way gates.
+CHIP SfNeq0 {
+    IN in[16];
+    OUT out;
+    PARTS:
+    Or8Way(in=in[0..7], out=lowAny);
+    Or8Way(in=in[8..15], out=highAny);
+    Or(a=lowAny, b=highAny, out=out);
+}

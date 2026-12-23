@@ -1,0 +1,16 @@
+﻿== page1 : 4 component(s), 4 text/outline overlaps
+   OVERLAP gate NOT               at (473,244,483,253) label 'NOT' (0.8 x 2.1 mm)
+   OVERLAP gate AND               at (473,252,483,261) label 'AND' (0.8 x 2.1 mm)
+   OVERLAP gate OR                at (473,260,483,269) label 'OR' (0.8 x 2.1 mm)
+   OVERLAP gate XOR               at (473,268,483,277) label 'XOR' (0.8 x 2.1 mm)
+== page2 : 42 component(s), 0 text/outline overlaps
+== page3 : 25 component(s), 0 text/outline overlaps
+== page4 : 40 component(s), 0 text/outline overlaps
+== page5 : 24 component(s), 0 text/outline overlaps
+== page6 : 14 component(s), 1 text/outline overlaps
+   OVERLAP chip SfLow8            at (520,271,560,289) label 'outQuantity[8]' (1.6 x 2.8 mm)
+== page7 : 24 component(s), 0 text/outline overlaps
+== page8 : 14 component(s), 0 text/outline overlaps
+== page9 : 38 component(s), 1 text/outline overlaps
+   OVERLAP gate NOT               at (478,348,488,358) label 'totalQuantityIsZero' (7.7 x 2.1 mm)
+== page10 : 26 component(s), 0 text/outline overlaps

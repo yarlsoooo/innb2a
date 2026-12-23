@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Me</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+    <h1>About Me</h1>
+
+    <table border="1">
+    <label for="title"  >
+        <caption><b>key detail</b></caption>
+    </label>
+       <tr>
+        <th>Name</th>
+        <th>Student ID</th>
+        <th>Email address</th>
+        <th>Home town</th>
+       </tr> 
+       <tr>
+        <td>Lirui Sun</td>
+        <td>20809607</td>
+        <td>scyls4@nottingham.edu.cn</td>
+        <td>Wenzhou</td>
+       </tr>
+    </table>
+    </div>
+
+    <!-- 一段简短的传记段落-->
+    <div id="input">
+    <h2>A short biography paragraph</h2>
+    <p>paragraph</p>
+    </div>
+
+    <!-- 一张你自己的图片 -->
+    <div>
+        <h2> An image</h2>
+        <img src="images/me.png" alt="could't find" width="200" height="180">
+
+    </div>
+
+    <!-- 一个无序的爱好列表 -->
+    <div>
+    <h2>Hobbies</h2>
+    <ul>
+        <li>gyming</li>
+        <li>reading</li>
+    
+    </ul>
+    </div>
+    <!--一个按偏好排序的最喜欢的电影有序列表  -->
+    <h2>Love Movies</h2>
+    <ol>
+        <li>The Shawshank Redemption</li>
+        <li>Truman's World</li>
+
+    </ol>
+        <br/>
+    <form action="/message/" method="POST">
+        <div class="title"><b>Contact Form:</b></div>
+
+    
+        <label for="input" class="input">Name:</label>
+        <input type="text" placeholder="Input Name">
+        <br>
+        <label for="input" class="input">Email:</label>
+        <input type="text" placeholder="Input Email">
+        <br>
+        <label for="input" class="input">Message:</label>
+        <input type="text" placeholder="Input Message">
+        <br/><br/>
+        <input type="submit" value="submit">
+    </form>
+</body>
+</html>

@@ -1,0 +1,13 @@
+python.exe : Traceback (most recent call last):
+所在位置 行:4 字符: 1
++ & $py "$audit\scan.py" brief getchar > "$audit\scan_getchar.txt" 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\SLR\Desktop\slr\innb\2a\Programming1038\PCW\_audit\scan.py", line 136, in <module>
+    main()
+  File "C:\Users\SLR\Desktop\slr\innb\2a\Programming1038\PCW\_audit\scan.py", line 117, in main
+    pat = re.compile(PATS[k])
+                     ~~~~^^^
+KeyError: 'getchar'

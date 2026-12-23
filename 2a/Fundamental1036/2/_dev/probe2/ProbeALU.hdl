@@ -1,0 +1,20 @@
+CHIP ProbeALU {
+  IN a[16], b[16];
+  OUT diff[16], less, eq, sum[16], sumMsb, sMsb, isZero, one[16], inc1[16];
+  PARTS:
+  // diff = a - b (swap x/y, ny=1, no=1): ~(b + ~a) = a - b
+  ALU(x=b, y=a, zx=false, nx=false, zy=false, ny=true, f=true, no=true, out=diff, zr=eq, ng=ngDiff);
+  Xor(a=a[15], b=b[15], out=signsDiffer);
+  Mux(a=ngDiff, b=a[15], sel=signsDiffer, out=less);
+  // equality via zr, out left unconnected
+  ALU(x=a, y=b, zx=false, nx=false, zy=false, ny=true, f=true, no=true, zr=eq2);
+  // sum + msb
+  ALU(x=a, y=b, zx=false, nx=false, zy=false, ny=false, f=true, no=false, out=sum, ng=sumMsb);
+  // sign of a (out unconnected), zero test of a (out unconnected)
+  ALU(x=a, y=false, zx=false, nx=false, zy=true, ny=false, f=true, no=false, ng=sMsb);
+  ALU(x=a, y=false, zx=false, nx=false, zy=true, ny=false, f=true, no=false, zr=isZero);
+  // constant 1 via ALU: (-1) + (-1) = -2, then not -> 1
+  ALU(x=false, y=false, zx=true, nx=true, zy=true, ny=true, f=true, no=true, out=one);
+  // constant 1 via Inc16: 0 + 1
+  Inc16(in=false, out=inc1);
+}

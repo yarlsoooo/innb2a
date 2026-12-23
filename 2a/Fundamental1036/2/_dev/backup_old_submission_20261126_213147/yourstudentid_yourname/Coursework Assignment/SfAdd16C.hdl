@@ -1,0 +1,18 @@
+// StockFlow helper: SfAdd16C
+// 16-bit adder that also reports the carry-out of bit 15.
+// carry = (a15 & b15) | ((a15 ^ b15) & ~sum15), the standard carry-out form.
+// The sum is computed on an internal wire because a chip's OUT pin may not be
+// read back inside the chip.
+CHIP SfAdd16C {
+    IN a[16], b[16];
+    OUT s[16], carry;
+    PARTS:
+    Add16(a=a, b=b, out=sumBits);
+    And16(a=sumBits, b=true, out=s);
+    SfMsb16(in=sumBits, out=sMsb);
+    And(a=a[15], b=b[15], out=bothOne);
+    Xor(a=a[15], b=b[15], out=differ);
+    Not(in=sMsb, out=notSMsb);
+    And(a=differ, b=notSMsb, out=carryIfDiffer);
+    Or(a=bothOne, b=carryIfDiffer, out=carry);
+}

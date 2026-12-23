@@ -1,0 +1,47 @@
+// StockFlow helper: SfAdd32
+// 32-bit adder over two 16-bit buses (low half, high half).
+//
+// Lecture 3 construction: a ripple-carry chain in which the carry out of each
+// bit is wired to the carry in of the next bit.  Bit 0 uses a HalfAdder
+// (two inputs, no carry in); bits 1..31 use FullAdders.  The carry out of
+// bit 15 is simply the wire between the low word and the high word, so no
+// carry-extension trick is needed.  The carry out of bit 31 is discarded.
+CHIP SfAdd32 {
+    IN alo[16], ahi[16], blo[16], bhi[16];
+    OUT slo[16], shi[16];
+    PARTS:
+    // Low word: bits 0..15
+    HalfAdder(a=alo[0], b=blo[0], sum=slo[0], carry=c0);
+    FullAdder(a=alo[1], b=blo[1], c=c0, sum=slo[1], carry=c1);
+    FullAdder(a=alo[2], b=blo[2], c=c1, sum=slo[2], carry=c2);
+    FullAdder(a=alo[3], b=blo[3], c=c2, sum=slo[3], carry=c3);
+    FullAdder(a=alo[4], b=blo[4], c=c3, sum=slo[4], carry=c4);
+    FullAdder(a=alo[5], b=blo[5], c=c4, sum=slo[5], carry=c5);
+    FullAdder(a=alo[6], b=blo[6], c=c5, sum=slo[6], carry=c6);
+    FullAdder(a=alo[7], b=blo[7], c=c6, sum=slo[7], carry=c7);
+    FullAdder(a=alo[8], b=blo[8], c=c7, sum=slo[8], carry=c8);
+    FullAdder(a=alo[9], b=blo[9], c=c8, sum=slo[9], carry=c9);
+    FullAdder(a=alo[10], b=blo[10], c=c9, sum=slo[10], carry=c10);
+    FullAdder(a=alo[11], b=blo[11], c=c10, sum=slo[11], carry=c11);
+    FullAdder(a=alo[12], b=blo[12], c=c11, sum=slo[12], carry=c12);
+    FullAdder(a=alo[13], b=blo[13], c=c12, sum=slo[13], carry=c13);
+    FullAdder(a=alo[14], b=blo[14], c=c13, sum=slo[14], carry=c14);
+    FullAdder(a=alo[15], b=blo[15], c=c14, sum=slo[15], carry=c15);
+    // High word: bits 16..31, starting from the low-word carry c15
+    FullAdder(a=ahi[0], b=bhi[0], c=c15, sum=shi[0], carry=c16);
+    FullAdder(a=ahi[1], b=bhi[1], c=c16, sum=shi[1], carry=c17);
+    FullAdder(a=ahi[2], b=bhi[2], c=c17, sum=shi[2], carry=c18);
+    FullAdder(a=ahi[3], b=bhi[3], c=c18, sum=shi[3], carry=c19);
+    FullAdder(a=ahi[4], b=bhi[4], c=c19, sum=shi[4], carry=c20);
+    FullAdder(a=ahi[5], b=bhi[5], c=c20, sum=shi[5], carry=c21);
+    FullAdder(a=ahi[6], b=bhi[6], c=c21, sum=shi[6], carry=c22);
+    FullAdder(a=ahi[7], b=bhi[7], c=c22, sum=shi[7], carry=c23);
+    FullAdder(a=ahi[8], b=bhi[8], c=c23, sum=shi[8], carry=c24);
+    FullAdder(a=ahi[9], b=bhi[9], c=c24, sum=shi[9], carry=c25);
+    FullAdder(a=ahi[10], b=bhi[10], c=c25, sum=shi[10], carry=c26);
+    FullAdder(a=ahi[11], b=bhi[11], c=c26, sum=shi[11], carry=c27);
+    FullAdder(a=ahi[12], b=bhi[12], c=c27, sum=shi[12], carry=c28);
+    FullAdder(a=ahi[13], b=bhi[13], c=c28, sum=shi[13], carry=c29);
+    FullAdder(a=ahi[14], b=bhi[14], c=c29, sum=shi[14], carry=c30);
+    FullAdder(a=ahi[15], b=bhi[15], c=c30, sum=shi[15], carry=carryOut);
+}

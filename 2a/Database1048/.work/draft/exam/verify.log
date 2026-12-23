@@ -1,0 +1,448 @@
+﻿SQLite library version: 3.53.1
+
+##############################################################################
+## 2024-25  Seller / Product / Sale
+##############################################################################
+OK  : CREATE TABLE Seller (sID INTEGER PRIMARY KEY, sName TEXT NOT NULL)
+OK  : CREATE TABLE Product (pID INTEGER PRIMARY KEY, pName TEXT NOT NULL, price INTEGER NOT NULL)
+OK  : CREATE TABLE Sale ( sID INTEGER NOT NULL, pID INTEGER NOT NULL, quantity INTEGER NOT NULL, PRIMARY KEY (sID, pID), FOREI...
+OK  : INSERT INTO Seller VALUES (1,'Alan'),(2,'Bob'),(3,'Carl')
+OK  : INSERT INTO Product VALUES (1,'Desk',100),(2,'Eraser',5),(3,'Folder',10)
+OK  : INSERT INTO Sale VALUES (1,1,10),(1,3,100),(2,2,1000),(2,3,10000),(3,1,1),(3,2,2),(3,3,5)
+
+== FK enforced check (should fail) ==
+OK: IntegrityError: FOREIGN KEY constraint failed
+
+== base tables ==
+-- SELECT * FROM Seller
+SQL: SELECT * FROM Seller
+OUT: [(1, 'Alan'), (2, 'Bob'), (3, 'Carl')]
+-- SELECT * FROM Product
+SQL: SELECT * FROM Product
+OUT: [(1, 'Desk', 100), (2, 'Eraser', 5), (3, 'Folder', 10)]
+-- SELECT * FROM Sale
+SQL: SELECT * FROM Sale
+OUT: [(1, 1, 10), (1, 3, 100), (2, 2, 1000), (2, 3, 10000), (3, 1, 1), (3, 2, 2), (3, 3, 5)]
+
+##############################################################################
+## 2024-25 Q2(1)(a)
+##############################################################################
+-- sigma_{sID=1}(Sale)
+SQL: SELECT * FROM Sale WHERE sID = 1
+OUT: [(1, 1, 10), (1, 3, 100)]
+-- sigma_{sID=1 and quantity>100}(Sale)
+SQL: SELECT * FROM Sale WHERE sID = 1 AND quantity > 100
+OUT: []
+
+##############################################################################
+## 2024-25 Q2(1)(b)
+##############################################################################
+-- sigma_{quantity>1000}(Sale)
+SQL: SELECT * FROM Sale WHERE quantity > 1000
+OUT: [(2, 3, 10000)]
+-- Seller natural-join sigma result
+SQL: SELECT * FROM Seller NATURAL JOIN (SELECT * FROM Sale WHERE quantity > 1000)
+OUT: [(2, 'Bob', 3, 10000)]
+-- pi_{sName}(...)
+SQL: SELECT DISTINCT sName FROM Seller s JOIN Sale a ON s.sID = a.sID WHERE a.quantity > 1000
+OUT: [('Bob',)]
+
+##############################################################################
+## 2024-25 Q2(1)(c)
+##############################################################################
+-- operand1 sigma
+SQL: SELECT * FROM Sale WHERE quantity < 200 AND pID = 3
+OUT: [(1, 3, 100), (3, 3, 5)]
+-- operand1 pi
+SQL: SELECT DISTINCT s.sName FROM Seller s JOIN (SELECT * FROM Sale WHERE quantity < 200 AND pID = 3) a ON s.sID = a.sID
+OUT: [('Alan',), ('Carl',)]
+-- operand2 sigma
+SQL: SELECT * FROM Sale WHERE quantity > 100 AND pID = 2
+OUT: [(2, 2, 1000)]
+-- operand2 pi
+SQL: SELECT DISTINCT s.sName FROM Seller s JOIN (SELECT * FROM Sale WHERE quantity > 100 AND pID = 2) a ON s.sID = a.sID
+OUT: [('Bob',)]
+-- intersection
+SQL: SELECT DISTINCT s.sName FROM Seller s JOIN (SELECT * FROM Sale WHERE quantity < 200 AND pID = 3) a ON s.sID = a.sID INTERSECT SELECT DISTINCT s.sName FROM Seller s JOIN (SELECT * FROM Sale WHERE quantity > 100 AND pID = 2) a ON s.sID = a.sID
+OUT: []
+
+##############################################################################
+## 2024-25 Q2(2) NATURAL JOIN / GROUP BY / MAX
+##############################################################################
+-- intermediate: the 7 joined rows
+SQL: SELECT Sale.sID, Sale.pID, Sale.quantity, Seller.sName, Product.pName, Product.price FROM Sale NATURAL JOIN Seller NATURAL JOIN Product ORDER BY Sale.sID, Sale.quantity
+OUT: [(1, 1, 10, 'Alan', 'Desk', 100), (1, 3, 100, 'Alan', 'Folder', 10), (2, 2, 1000, 'Bob', 'Eraser', 5), (2, 3, 10000, 'Bob', 'Folder', 10), (3, 1, 1, 'Carl', 'Desk', 100), (3, 2, 2, 'Carl', 'Eraser', 5), (3, 3, 5, 'Carl', 'Folder', 10)]
+-- the exam query (bare columns + MAX)
+SQL: SELECT sName, pName, MAX(quantity) AS 'Sold' FROM Sale NATURAL JOIN Seller NATURAL JOIN Product GROUP BY sID ORDER BY sID DESC
+OUT: [('Carl', 'Folder', 5), ('Bob', 'Folder', 10000), ('Alan', 'Folder', 100)]
+-- diagnostic: sID included
+SQL: SELECT sID, sName, pName, MAX(quantity) AS 'Sold' FROM Sale NATURAL JOIN Seller NATURAL JOIN Product GROUP BY sID ORDER BY sID DESC
+OUT: [(3, 'Carl', 'Folder', 5), (2, 'Bob', 'Folder', 10000), (1, 'Alan', 'Folder', 100)]
+
+##############################################################################
+## 2024-25 Q2(3) total revenue per seller
+##############################################################################
+-- intermediate: per-sale revenue
+SQL: SELECT s.sName, p.pName, a.quantity, p.price, a.quantity * p.price AS revenue FROM Seller s JOIN Sale a ON a.sID = s.sID JOIN Product p ON p.pID = a.pID ORDER BY s.sID, p.pID
+OUT: [('Alan', 'Desk', 10, 100, 1000), ('Alan', 'Folder', 100, 10, 1000), ('Bob', 'Eraser', 1000, 5, 5000), ('Bob', 'Folder', 10000, 10, 100000), ('Carl', 'Desk', 1, 100, 100), ('Carl', 'Eraser', 2, 5, 10), ('Carl', 'Folder', 5, 10, 50)]
+-- primary answer (INNER JOIN)
+SQL: SELECT s.sName, SUM(a.quantity * p.price) AS totalRevenue FROM Seller s JOIN Sale a ON a.sID = s.sID JOIN Product p ON p.pID = a.pID GROUP BY s.sID, s.sName ORDER BY s.sID
+OUT: [('Alan', 2000), ('Bob', 105000), ('Carl', 160)]
+-- robust variant (LEFT JOIN, keeps sellers with no sales)
+SQL: SELECT s.sName, COALESCE(SUM(a.quantity * p.price), 0) AS totalRevenue FROM Seller s LEFT JOIN Sale a ON a.sID = s.sID LEFT JOIN Product p ON p.pID = a.pID GROUP BY s.sID, s.sName ORDER BY s.sID
+OUT: [('Alan', 2000), ('Bob', 105000), ('Carl', 160)]
+
+##############################################################################
+## 2024-25 Q3(1)(2) Olympic ERD -> DDL (my design)
+##############################################################################
+OK  : CREATE TABLE Sport ( sportID INTEGER PRIMARY KEY, sportName TEXT NOT NULL UNIQUE)
+OK  : CREATE TABLE Event ( eventID INTEGER PRIMARY KEY, eventName TEXT NOT NULL, sportID INTEGER NOT NULL, UNIQUE (sportID, ev...
+OK  : CREATE TABLE Nation ( nationID INTEGER PRIMARY KEY, nationName TEXT NOT NULL UNIQUE)
+OK  : CREATE TABLE Athlete ( regNo INTEGER PRIMARY KEY, athleteName TEXT NOT NULL, gender TEXT NOT NULL CHECK (gender IN ('M',...
+OK  : CREATE TABLE Competition ( regNo INTEGER NOT NULL, eventID INTEGER NOT NULL, PRIMARY KEY (regNo, eventID), FOREIGN KEY (...
+OK  : CREATE TABLE Medal ( medalID INTEGER PRIMARY KEY, eventID INTEGER NOT NULL, rank INTEGER NOT NULL CHECK (rank BETWEEN 1 ...
+OK  : INSERT INTO Sport VALUES (1,'Athletics'),(2,'Swimming'),(3,'Gymnastics')
+OK  : INSERT INTO Nation VALUES (1,'China'),(2,'United States'),(3,'Great Britain'),(4,'Japan'),(5,'France')
+OK  : INSERT INTO Event VALUES (1,"Men's 100m Sprint",1),(2,"Women's 100m Sprint",1), (3,'Marathon',1),(4,"Men's 100m Freestyl...
+OK  : INSERT INTO Athlete VALUES (101,'Li Na','F','1998-03-01',1), (102,'Wang Wei','M','1996-07-12',1),(103,'Zhang Min','F','2...
+OK  : INSERT INTO Competition VALUES (101,1),(101,3),(102,1),(201,1),(201,4),(202,2), (203,4),(204,5),(301,8),(302,7),(401,8),...
+OK  : INSERT INTO Medal VALUES (1,1,1,201),(2,1,2,102),(3,1,3,401), (4,2,1,202),(5,2,2,501),(6,2,3,103), (7,3,1,101),(8,3,2,20...
+
+== FK enforced check (should fail: unknown nation) ==
+OK: IntegrityError: FOREIGN KEY constraint failed
+
+##############################################################################
+## 2024-25 Q3(3) top three countries by gold medals
+##############################################################################
+-- intermediate: gold medals with nation
+SQL: SELECT n.nationName, a.athleteName, m.rank FROM Nation n JOIN Athlete a ON a.nationID = n.nationID JOIN Medal m ON m.regNo = a.regNo WHERE m.rank = 1 ORDER BY n.nationName
+OUT: [('China', 'Li Na', 1), ('China', 'Zhang Min', 1), ('China', 'Zhang Min', 1), ('Great Britain', 'Tom Taylor', 1), ('Japan', 'Ken Sato', 1), ('United States', 'John Smith', 1), ('United States', 'Emily Davis', 1), ('United States', 'John Smith', 1)]
+-- full ranking before LIMIT
+SQL: SELECT n.nationName, COUNT(*) AS goldMedals FROM Nation n JOIN Athlete a ON a.nationID = n.nationID JOIN Medal m ON m.regNo = a.regNo WHERE m.rank = 1 GROUP BY n.nationID, n.nationName ORDER BY goldMedals DESC, n.nationName DESC
+OUT: [('United States', 3), ('China', 3), ('Japan', 1), ('Great Britain', 1)]
+-- answer: LIMIT 3
+SQL: SELECT n.nationName, COUNT(*) AS goldMedals FROM Nation n JOIN Athlete a ON a.nationID = n.nationID JOIN Medal m ON m.regNo = a.regNo WHERE m.rank = 1 GROUP BY n.nationID, n.nationName ORDER BY goldMedals DESC, n.nationName DESC LIMIT 3
+OUT: [('United States', 3), ('China', 3), ('Japan', 1)]
+
+##############################################################################
+## 2024-25 Q3(2) constraint demos (DDL 8 marks)
+##############################################################################
+-- UNIQUE(eventID, rank) blocks a second gold medal for event 1
+SQL: INSERT INTO Medal VALUES (99,1,1,101)
+ERR (expected): IntegrityError: UNIQUE constraint failed: Medal.eventID, Medal.rank
+-- CHECK(rank BETWEEN 1 AND 3) blocks rank 4
+SQL: INSERT INTO Medal VALUES (98,1,4,101)
+ERR (expected): IntegrityError: CHECK constraint failed: rank BETWEEN 1 AND 3
+-- FK blocks an athlete whose nation does not exist
+SQL: INSERT INTO Athlete VALUES (999,'X','M','2000-01-01',99)
+ERR (expected): IntegrityError: FOREIGN KEY constraint failed
+-- ON DELETE RESTRICT: cannot delete a nation with athletes
+SQL: DELETE FROM Nation WHERE nationID = 1
+ERR (expected): IntegrityError: FOREIGN KEY constraint failed
+-- ON DELETE RESTRICT: cannot delete an athlete holding medals
+SQL: DELETE FROM Athlete WHERE regNo = 201
+ERR (expected): IntegrityError: FOREIGN KEY constraint failed
+-- ON DELETE CASCADE demo: a competition row can be deleted
+SQL: DELETE FROM Competition WHERE regNo = 101
+OUT: []
+
+##############################################################################
+## 2023-24  Customer / Brand / Purchase
+##############################################################################
+OK  : CREATE TABLE Customer (cID INTEGER PRIMARY KEY, cName TEXT NOT NULL)
+OK  : CREATE TABLE Brand (bCode TEXT PRIMARY KEY, bName TEXT NOT NULL)
+OK  : CREATE TABLE Purchase ( cID INTEGER NOT NULL, bCode TEXT NOT NULL, pItem TEXT NOT NULL, pCost INTEGER NOT NULL, PRIMARY ...
+OK  : INSERT INTO Customer VALUES (1,'Tom'),(2,'John'),(3,'Mike')
+OK  : INSERT INTO Brand VALUES ('MSI','Micro-Star International'),('ROG','Republic of Gamers'), ('GALAX','Galaxy Microsystems'...
+OK  : INSERT INTO Purchase VALUES (1,'ROG','Graphic Card',18000),(1,'PGA','Memory',800), (1,'ROG','Monitor',5500),(2,'MSI','Gr...
+
+== FK enforced check (should fail) ==
+OK: IntegrityError: FOREIGN KEY constraint failed
+
+== base tables ==
+-- SELECT * FROM Customer
+SQL: SELECT * FROM Customer
+OUT: [(1, 'Tom'), (2, 'John'), (3, 'Mike')]
+-- SELECT * FROM Brand
+SQL: SELECT * FROM Brand
+OUT: [('MSI', 'Micro-Star International'), ('ROG', 'Republic of Gamers'), ('GALAX', 'Galaxy Microsystems'), ('GS', 'G.Skill'), ('COR', 'Corsair Gaming'), ('KT', 'Kingston'), ('HP', 'Hewlett-Packard'), ('PGA', 'PGA')]
+-- SELECT * FROM Purchase
+SQL: SELECT * FROM Purchase
+OUT: [(1, 'ROG', 'Graphic Card', 18000), (1, 'PGA', 'Memory', 800), (1, 'ROG', 'Monitor', 5500), (2, 'MSI', 'Graphic Card', 14500), (2, 'COR', 'Memory', 350), (3, 'GALAX', 'Graphic Card', 15000), (3, 'KT', 'Memory', 600), (3, 'HP', 'Monitor', 3000)]
+
+##############################################################################
+## 2023-24 Q2(a)(i)
+##############################################################################
+-- literal exam text: price is not an attribute of Purchase
+SQL: SELECT * FROM Purchase WHERE cID = 1 AND price > 5000
+ERR (expected): OperationalError: no such column: price
+-- reading price as pCost
+SQL: SELECT * FROM Purchase WHERE cID = 1 AND pCost > 5000
+OUT: [(1, 'ROG', 'Graphic Card', 18000), (1, 'ROG', 'Monitor', 5500)]
+
+##############################################################################
+## 2023-24 Q2(a)(ii)
+##############################################################################
+-- sigma_{pCost>2000}(Purchase)
+SQL: SELECT * FROM Purchase WHERE pCost > 2000
+OUT: [(1, 'ROG', 'Graphic Card', 18000), (1, 'ROG', 'Monitor', 5500), (2, 'MSI', 'Graphic Card', 14500), (3, 'GALAX', 'Graphic Card', 15000), (3, 'HP', 'Monitor', 3000)]
+-- Brand natural-join sigma result
+SQL: SELECT * FROM Brand NATURAL JOIN (SELECT * FROM Purchase WHERE pCost > 2000)
+OUT: [('ROG', 'Republic of Gamers', 1, 'Graphic Card', 18000), ('ROG', 'Republic of Gamers', 1, 'Monitor', 5500), ('MSI', 'Micro-Star International', 2, 'Graphic Card', 14500), ('GALAX', 'Galaxy Microsystems', 3, 'Graphic Card', 15000), ('HP', 'Hewlett-Packard', 3, 'Monitor', 3000)]
+-- pi_{bName}(...)
+SQL: SELECT DISTINCT b.bName FROM Brand b JOIN Purchase p ON b.bCode = p.bCode WHERE p.pCost > 2000 ORDER BY b.bName
+OUT: [('Galaxy Microsystems',), ('Hewlett-Packard',), ('Micro-Star International',), ('Republic of Gamers',)]
+
+##############################################################################
+## 2023-24 Q2(a)(iii)
+##############################################################################
+-- operand1 sigma
+SQL: SELECT * FROM Purchase WHERE pItem = 'Memory' AND pCost < 500
+OUT: [(2, 'COR', 'Memory', 350)]
+-- operand1 pi
+SQL: SELECT DISTINCT c.cName FROM Customer c JOIN (SELECT * FROM Purchase WHERE pItem = 'Memory' AND pCost < 500) p ON c.cID = p.cID
+OUT: [('John',)]
+-- operand2 sigma
+SQL: SELECT * FROM Purchase WHERE pItem = 'Graphic Card' AND pCost > 15000
+OUT: [(1, 'ROG', 'Graphic Card', 18000)]
+-- operand2 pi
+SQL: SELECT DISTINCT c.cName FROM Customer c JOIN (SELECT * FROM Purchase WHERE pItem = 'Graphic Card' AND pCost > 15000) p ON c.cID = p.cID
+OUT: [('Tom',)]
+-- union (exam asks for UNION)
+SQL: SELECT DISTINCT c.cName FROM Customer c JOIN (SELECT * FROM Purchase WHERE pItem = 'Memory' AND pCost < 500) p ON c.cID = p.cID UNION SELECT DISTINCT c.cName FROM Customer c JOIN (SELECT * FROM Purchase WHERE pItem = 'Graphic Card' AND pCost > 15000) p ON c.cID = p.cID
+OUT: [('John',), ('Tom',)]
+-- intersection (contrast: empty)
+SQL: SELECT DISTINCT c.cName FROM Customer c JOIN (SELECT * FROM Purchase WHERE pItem = 'Memory' AND pCost < 500) p ON c.cID = p.cID INTERSECT SELECT DISTINCT c.cName FROM Customer c JOIN (SELECT * FROM Purchase WHERE pItem = 'Graphic Card' AND pCost > 15000) p ON c.cID = p.cID
+OUT: []
+
+##############################################################################
+## 2023-24 Q2(b) NOT IN
+##############################################################################
+-- subquery result
+SQL: SELECT cID FROM Purchase WHERE pItem = 'Monitor'
+OUT: [(1,), (3,)]
+-- the exam query
+SQL: SELECT DISTINCT cName FROM Customer NATURAL JOIN Purchase WHERE cID NOT IN (SELECT cID FROM Purchase WHERE pItem = 'Monitor')
+OUT: [('John',)]
+
+##############################################################################
+## 2023-24 Q2(c) top-spend brand per customer
+##############################################################################
+-- intermediate: spend per customer/brand
+SQL: SELECT c.cID, c.cName, p.bCode, SUM(p.pCost) AS brandTotal FROM Customer c JOIN Purchase p ON c.cID = p.cID GROUP BY c.cID, c.cName, p.bCode ORDER BY c.cID, brandTotal DESC
+OUT: [(1, 'Tom', 'ROG', 23500), (1, 'Tom', 'PGA', 800), (2, 'John', 'MSI', 14500), (2, 'John', 'COR', 350), (3, 'Mike', 'GALAX', 15000), (3, 'Mike', 'HP', 3000), (3, 'Mike', 'KT', 600)]
+-- primary answer (correlated subquery)
+SQL: SELECT c.cName, p.bCode, SUM(p.pCost) AS totalSpend FROM Customer c JOIN Purchase p ON c.cID = p.cID GROUP BY c.cID, c.cName, p.bCode HAVING SUM(p.pCost) = ( SELECT MAX(brandTotal) FROM ( SELECT SUM(p2.pCost) AS brandTotal FROM Purchase p2 WHERE p2.cID = c.cID GROUP BY p2.bCode)) ORDER BY c.cName
+OUT: [('John', 'MSI', 14500), ('Mike', 'GALAX', 15000), ('Tom', 'ROG', 23500)]
+-- alternative answer (derived table)
+SQL: SELECT c.cName, t.bCode, t.brandTotal FROM Customer c JOIN (SELECT cID, bCode, SUM(pCost) AS brandTotal FROM Purchase GROUP BY cID, bCode) t ON t.cID = c.cID WHERE t.brandTotal = ( SELECT MAX(u.brandTotal) FROM (SELECT cID, bCode, SUM(pCost) AS brandTotal FROM Purchase GROUP BY cID, bCode) u WHERE u.cID = c.cID) ORDER BY c.cName
+OUT: [('John', 'MSI', 14500), ('Mike', 'GALAX', 15000), ('Tom', 'ROG', 23500)]
+
+##############################################################################
+## 2023-24 Q3(a)(b) GRP ERD -> DDL (my design)
+##############################################################################
+OK  : CREATE TABLE Teacher ( staffID INTEGER PRIMARY KEY, tName TEXT NOT NULL, gender TEXT NOT NULL CHECK (gender IN ('M','F')...
+OK  : CREATE TABLE Topic ( topicID INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL, staffID INTEGER NOT NU...
+OK  : CREATE TABLE Team ( teamID INTEGER PRIMARY KEY, teamName TEXT NOT NULL UNIQUE, supervisorID INTEGER NOT NULL, topicID IN...
+OK  : CREATE TABLE Student ( studentID INTEGER PRIMARY KEY, sName TEXT NOT NULL, gender TEXT NOT NULL CHECK (gender IN ('M','F...
+OK  : CREATE TABLE Assessment ( teamID INTEGER NOT NULL, staffID INTEGER NOT NULL, score INTEGER NOT NULL CHECK (score BETWEEN...
+OK  : INSERT INTO Teacher VALUES (1,'Alice Chen','F'),(2,'Bob Wang','M'), (3,'Carol Li','F'),(4,'David Xu','M'),(5,'Eve Zhang'...
+OK  : INSERT INTO Topic VALUES (1,'Smart Campus','A web app for campus services',1), (2,'Traffic Prediction','ML model for tra...
+OK  : INSERT INTO Team VALUES (1,'Team Alpha',1,1),(2,'Team Beta',2,2), (3,'Team Gamma',3,3),(4,'Team Delta',4,NULL)
+OK  : INSERT INTO Student VALUES (1001,'Amy Liu','F',1),(1002,'Ben Zhou','M',1), (1003,'Cindy Wu','F',2),(1004,'Dan Ma','M',2)...
+OK  : INSERT INTO Assessment VALUES (1,1,80),(1,2,75),(1,3,72), (2,1,60),(2,2,65),(2,3,70), (3,4,88),(3,5,90),(3,1,85), (4,2,7...
+
+== checks: topic unique per teacher / team ==
+-- teacher already provides a topic (should fail)
+SQL: INSERT INTO Topic VALUES (5,'Extra','x',1)
+ERR (expected): IntegrityError: UNIQUE constraint failed: Topic.staffID
+-- topic already allocated (should fail)
+SQL: INSERT INTO Team VALUES (5, "Team Epsilon", 1, 1)
+ERR (expected): IntegrityError: UNIQUE constraint failed: Team.topicID
+
+##############################################################################
+## 2023-24 Q3(c) students whose average team score >= 70
+##############################################################################
+-- intermediate: average score per team
+SQL: SELECT t.teamID, t.teamName, AVG(a.score) AS teamAverage FROM Team t JOIN Assessment a ON a.teamID = t.teamID GROUP BY t.teamID, t.teamName ORDER BY t.teamID
+OUT: [(1, 'Team Alpha', 75.66666666666667), (2, 'Team Beta', 65.0), (3, 'Team Gamma', 87.66666666666667), (4, 'Team Delta', 77.0)]
+-- answer
+SQL: SELECT s.studentID FROM Student s JOIN Assessment a ON a.teamID = s.teamID GROUP BY s.studentID HAVING AVG(a.score) >= 70 ORDER BY s.studentID
+OUT: [(1001,), (1002,), (1005,), (1006,)]
+-- diagnostic: with names
+SQL: SELECT s.studentID, s.sName, s.teamID FROM Student s JOIN Assessment a ON a.teamID = s.teamID GROUP BY s.studentID, s.sName, s.teamID HAVING AVG(a.score) >= 70 ORDER BY s.studentID
+OUT: [(1001, 'Amy Liu', 1), (1002, 'Ben Zhou', 1), (1005, 'Ella Sun', 3), (1006, 'Frank Hu', 4)]
+
+##############################################################################
+## 2023-24 Q2(d) transaction demo (ACID)
+##############################################################################
+-- before the transaction
+SQL: SELECT COUNT(*) FROM Customer
+OUT: [(3,)]
+-- inside the transaction (uncommitted)
+SQL: SELECT COUNT(*) FROM Customer
+OUT: [(4,)]
+-- after ROLLBACK: the insert is undone
+SQL: SELECT COUNT(*) FROM Customer
+OUT: [(3,)]
+-- after COMMIT: the insert is kept
+SQL: SELECT COUNT(*) FROM Customer
+OUT: [(4,)]
+
+##############################################################################
+## 2023-24 Q3(b) DDL constraint demos
+##############################################################################
+-- ON DELETE RESTRICT: students still reference team 1
+SQL: DELETE FROM Team WHERE teamID = 1
+ERR (expected): IntegrityError: FOREIGN KEY constraint failed
+-- ON DELETE CASCADE demo: removing a team assessment row is allowed
+SQL: DELETE FROM Assessment WHERE teamID = 4
+OUT: []
+
+##############################################################################
+## 2022  Student / Module / Mark
+##############################################################################
+OK  : CREATE TABLE Student (sID INTEGER PRIMARY KEY, sName TEXT NOT NULL)
+OK  : CREATE TABLE Module (mCode TEXT PRIMARY KEY, mTitle TEXT NOT NULL)
+OK  : CREATE TABLE Mark ( sID INTEGER NOT NULL, mCode TEXT NOT NULL, mark INTEGER NOT NULL CHECK (mark BETWEEN 0 AND 100), PRI...
+OK  : INSERT INTO Student VALUES (1,'Tom'),(2,'John'),(3,'Mike')
+OK  : INSERT INTO Module VALUES ('DBI','Databases and Interfaces'), ('PGA','Programming and Algorithms'), ('MCS','Mathematics ...
+OK  : INSERT INTO Mark VALUES (1,'DBI',30),(1,'PGA',60),(1,'MCS',80), (2,'DBI',60),(2,'MCS',45),(3,'DBI',71),(3,'PGA',35),(3,'...
+
+== FK enforced check (should fail) ==
+OK: IntegrityError: FOREIGN KEY constraint failed
+
+== base tables ==
+-- SELECT * FROM Student
+SQL: SELECT * FROM Student
+OUT: [(1, 'Tom'), (2, 'John'), (3, 'Mike')]
+-- SELECT * FROM Module
+SQL: SELECT * FROM Module
+OUT: [('DBI', 'Databases and Interfaces'), ('PGA', 'Programming and Algorithms'), ('MCS', 'Mathematics for Computer Scientists')]
+-- SELECT * FROM Mark
+SQL: SELECT * FROM Mark
+OUT: [(1, 'DBI', 30), (1, 'PGA', 60), (1, 'MCS', 80), (2, 'DBI', 60), (2, 'MCS', 45), (3, 'DBI', 71), (3, 'PGA', 35), (3, 'MCS', 60)]
+
+##############################################################################
+## 2022 Q2(a)(i)
+##############################################################################
+-- sigma_{sID=1 and mark>65}(Mark)
+SQL: SELECT * FROM Mark WHERE sID = 1 AND mark > 65
+OUT: [(1, 'MCS', 80)]
+
+##############################################################################
+## 2022 Q2(a)(ii)
+##############################################################################
+-- sigma_{mark<40}(Mark)
+SQL: SELECT * FROM Mark WHERE mark < 40
+OUT: [(1, 'DBI', 30), (3, 'PGA', 35)]
+-- Module natural-join sigma result
+SQL: SELECT * FROM Module NATURAL JOIN (SELECT * FROM Mark WHERE mark < 40)
+OUT: [('DBI', 'Databases and Interfaces', 1, 30), ('PGA', 'Programming and Algorithms', 3, 35)]
+-- pi_{mTitle}(...)
+SQL: SELECT DISTINCT m.mTitle FROM Module m JOIN Mark k ON m.mCode = k.mCode WHERE k.mark < 40 ORDER BY m.mTitle
+OUT: [('Databases and Interfaces',), ('Programming and Algorithms',)]
+
+##############################################################################
+## 2022 Q2(a)(iii)
+##############################################################################
+-- operand1 sigma
+SQL: SELECT * FROM Mark WHERE mark > 70 AND mCode = 'DBI'
+OUT: [(3, 'DBI', 71)]
+-- operand1 pi
+SQL: SELECT DISTINCT s.sName FROM Student s JOIN (SELECT * FROM Mark WHERE mark > 70 AND mCode = 'DBI') k ON s.sID = k.sID
+OUT: [('Mike',)]
+-- operand2 sigma
+SQL: SELECT * FROM Mark WHERE mark > 70 AND mCode = 'MCS'
+OUT: [(1, 'MCS', 80)]
+-- operand2 pi
+SQL: SELECT DISTINCT s.sName FROM Student s JOIN (SELECT * FROM Mark WHERE mark > 70 AND mCode = 'MCS') k ON s.sID = k.sID
+OUT: [('Tom',)]
+-- union
+SQL: SELECT DISTINCT s.sName FROM Student s JOIN (SELECT * FROM Mark WHERE mark > 70 AND mCode = 'DBI') k ON s.sID = k.sID UNION SELECT DISTINCT s.sName FROM Student s JOIN (SELECT * FROM Mark WHERE mark > 70 AND mCode = 'MCS') k ON s.sID = k.sID
+OUT: [('Mike',), ('Tom',)]
+
+##############################################################################
+## 2022 Q2(b) NOT IN / ORDER BY
+##############################################################################
+-- subquery result
+SQL: SELECT sID FROM Mark WHERE mark < 40
+OUT: [(1,), (3,)]
+-- the exam query
+SQL: SELECT sName, mTitle, mCode, mark FROM Student NATURAL JOIN Mark NATURAL JOIN Module WHERE sID NOT IN (SELECT sID FROM Mark WHERE mark < 40) ORDER BY mark
+OUT: [('John', 'Mathematics for Computer Scientists', 'MCS', 45), ('John', 'Databases and Interfaces', 'DBI', 60)]
+
+##############################################################################
+## 2022 Q2(c) average mark and range per student
+##############################################################################
+-- answer
+SQL: SELECT s.sID, s.sName, AVG(m.mark) AS avgMark, MAX(m.mark) - MIN(m.mark) AS markRange FROM Student s JOIN Mark m ON s.sID = m.sID GROUP BY s.sID, s.sName ORDER BY s.sID
+OUT: [(1, 'Tom', 56.666666666666664, 50), (2, 'John', 52.5, 15), (3, 'Mike', 55.333333333333336, 36)]
+-- LEFT JOIN variant (students without marks)
+SQL: SELECT s.sID, s.sName, AVG(m.mark) AS avgMark, MAX(m.mark) - MIN(m.mark) AS markRange FROM Student s LEFT JOIN Mark m ON s.sID = m.sID GROUP BY s.sID, s.sName ORDER BY s.sID
+OUT: [(1, 'Tom', 56.666666666666664, 50), (2, 'John', 52.5, 15), (3, 'Mike', 55.333333333333336, 36)]
+
+##############################################################################
+## 2022 Q3(a)(b) conference ERD -> DDL (my design)
+##############################################################################
+OK  : CREATE TABLE Participant ( participantID INTEGER PRIMARY KEY, pName TEXT NOT NULL, email TEXT NOT NULL UNIQUE)
+OK  : CREATE TABLE Paper ( paperID INTEGER PRIMARY KEY, title TEXT NOT NULL)
+OK  : CREATE TABLE Authorship ( participantID INTEGER NOT NULL, paperID INTEGER NOT NULL, PRIMARY KEY (participantID, paperID)...
+OK  : CREATE TABLE Assignment ( paperID INTEGER NOT NULL, reviewerID INTEGER NOT NULL, PRIMARY KEY (paperID, reviewerID), FORE...
+OK  : CREATE TABLE Review ( reviewID INTEGER PRIMARY KEY, paperID INTEGER NOT NULL, reviewerID INTEGER NOT NULL, recommendatio...
+OK  : INSERT INTO Participant VALUES (1,'Alice','alice@unnc.edu.cn'),(2,'Bob','bob@unnc.edu.cn'), (3,'Carol','carol@unnc.edu.c...
+OK  : INSERT INTO Paper VALUES (1,'Query Optimisation'),(2,'Graph Databases'), (3,'ER Modelling Patterns'),(4,'SQL Tutoring Sy...
+OK  : INSERT INTO Authorship VALUES (1,1),(2,1),(3,2),(4,3),(1,4),(5,5)
+OK  : INSERT INTO Assignment VALUES (1,3),(1,5),(1,6), (2,1),(2,4),(2,7), (3,2),(3,5),(3,7), (4,2),(4,3),(4,6), (5,1),(5,4),(5...
+OK  : INSERT INTO Review VALUES (1,1,3,'positive'),(2,1,5,'positive'),(3,1,6,'positive'), (4,2,1,'positive'),(5,2,4,'negative'...
+
+== checks ==
+-- reviewer 1 already reviewed paper 2 (unique assignment/review)
+SQL: INSERT INTO Review VALUES (99,2,1,'positive')
+ERR (expected): IntegrityError: UNIQUE constraint failed: Review.paperID, Review.reviewerID
+
+##############################################################################
+## 2022 Q3(c) accepted papers (all reviews positive)
+##############################################################################
+-- intermediate: all reviews
+SQL: SELECT * FROM Review ORDER BY paperID, reviewerID
+OUT: [(1, 1, 3, 'positive'), (2, 1, 5, 'positive'), (3, 1, 6, 'positive'), (4, 2, 1, 'positive'), (5, 2, 4, 'negative'), (6, 2, 7, 'positive'), (7, 3, 2, 'positive'), (8, 3, 5, 'positive'), (9, 3, 7, 'positive'), (10, 4, 2, 'negative'), (11, 4, 3, 'positive'), (12, 4, 6, 'positive'), (13, 5, 1, 'positive'), (14, 5, 4, 'positive'), (15, 5, 6, 'positive')]
+-- primary answer (NOT EXISTS)
+SQL: SELECT p.paperID FROM Paper p WHERE EXISTS (SELECT 1 FROM Review r WHERE r.paperID = p.paperID) AND NOT EXISTS (SELECT 1 FROM Review r WHERE r.paperID = p.paperID AND r.recommendation = 'negative') ORDER BY p.paperID
+OUT: [(1,), (3,), (5,)]
+-- alternative answer (GROUP BY/HAVING)
+SQL: SELECT r.paperID FROM Review r GROUP BY r.paperID HAVING SUM(CASE WHEN r.recommendation = 'negative' THEN 1 ELSE 0 END) = 0 ORDER BY r.paperID
+OUT: [(1,), (3,), (5,)]
+-- diagnostic: review tally per paper
+SQL: SELECT p.paperID, r.recommendation, COUNT(*) AS n FROM Paper p JOIN Review r ON r.paperID = p.paperID GROUP BY p.paperID, r.recommendation ORDER BY p.paperID, r.recommendation
+OUT: [(1, 'positive', 3), (2, 'negative', 1), (2, 'positive', 2), (3, 'positive', 3), (4, 'negative', 1), (4, 'positive', 2), (5, 'positive', 3)]
+
+##############################################################################
+## 2022 Q2(c) rounded variant
+##############################################################################
+-- same answer with ROUND(AVG,2)
+SQL: SELECT s.sName, ROUND(AVG(m.mark), 2) AS averageMark, MAX(m.mark) - MIN(m.mark) AS markRange FROM Student s JOIN Mark m ON s.sID = m.sID GROUP BY s.sID, s.sName ORDER BY s.sID
+OUT: [('Tom', 56.67, 50), ('John', 52.5, 15), ('Mike', 55.33, 36)]
+
+##############################################################################
+## 2022 Q3(b) DDL cascade demo
+##############################################################################
+-- authorships of paper 1 (before)
+SQL: SELECT COUNT(*) FROM Authorship WHERE paperID = 1
+OUT: [(2,)]
+-- reviews of paper 1 (before)
+SQL: SELECT COUNT(*) FROM Review WHERE paperID = 1
+OUT: [(3,)]
+-- ON DELETE CASCADE: delete paper 1
+SQL: DELETE FROM Paper WHERE paperID = 1
+OUT: []
+-- authorships of paper 1 (after)
+SQL: SELECT COUNT(*) FROM Authorship WHERE paperID = 1
+OUT: [(0,)]
+-- reviews of paper 1 (after)
+SQL: SELECT COUNT(*) FROM Review WHERE paperID = 1
+OUT: [(0,)]
+
+##############################################################################
+TOTAL successful SQL statements: 75
+FAILED statements: 0

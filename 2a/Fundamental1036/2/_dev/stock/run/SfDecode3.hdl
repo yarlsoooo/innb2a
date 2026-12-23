@@ -1,0 +1,23 @@
+// StockFlow helper: SfDecode3
+// 3-to-8 decoder. Exactly one d<i> output is high when addr = i.
+// Produces the per-slot write enables of a direct load.
+CHIP SfDecode3 {
+    IN addr[3];
+    OUT d0, d1, d2, d3, d4, d5, d6, d7;
+    PARTS:
+    Not(in=addr[0], out=na0);
+    Not(in=addr[1], out=na1);
+    Not(in=addr[2], out=na2);
+    And(a=na2, b=na1, out=half01);
+    And(a=half01, b=na0, out=d0);
+    And(a=half01, b=addr[0], out=d1);
+    And(a=na2, b=addr[1], out=half23);
+    And(a=half23, b=na0, out=d2);
+    And(a=half23, b=addr[0], out=d3);
+    And(a=addr[2], b=na1, out=half45);
+    And(a=half45, b=na0, out=d4);
+    And(a=half45, b=addr[0], out=d5);
+    And(a=addr[2], b=addr[1], out=half67);
+    And(a=half67, b=na0, out=d6);
+    And(a=half67, b=addr[0], out=d7);
+}

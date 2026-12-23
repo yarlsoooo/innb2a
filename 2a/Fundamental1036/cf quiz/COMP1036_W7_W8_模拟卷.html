@@ -1,0 +1,277 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>COMP1036 W7-W8 模拟卷</title><style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 10.5pt; line-height: 1.45; color:#111; }
+h1 { font-size: 20pt; color:#003c71; border-bottom: 2px solid #003c71; padding-bottom:4px; }
+h2 { font-size: 14pt; color:#003c71; margin-top: 16px; border-left: 5px solid #e87722; padding-left:8px; }
+h3 { font-size: 12pt; color:#1a4f8a; margin-top: 12px; }
+table { border-collapse: collapse; margin: 6px 0 10px; font-size: 9.2pt; }
+th, td { border: 1px solid #666; padding: 3px 6px; text-align: center; }
+th { background: #e8eef5; }
+pre { background: #f4f6f8; border-left: 4px solid #003c71; padding: 8px 10px; font-family: Consolas, monospace;
+      font-size: 9.2pt; white-space: pre-wrap; page-break-inside: avoid; }
+code { font-family: Consolas, monospace; background:#f0f2f4; padding: 0 2px; }
+blockquote { border-left: 4px solid #e87722; background:#fff7ef; margin:8px 0; padding:6px 10px; }
+ul, ol { margin: 4px 0 8px 20px; }
+li { margin: 2px 0; }
+hr { border: 0; border-top: 1px dashed #999; margin: 10px 0; }
+</style></head><body><h1>COMP1036 Week 7–8 模拟卷（限时 50 分钟）</h1>
+
+<blockquote>先合上指南独立做，做完再对最后面的答案。满分 54 分。<br/>建议时间：Q1 5&#x27;、Q2 5&#x27;、Q3 12&#x27;、Q4 8&#x27;、Q5 14&#x27;、Q6 6&#x27;、Q7 4&#x27;。</blockquote>
+
+<hr/>
+
+<h2>Q1（6 分）触发器表格</h2>
+
+<p>(a) 补全 D 和 T 触发器的特性表：</p>
+
+<table>
+<tr><th>D</th><th>Q(t+1)</th></tr>
+<tr><td>0</td><td></td></tr>
+<tr><td>1</td><td></td></tr>
+</table>
+
+<table>
+<tr><th>T</th><th>Q(t+1)</th></tr>
+<tr><td>0</td><td></td></tr>
+<tr><td>1</td><td></td></tr>
+</table>
+
+<p>(b) 补全 JK 触发器的激励表：</p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>J</th><th>K</th></tr>
+<tr><td>0</td><td>0</td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td></td><td></td></tr>
+</table>
+
+<p>(c) 写出由 Q(t) 和 Q(t+1) 求 T 输入的公式：T = ________</p>
+
+<hr/>
+
+<h2>Q2（6 分）画波形</h2>
+
+<p>一个<strong>负边沿触发</strong>的 D 触发器和一个<strong>负边沿触发</strong>的 T 触发器，初态 Q=1。六个时钟下降沿到来时，输入值依次为：</p>
+
+<table>
+<tr><th>下降沿</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>D</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>T</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+</table>
+
+<p>分别写出六个下降沿之后 QD、QT 的值（Q 在边沿之间保持不变）。</p>
+
+<hr/>
+
+<h2>Q3（12 分）电路分析</h2>
+
+<p>一个时序电路有 2 个 D 触发器（输出 Q1、Q0）、1 个输入 X、1 个输出 Z，连接关系为：</p>
+
+<pre><code>D1 = Q0
+D0 = X
+Z  = Q1 · X</code></pre>
+
+<p>(a) 写出 state table（8 行，列：Q1 Q0 X | Q1* Q0* | Z）。</p>
+<p>(b) 画出 state diagram（4 个节点）。</p>
+<p>(c) 它是 Mealy 还是 Moore？说明理由。</p>
+<p>(d) 用一句话描述电路功能。</p>
+
+<hr/>
+
+<h2>Q4（8 分）简答</h2>
+
+<p>(a) 某 circuit 有 3 个 FF、2 个输入、1 个输出，全部用 D FF。state table 有多少行？多少列？写出计算式。</p>
+<p>(b) 若改成 2 个 JK FF + 1 个 D FF，1 个输入、1 个输出，列数是多少？</p>
+<p>(c) Mealy 和 Moore 状态机的输出分别取决于什么？同一个序列检测器，哪种需要更多状态？多几个？</p>
+<p>(d) 设计时为什么可以把未使用状态对应的 K-map 格填 X？这样做的潜在风险是什么？</p>
+
+<hr/>
+
+<h2>Q5（14 分）设计序列检测器</h2>
+
+<p>用 <strong>D 触发器</strong>设计一个 <strong>Mealy</strong> 序列检测器，检测输入序列 <strong>1011</strong>（允许重叠，overlapping）。要求：</p>
+
+<p>(a) 画出 state diagram（状态用 A、B、C、D 表示已匹配的前缀）。</p>
+<p>(b) 需要几个 FF？state table 多少行？</p>
+<p>(c) 给状态编码并列出 state table。</p>
+<p>(d) 用 K-map 求 D1、D0、Z 的最简表达式。</p>
+<p>(e) 画出电路结构（文字描述门电路即可）。</p>
+
+<hr/>
+
+<h2>Q6（6 分）JK 计数器设计</h2>
+
+<p>用 <strong>JK 触发器</strong>设计一个 2-bit 计数器，状态按 <strong>00 → 01 → 11 → 10 → 00</strong> 循环（Gray 码顺序）。</p>
+
+<p>(a) 列出状态表和每个 FF 的 J、K 输入（含 don&#x27;t care）。</p>
+<p>(b) 求 J1、K1、J0、K0 的表达式。</p>
+
+<hr/>
+
+<h2>Q7（4 分）K-map 化简</h2>
+
+<p>用 K-map 求最简 SOP：</p>
+
+<pre><code>F(A,B,C,D) = Σm(0,1,2,5,6,7,8,9,10,14),  d(3,11,15)</code></pre>
+
+<hr/>
+
+<h1>答案与评分点</h1>
+
+<h2>Q1（6 分）</h2>
+
+<p>(a) D：0→0，1→1；T：0→Q(t)，1→Q&#x27;(t)。（2 分）</p>
+
+<p>(b)</p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>J</th><th>K</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>X</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+</table>
+
+<p>（2 分，X 漏写扣分）</p>
+
+<p>(c) <code>T = Q(t) ⊕ Q(t+1)</code>（2 分）</p>
+
+<h2>Q2（6 分）</h2>
+
+<p>在每个下降沿用边沿前的输入决定新 Q：</p>
+
+<table>
+<tr><th>下降沿</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>D</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><strong>QD</strong></td><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>0</strong></td></tr>
+<tr><td>T</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td><strong>QT</strong></td><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>0</strong></td><td><strong>1</strong></td></tr>
+</table>
+
+<p>QT 推导：初值 1；第 1 拍 T=1 翻转→0；第 2 拍 T=1→1；第 3、4 拍 T=0 保持 1；第 5 拍 T=1→0；第 6 拍 T=1→1。</p>
+<p>（QD 3 分，QT 3 分；边沿之间必须画水平线）</p>
+
+<h2>Q3（12 分）</h2>
+
+<p>(a) 8 行：</p>
+
+<table>
+<tr><th>Q1</th><th>Q0</th><th>X</th><th>Q1* = Q0</th><th>Q0* = X</th><th>Z = Q1·X</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<p>(b) 4 个节点，每个 2 条出边（格式 X/Z）：</p>
+
+<table>
+<tr><th>From</th><th>X=0</th><th>X=1</th></tr>
+<tr><td>00</td><td>00 / 0</td><td>01 / 0</td></tr>
+<tr><td>01</td><td>10 / 0</td><td>11 / 0</td></tr>
+<tr><td>10</td><td>00 / 0</td><td>01 / 1</td></tr>
+<tr><td>11</td><td>10 / 0</td><td>11 / 1</td></tr>
+</table>
+
+<p>(c) <strong>Mealy</strong>：Z 取决于 current state（Q1）和 input（X），同一状态 10 下 X=1 时 Z=1、X=0 时 Z=0。（2 分）</p>
+
+<p>(d) 2-bit shift register：每个时钟把 X 移入 Q0、旧 Q0 移到 Q1；Z=1 表示&quot;上一个输入和当前输入都是 1&quot;（检测连续两个 1）。（2 分）</p>
+
+<h2>Q4（8 分）</h2>
+
+<p>(a) 行数 = 2^(2+3) = <strong>32</strong>；列数 = 2 输入 + 1 输出 + 2×3 + 3 个 D 输入 = 2+1+6+3 = <strong>12</strong>。（2 分）</p>
+
+<p>(b) 列数 = 1 + 1 + 2×3 + (2×2 + 1) = 1+1+6+5 = <strong>13</strong>。（2 分）</p>
+
+<p>(c) Moore 只取决于 current state；Mealy 取决于 current state + input。（2 分）同一序列检测器，Moore 多 1 个状态（序列长度+1）。（1 分）</p>
+
+<p>(d) 未使用状态不会出现在正常工作循环中，可作为 don&#x27;t care 化简；（1 分）</p>
+<p>风险：上电/干扰可能进入未使用状态，此时输出/次态未定义，电路可能卡死；稳健设计应把未用状态指向复位状态或已知状态。（1 分）</p>
+
+<h2>Q5（14 分）</h2>
+
+<p>(a) 状态 = 已匹配前缀：A=空、B=1、C=10、D=101。转移（Mealy，边格式 X/Z）：</p>
+
+<table>
+<tr><th>状态</th><th>X=0</th><th>X=1</th></tr>
+<tr><td>A</td><td>A / 0</td><td>B / 0</td></tr>
+<tr><td>B</td><td>C / 0</td><td>B / 0</td></tr>
+<tr><td>C</td><td>A / 0</td><td>D / 0</td></tr>
+<tr><td>D</td><td>C / 0</td><td><strong>B / 1</strong></td></tr>
+</table>
+
+<p>（4 分；D 收到 1 补全 1011，输出 1 且回到 B——因为重叠，末尾的 1 可作为下一个 1011 的开头）</p>
+
+<p>(b) 4 个状态 → 2 个 FF；行数 = 2^(1+2) = <strong>8</strong>。（2 分）</p>
+
+<p>(c) 编码 A=00、B=01、C=10、D=11（Q1Q0）：</p>
+
+<table>
+<tr><th>Q1</th><th>Q0</th><th>X</th><th>Q1*</th><th>Q0*</th><th>Z</th><th>D1 = Q1*</th><th>D0 = Q0*</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</table>
+
+<p>（3 分）</p>
+
+<p>(d)</p>
+
+<pre><code>D1 = Q0·X&#x27; + Q1·Q0&#x27;·X
+D0 = X
+Z  = Q1·Q0·X</code></pre>
+
+<p>（3 分；D0 直接等于 X 是本题的巧妙点：新输入总是移入 Q0）</p>
+
+<p>(e) D0 直接接 X；D1 由一个 <code>Q0 X&#x27;</code> 与门和一个 <code>Q1 Q0&#x27; X</code> 与门或起来；Z 用三输入与门 <code>Q1 Q0 X</code>；两个 D FF 共用 CLK。（2 分）</p>
+
+<h2>Q6（6 分）</h2>
+
+<p>(a) 状态 00、01、11、10。对每个 FF 用激励表：</p>
+
+<table>
+<tr><th>Q1 Q0</th><th>次态</th><th>J1</th><th>K1</th><th>J0</th><th>K0</th></tr>
+<tr><td>0 0</td><td>0 1</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+<tr><td>0 1</td><td>1 1</td><td>1</td><td>X</td><td>X</td><td>0</td></tr>
+<tr><td>1 1</td><td>1 0</td><td>X</td><td>0</td><td>X</td><td>1</td></tr>
+<tr><td>1 0</td><td>0 0</td><td>X</td><td>1</td><td>0</td><td>X</td></tr>
+</table>
+
+<p>（3 分）</p>
+
+<p>(b) K-map 化简得：</p>
+
+<pre><code>J1 = Q0        K1 = Q0&#x27;
+J0 = Q1&#x27;       K0 = Q1</code></pre>
+
+<p>（3 分）</p>
+
+<h2>Q7（4 分）</h2>
+
+<pre><code>F = B&#x27; + C + A&#x27;D</code></pre>
+
+<p>（4 分；三个组：B&#x27;（8 格）、C（4 格）、A&#x27;D（4 格，含 don&#x27;t care）。若写出其他等价最简式同样给分。）</p>
+
+<hr/>
+
+<h2>自评</h2>
+
+<table>
+<tr><th>得分</th><th>建议</th></tr>
+<tr><td>≥ 45</td><td>状态很好，重点看指南 §4 速记卡，保持手感</td></tr>
+<tr><td>35–44</td><td>回看错题对应小节，把 011010 检测器和加/减计数器 K-map 再手推一遍</td></tr>
+<tr><td>25–34</td><td>三张表 + 两个流程还不够熟，按指南 §5 的 3 小时计划重来</td></tr>
+<tr><td>&lt; 25</td><td>先背 §4 速记卡和 §2.1 三张表，再重做 Q1–Q3（这些是最容易拿的分）</td></tr>
+</table>
+</body></html>

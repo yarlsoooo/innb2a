@@ -1,0 +1,484 @@
+Entity Relationship Modelling
+
+
+Mattew Pike & Yanwen Mao
+
+Univeristy of Nottingham Ningbo China (UNNC)
+Overview
+Content
+
+
+
+
+     Database Design
+     Entity Relationship Model
+           Entity
+           Attributes
+           Relationship
+           E/R Diagrams
+
+
+
+
+                                  1
+Learning Outcomes
+
+
+
+
+     Understand what is database design.
+     Understand what is the Entity Relationship Model.
+     Familiar with each components in the ER Model.
+     Understand what is an E/R Diagrams.
+
+
+
+
+                                                          2
+Database Design
+Recap
+
+
+  What have we learnt so far?
+
+     Some database concepts ...
+     Relational Model
+     Relational Algebra
+
+  What can we do?
+
+     Represent data in the form of relations.
+     Write relational algebra to operate on relations.
+     Generate relations that satisfy given relational algebra.
+
+
+                                                                  3
+Database Design
+
+
+
+  We yet haven’t leanrt how to design relations/tables...
+
+     Logical Design
+          Create the database in a given DBMS.
+     Conceptual Design
+          Build a model independent of the choice of DBMS.
+     Physical Design
+          How to organise the storage in the hardware.
+
+  We will focus on Conceptual Design in this lecture.
+
+
+
+                                                              4
+Entity Relationship Model
+Entity Relationship Model
+
+
+
+   In a University database, we might have data for students, modules and lecturers.
+
+      Students might have their IDs, Names and Age.
+      Students may have relationship with modules and lecturers.
+
+   Questions:
+
+      How many relation/tables do we need?
+      How many attributes in each relation?
+      What are the keys?
+
+
+
+                                                                                       5
+Example: University Database
+
+
+
+
+               University
+               sID sName      sAge   mId     mName   lId   lName   lAge
+               ...  ...       ...    ...     ...     ...   ...     ...
+
+     What are the potential primary keys?
+     Is it a good database design? Why?
+
+
+
+
+                                                                          6
+Entity Relationship Model
+
+Entity Relationship Model are often
+represented as ER  Diagrams.
+                 Entity/Relationship
+                                           Lecturer
+              Diagrams
+   A conceptual view of the database.
+                                                               ID
+   Independent of the choice of DBMS.
+                E/R Models are often
+                                                      Name             Age
+   Can identify problems    asaE/R
+                 representedin    design
+                  diagrams
+
+                  ● A conceptual view of   Tutors            Student
+                    database
+                  ● Independent of the
+                    choice of DBMS
+                  ● Can identify some
+                    problems in a design
+                                           Module            Studies
+
+
+                                                                             7
+Entity Relationship Diagram
+
+Basic Components in an ER Diagram:
+   Entities: objects
+                Entity/Relationship
+                      or things of interest.
+                                                 Lecturer
+                Diagrams of an entity.
+   Attributes: properties                                           ID
+   Relationships:E/R
+                    links between
+                      Models         entities.
+                             are often
+                   represented as E/R                       Name             Age
+                   diagrams
+
+                   ● A conceptual view of        Tutors            Student
+                     database
+                   ● Independent of the
+                     choice of DBMS
+                   ● Can identify some
+                     problems in a design
+                                                 Module            Studies
+
+
+                                                                                   8
+Entities
+
+
+
+
+      Entities represent objects or things of interest.
+            Physical things like students, lecturers, employee and products.
+            More abstract things like modules, orders and projects.
+      Entity types:
+            A group of objects with same properties, e.g., Lecturer.
+      Entity instance (occurrence):
+            A uniquely identifiable of that particular type, e.g., Yanwen Mao is an instance of
+             Lecturer.
+
+
+
+
+                                                                                                   9
+Example: Entities
+
+
+  Entity/Relationship
+                                Lecturer
+  Diagrams
+                                                    ID
+
+   E/R Models are often
+   represented as E/R                      Name             Age
+   diagrams
+
+   ● A conceptual view of        Tutors           Student
+     database
+   ● Independent of the
+     choice of DBMS
+   ● Can identify some
+     problems in a design
+                                Module            Studies
+
+
+
+
+   What are entities in this ER Diagram?
+                                                                  10
+Example: Entities
+
+  E/R: Diagramming
+                                 Lecturer
+  Entities
+                                                         ID
+
+   ● In E/R Diagrams, we
+     will represent                             Name             Age
+     Entities as boxes
+     with rounded corners
+                                  Tutors               Student
+   ● The box is labelled
+     with the name of the
+     class of objects
+     represented by that
+     entity
+                                  Module               Studies
+
+
+
+
+       Entities are represented as boxes with rounded corners.
+       Each box is labelled with the name of the entity type.
+                                                                       11
+Attributes
+
+
+
+
+      Attributes are facts, aspects, properties or other details about an entity.
+          Students have IDs, names and so on.
+          Projects have titles, codes ...
+      An Attribute has
+          A name.
+          An associated entity (type? or instance?).
+          Domains of possible values.
+          Each instance of the associated entity has a value from the domain.
+
+
+
+
+                                                                                     12
+Example: Attributes
+
+
+  Entity/Relationship
+                                Lecturer
+  Diagrams
+                                                          ID
+
+   E/R Models are often
+   represented as E/R                            Name             Age
+   diagrams
+
+   ● A conceptual view of        Tutors                 Student
+     database
+   ● Independent of the
+     choice of DBMS
+   ● Can identify some
+     problems in a design
+                                Module                  Studies
+
+
+
+
+   What are the attributes in this ER Diagram?
+                                                                        13
+Example: Attributes
+
+  E/R: Diagram
+                                 Lecturer
+  Attributes
+                                                         ID
+
+   ● In an E/R Diagram
+     attributes are drawn                       Name             Age
+     as ovals
+   ● Each attribute is
+     linked to its entity by      Tutors               Student
+     a line
+   ● The name of the
+     attribute is written in
+     the oval
+
+                                  Module               Studies
+
+
+
+
+       Attributes are drawn as ovals.
+       Each attribute is linked to its entity by a line.
+       The name of the attribute is written in the oval.              14
+Relationships
+
+
+
+      Relationships are associations between two or more entities.
+          Each student takes several modules.
+          Each module is taught by a lecturer.
+          Each employee works for a company.
+      A Relationship has
+          A name.
+          A set of entities that participate in them.
+          A degree.
+          A cardinality ratio.
+
+
+
+
+                                                                      15
+  Relationship type: an
+● Relationships                                       ● Relationship instance: a
+  association between                                   uniquely identifiable
+  twoorRelationship
+            more entityType: an association between twoassociation
+                            types.                                         that includes
+                                                          or more entity types.
+        Relationship Instance: a uniquely identifiable association that includes one
+                                                        one instance from each
+         instance from each participating entity type.
+                                                        participating entity type.
+                      Student              Studies             Module
+
+
+                        s1                   r1                  m1
+
+                                             r2                  m2
+
+                        s2                   r3                  m3
+
+
+
+
+                                                                                       16
+Degree of a Relationship
+
+
+
+
+      Degree of a Relationship: the number of participating entity (type? or
+       instance?)
+
+      Examples:
+          A teacher teaches a particular course.
+          A module may have other modules as its prerequisites.
+
+
+
+
+                                                                                17
+Cardinality Ratio
+
+
+      Each entity instance in a relationship can participate in zero, one or more than
+       one instance of that relationship.
+      We are not considering zero instance here.
+      Three types of relationships with different cardinality ratio:
+           One to One (1:1)
+                E.g., each lecturer has a unique office, and offices are all single occupancy.
+           One to Many (1:M)
+                E.g., a lecturer may tutor many students, but each student has exactly one tutor.
+           Many to Many (M:M)
+                E.g., Each student takes several modules and each module is taken by several
+                 students.
+
+
+                                                                                                     18
+Example: Relationship
+
+   E/R: Diagram                 Lecturer
+   Relationships
+                                                        ID
+
+    ● Relationships are
+      shown as links                           Name             Age
+      between two entities
+    ● The name is given in
+      a diamond box              Tutors               Student
+    ● The ends of the link
+      show cardinality
+
+
+
+   One                Many      Module                Studies
+
+
+
+
+     Relationships are shown as links between entities.
+     The name is given in a diamond box.
+     The ends of the link show cardinality ratio.                    19
+ER Diagram
+
+             lID            Name              Age
+
+
+
+
+                           Lecturer
+                                                    sID   Name      Age
+
+
+
+                            Tutors                        Student
+
+
+
+
+                           Module                         Studies
+
+
+
+
+                   mCode              Title
+                                                                          20
+Relational Model vs ER Diagram
+
+
+
+
+                       Relational Model   ER Diagram
+                       Relation
+                       Tuple
+                       Attribute
+                       Primary Key
+                       Foreign Key
+
+
+
+
+                                                       21
+Relational Model vs ER Diagram
+
+
+
+
+                      Relational Model   ER Diagram
+                      Relation           Entity Type
+                      Tuple              Entity Instance
+                      Attribute          Attribute
+                      Primary Key        Attribute
+                      Foreign Key        1:M relationship
+
+
+
+
+                                                            22
+ER Diagram to Relations
+
+                       lID            Name              Age
+
+
+
+
+                                     Lecturer
+                                                              sID   Name        Age
+
+
+
+                                      Tutors                        Student
+
+
+
+
+                                     Module                         Studies
+
+
+
+
+                             mCode              Title
+
+
+
+
+          Lecturer                                                            Student
+          lID Name    Age                                                     sID Name   Age   lID
+
+  How about M:M relationship between Student and Module?
+                                                                                                     23
+

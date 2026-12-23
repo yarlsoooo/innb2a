@@ -1,0 +1,6 @@
+CHIP ProbeDec {
+  IN sel[3];
+  OUT d0, d1, d2, d3, d4, d5, d6, d7;
+  PARTS:
+  DMux8Way(in=true, sel=sel, a=d0, b=d1, c=d2, d=d3, e=d4, f=d5, g=d6, h=d7);
+}

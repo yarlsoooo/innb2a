@@ -1,0 +1,8 @@
+// StockFlow helper: SfZext1
+// Zero-extends a single bit to a 16-bit bus (used for the valid-record count).
+CHIP SfZext1 {
+    IN in;
+    OUT out[16];
+    PARTS:
+    And(a=in, b=true, out=out[0]);
+}

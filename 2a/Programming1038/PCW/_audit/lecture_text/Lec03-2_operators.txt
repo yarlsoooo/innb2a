@@ -1,0 +1,352 @@
+Week 3 - Lecture 2
+   Operators
+  Edited by: Nazia Anwar
+       Autumn 2026
+
+                           1 / 32
+Overview
+• Operators
+• Meaningful names
+• Encapsulation and Refactoring
+
+
+
+
+                                  2 / 32
+Operator Precedence
+• 7 + 5 * 3 – 1 = 21     * has higher precedence
+  7 * 4 / 2 + 5 = 19     * and / are left associative
+
+• a = 7 + (5 * 3) – 1;
+  rather than (7 + 5) * (3 – 1);
+
+• a = (((7 * 4) / 2) + 5);
+
+
+                                                    3 / 32
+Operator Associativity
+• Suggestion: ALWAYS use brackets and simplify
+  your statements!
+
+
+
+
+              Source: https://www.geeksforgeeks.org/operator-precedence-and-associativity-in-c/   4 / 32
+Assignment and Arithmetic Operators
+                                                Watch out for types e.g.,
+• Assignment (=)                                int a;
+                                                float b;
+  int a, b, c;                                  b = a = 10.22;
+  a = b = c = 10;          From right to left
+
+
+           MUST be int % int
+
+
+• Arithmetic
+  +-*/%
+
+
+                                                                        5 / 32
+Increment and Decrement Operators
+
+• int a = 4;
+  a++; a = ?
+
+• int a = 4, b;
+  b = a++; a = ?
+                   b=?
+
+
+• int a = 1, b = 2, c = 3, d;
+  d = (++a)-(b--)+(--c);
+    a = ? b = ? c =? d = ?
+
+                                    6 / 32
+Increment and Decrement Operators
+
+• int a = 4;
+  a++; a = a + 1 = 5
+
+• int a = 4, b;
+  b = a++; b = a; a = a + 1 = 5
+                     b = 4!!!
+
+
+• int a = 1, b = 2, c = 3, d;
+  d = (++a)-(b--)+(--c);
+     d=2–2+2=2
+     a, b, c become 2, 1, 2
+                                    7 / 32
+Relational Operators
+>, >=, <, <=, !=, ==
+
+
+
+
+                       8 / 32
+Not Operator
+• Every non-zero
+  number is true.
+• Not operator (!) acts
+  on a single operand
+  int a = 4;
+  printf("%d\n", !a);
+                        Display zero
+
+    if(!a) is equivalent to if(a == 0)
+
+    if(a) is equivalent to if (a != 0)
+                                         9 / 32
+Avoid Implicit Statements
+Try your best to avoid implicit statements.
+
+
+
+
+Operators                                     10 / 32
+Compound Operators
+• exp1 op= exp2
+• exp1 = exp1 op (exp2)
+
+  Now … let’s suppose that a = 4 and b = 2
+               a=a+6                        = 10
+  a += 6;
+  a *= b + 3; a = a * (b + 3) = 4 * (2 + 3) = 20
+  a -= b + 8; a = a – (b + 8) = 4 – (2 + 8) = -6
+  a /= b;      a=a/b=4/2                    =2
+
+  a %= b + 1; a = a % (b + 1) = 4 % (2 + 1) = 1
+                                                   11 / 32
+Logical && Operators
+• && is left associative, returns 1 if all operands
+  are true
+
+• int a = 10, b = 20, c;
+  c = (a > 15) && (++b > 15);
+
+                                Since the first operand (a > 15)
+• printf("%d %d\n", c, b);      is false, the second operand is
+                                not evaluated, the program
+                                displays 0 and 20;
+
+
+
+                                                              12 / 32
+Logical && Operators (2)
+• a
+
+
+
+
+                           13 / 32
+Logical II Operators
+• || returns 1 if at least one of operands is
+  true
+
+• int a = 10, b = 20, c;
+  c = (a > 5) || (++b > 15);
+
+                                Since the first operand (a > 5)
+• printf("%d %d\n", c, b);      is true, the second operand is
+                                not evaluated, the program
+                                displays 1 and 20;
+
+
+                                                                  14 / 32
+Logical II Operators (2)
+• a
+
+
+
+
+                           15 / 32
+Suggestions: Sequence Statements
+• Put only one statement per line
+• Avoid statements that rely on side-effect
+  order e.g., ++, -- put the variables on lines
+  by themselves
+• Use blank lines to organise statements into
+  paragraphs and to separate logically related
+  statements
+• Use indentations
+                       Source: http://homepages.inf.ed.ac.uk/dts/pm/Papers/nasa-c-style.pdf
+
+
+
+
+                                                                                              16 / 32
+Recommended coding style
+blank lines, spaces and indentation
+
+
+
+
+                       Your compiler doesn’t check your comments !!
+
+
+                                                               17 / 32
+Comma Operator
+• Comma (,) is left associative
+  int b;
+  b = 20, b = b + 30, printf("Num = %d\n", b);
+                                      Num = 50 will be displayed
+
+• The most common use of comma is in for
+  statement
+                              This loop will be executed 8 times
+  int a, b;
+  for(a = 1, b = 2; b < 10; a++, b++)
+
+                                                                   18 / 32
+Suggestions: Compound Statements
+
+• Lists of statements enclosed in braces are
+  blocks
+• Braces around statements can help
+  improve the readability.
+• If a for loop will not fit on one line, do three!!
+
+
+
+
+               Source: http://homepages.inf.ed.ac.uk/dts/pm/Papers/nasa-c-style.pdf
+
+                                                                                      19 / 32
+Suggestions: Compound
+Statements (cont.)
+For large blocks, comment closing braces.
+
+
+
+
+                                            20 / 32
+Suggestion: Limit the Complexity
+
+
+
+
+                                   21 / 32
+Overview
+• Operators
+• Meaningful names
+• Encapsulation and Refactoring
+
+
+
+
+                                  22 / 32
+Meaningful Names
+• Precise and consistent
+• Not too long names
+• Follow uniform
+  scheme when
+  use abbreviation
+• C is case sensitive!
+
+
+
+                           23 / 32
+Examples - Commenting
+
+
+
+
+                        24 / 32
+Overview
+• Operators
+• Meaningful names
+• Encapsulation and Refactoring
+
+
+
+
+                                  25 / 32
+Encapsulation and Information Hiding
+• Grouping related elements into:
+   – Files e.g., header files
+   – Data sections and function sections
+   – Groups of logically related functions
+   – Groups of logically related data e.g., structure
+• Controlling the visibility or scope of program
+  elements:
+   – Include only needed header files
+   – An external variable is only visible to a function
+     when declared by the external declaration.
+
+                                                          26 / 32
+Example
+• a
+
+
+
+
+Operators                                                       27 / 32
+            Source: http://www.menie.org/georges/embedded/printf-stdarg.html
+   Code Refactoring
+                                                   #include<stdio.h>
+#include<stdio.h>                                  void sum(int, int);
+int main(void)                                     int main(void)
+{                                                  {
+  int a,b,result;                                    int a,b,result;
+  printf("\nGoing to calculate the sum :");          printf("\nGoing to calculate the sum :");
+  printf("\nEnter two numbers:");                    printf("\nEnter two numbers:");
+  scanf("%d %d",&a,&b);                              scanf("%d %d",&a,&b);
+  result = a+b;                                      sum(a,b);
+  printf("\nThe sum is %d",result);                  return 0;
+  return 0;                                        }
+}                                                  void sum(int a, int b)
+                                                   {
+                                                     printf("\nThe sum is %d",a+b);
+                                                   }
+     To improve non-functional attributes of the software
+
+                                                                                         28 / 32
+Code Refactoring (2)
+                       Function Declaration
+
+
+
+
+                         Function Definition
+
+
+
+
+                                      29 / 32
+Nested If Statements
+Do not use nested if statements when only if
+clause contains actions
+
+
+
+
+                                            Without the braces, else will
+                                            be paired with the nearest If.
+
+                          Source: http://homepages.inf.ed.ac.uk/dts/pm/Papers/nasa-c-style.pdf
+
+
+
+                                                                                         30 / 32
+Style Guides
+• NASA
+https://mechatronics.me.wisc.edu/labresources
+/DataSheets/NASA-
+GSFC_C_Programming_Styles-94-003.pdf
+• IPA
+https://www.ipa.go.jp/files/000065271.pdf
+
+
+
+                                                31 / 32
+Summary
+• Operators
+• Meaningful names
+• Encapsulation and Refactoring
+
+
+
+
+                                  32 / 32
+

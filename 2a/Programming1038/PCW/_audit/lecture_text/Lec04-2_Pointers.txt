@@ -1,0 +1,813 @@
+                                                            arr
+                                                                  5000   10
+COMP1038 · PROGRAMMING AND ALGORITHMS
+                                                          arr+1
+
+
+
+
+Pointers, Part 2
+                                                                  5004   20
+
+
+                                                                  5008   30
+const pointers, arrays and strings: how C walks through
+memory                                                            5012   40
+
+Created by Nazia Anwar                                            5016   50
+Lecture 4-2 · Autumn 2026
+WARM-UP
+
+Last time in 60 seconds
+
+ int *a, b;
+                    Which one is a pointer?   Only a. b is a plain int.
+
+
+
+
+ int x = 5;
+ int *p = &x;       What are *p and &x?       *p is 5. &x is the address of x.
+
+
+
+
+ p = &y;
+                    What did that change?     p now points at y. x is untouched.
+
+
+
+
+                                                                                   2
+WARM-UP
+
+Puzzle: is this even legal C?
+
+                                                      VOTE NOW
+   int arr[3] = {10, 20, 30};
+   printf("%d\n", 2[arr]);                             A 20
+
+
+                                                       B 30
+  The index and the array have swapped places.
+  Surely that cannot work?
+                                                       C compile error
+  We will find out once we meet pointer arithmetic.
+
+
+
+
+                                                                         3
+ROADMAP
+
+Today: three ways pointers touch your data
+
+
+      1                           2                           3                             4
+    const pointers              Arrays and ptr + 1          Strings                       Practice
+
+
+    Who is allowed to change    How C walks through         Characters, \0 and the        Five predict-the-output
+    what?                       memory                      library                       questions
+
+
+
+BY THE END YOU CAN
+
+■   Read any const pointer declaration and say what is allowed
+■   Use ptr + 1 and ptr++ to walk through an array, and explain why the step is 4 bytes
+■   Handle strings safely and predict what the string functions do
+
+
+
+                                                                                                                    4
+CONST POINTERS
+
+Why const? A function that only needs to look
+
+  void printArray(const int *a, int n)                 Least privilege
+  {
+                                                       Give a function exactly the access it
+      for (int i = 0; i < n; i++)
+                                                       needs, and no more.
+          printf("%d ", a[i]);    // reading is fine
+      // a[0] = 99;              // compile error!     If it only reads, the compiler will stop it
+  }                                                    from writing.
+
+
+
+
+   Think library book
+   You may read it and carry it around.
+   You may not write in it. const is the librarian.
+
+
+
+                                                                                                     5
+CONST POINTERS
+
+One rule: where const sits around the star
+
+   const BEFORE the star                             const AFTER the star
+
+
+   const int *p                                      int *const p
+   protects the DATA                                 protects the POINTER
+   “p is a pointer to a const int”                   “p is a const pointer to an int”
+
+
+
+
+   Trick: read the declaration right to left. The word const protects whatever it is attached
+   to.
+
+
+
+                                                                                                6
+CONST POINTERS
+
+Pointer to const: it can move, but not write
+
+     int i = 10, j = 20;
+     const int *ptr = &i;
+     ptr = &j;     // OK: ptr may move                                 ptr                        i
+     *ptr = 30;    // ERROR: read-only via ptr
+
+                                                                       → i                       10
+
+            ✓ ptr = &j;                       ✗ *ptr = 30;          const int *               plain int
+
+
+
+ ■The data is read-only through ptr. The pointer itself can move,
+ and i can still change directly.                                       Through ptr: read ✓ write ✗
+
+ ■   Handy for functions that only read an array.
+
+
+
+
+                                                                                                          7
+CONST POINTERS
+
+See the errors: what the compiler says
+
+                               gcc SAYS
+  int main(void)
+  {
+      int i = 10, j = 20;       error: assignment of read-only location
+      const int *ptr = &i;      ‘*ptr’
+      ptr = &j;
+      *ptr = 30;
+      return 0;
+  }                              Good news
+                                 The mistake is caught at compile time, before anyone
+                                 runs the program.
+                                 Wording varies between compilers; the meaning does
+                                 not.
+
+
+
+
+       LIVE DEMO                                                                        8
+CONST POINTERS
+
+const pointer: it can write, but not move
+
+     int i = 10, j = 20;
+     int *const ptr = &i;      // initialise here
+     *ptr = 30;                // OK: data changes
+                                                                    ptr                            i
+     ptr = &j;                 // ERROR: stuck
+
+
+                                                                   → i                         30
+
+           ✓ *ptr = 30;                     ✗ ptr = &j;          int *const                 plain int
+
+
+
+ ■ A const pointer always points at the same place. It must be
+ initialised when defined.                                            Stuck on i: read ✓ write ✓
+
+ ■   gcc: assignment of read-only variable ‘ptr’
+
+
+
+
+                                                                                                        9
+CONST POINTERS
+
+const pointer to const: the strictest
+
+  int i = 10, j = 20;                        The strictest
+  const int *const ptr = &i;                 Least privilege taken to the maximum.
+  *ptr = 30;    // ERROR
+                                             Always points at one place, and the data
+  ptr = &j;     // ERROR                     there cannot be changed through it.
+
+
+
+
+        ✗ *ptr = 30;           ✗ ptr = &j;
+
+
+
+
+                                                                                        10
+CONST POINTERS
+
+Four combinations, one grid
+
+                                 CAN THE POINTER MOVE?
+
+
+
+
+                                     int *p                 const int *p
+             CAN THE DATA            full access                read only
+            CHANGE (via p)?      moves ✓    writes ✓        moves ✓   writes ✗
+
+
+
+
+                                 int *const p            const int *const p
+    Reading is always allowed.
+                                     fixed place             read only, fixed
+                                 moves ✗    writes ✓       moves ✗    writes ✗
+
+
+
+
+                                                                                 11
+CONST POINTERS
+
+Which lines compile?
+
+  int a = 1, b = 2;                Vote now
+  const int *p = &a;
+  int *const q = &a;   Select every line that compiles: A, B, C, D.
+  p = &b;    // (A)    Hint: read each declaration right to left.
+  *p = 5;    // (B)
+  q = &b;    // (C)
+  *q = 5;    // (D)
+
+
+
+
+                                                                    12
+CONST POINTERS
+
+Which lines compile? Answers
+
+  int a = 1, b = 2;            (A)    p = &b; ✓
+                               p may move
+  const int *p = &a;
+  int *const q = &a;
+                               (B)    *p = 5; ✗
+  p = &b;    // (A)            data is read-only via p
+  *p = 5;    // (B)
+  q = &b;    // (C)            (C)    q = &b; ✗
+  *q = 5;    // (D)            q is stuck on a
+
+
+                               (D)    *q = 5; ✓
+                               data can change
+
+
+
+
+                                                         13
+ARRAYS AND POINTERS
+
+An array is a row of identical houses
+
+  int arr[3] = {10, 20, 30};
+                                                                       ■    Elements sit side by side, each int 4 bytes.
+   arr                                                                 ■The name arr is the address of the first
+                                                                       one:
+         5000                  5004                  5008
+
+
+          10                    20                   30                              arr == &arr[0]
+         arr[0]                arr[1]               arr[2]
+
+
+
+ Back to houses: same size, one after another, each with its own address.
+
+
+
+
+                                                                                                                       14
+ARRAYS AND POINTERS
+
+ptr + 1 means one element, not one byte
+
+  int arr[3] = {10, 20, 30};
+  int *ptr = arr;                                         The rule
+
+                                                          ptr + n
+                                                          moves n × sizeof(int) bytes
+         5000             5004             5008           n × 4 here
+
+
+          10               20               30
+                                                        Why 4? The pointer knows its type. An int *
+                                                        steps one int at a time.
+         ptr           ptr + 1          ptr + 2
+     points at 5000   points at 5004   points at 5008
+
+
+
+
+                                                                                                      15
+ARRAYS AND POINTERS
+
+See it run: walking an array with ptr++
+
+                                                           OUTPUT (ADDRESSES VARY)
+  int arr[5] = {10, 20, 30, 40, 50};
+  int *ptr = arr;                                           Addr = 0x7ffd5c2e9a30      Val = 10
+                                                            Addr = 0x7ffd5c2e9a34      Val = 20
+  for (int i = 0; i < 5; i++) {                             Addr = 0x7ffd5c2e9a38      Val = 30
+      printf("Addr = %p Val = %d\n", (void *)ptr, *ptr);    Addr = 0x7ffd5c2e9a3c      Val = 40
+      ptr++;
+                                                            Addr = 0x7ffd5c2e9a40      Val = 50
+  }
+
+
+
+
+                                                             Spot the pattern
+                                                             Each address is 4 more than the last.
+                                                             ptr++ moved one int, exactly as ptr + 1 said.
+
+
+
+
+       LIVE DEMO                                                                                             16
+ARRAYS AND POINTERS
+
+arr[i] is just a shorthand for *(arr + i)
+
+
+         arr[2]                =        *(arr + 2)   =    *(2 + arr)    =        2[arr]
+
+
+ The compiler rewrites every arr[i] as *(arr + i). Addition does not care about order, so
+ 2[arr] works too.
+
+
+   Back to the puzzle
+   2[arr] is *(2 + arr), which is arr[2]. It prints 30. Answer B.
+   Legal, but never write it in real code.
+
+
+
+
+                                                                                            17
+ARRAYS AND POINTERS
+
+How many lines print the same address?
+
+  int x[] = {9, 11, 13};                     Vote now
+  int *p = x;
+
+
+                                         1              2
+  printf("%p\n", (void *)x);
+  printf("%p\n", (void *)&x[0]);
+  printf("%p\n", (void *)p);
+  printf("%p\n", (void *)&p);
+                                         3              4
+
+
+
+
+                                                            18
+ARRAYS AND POINTERS
+
+Same address? Answers
+
+  int x[] = {9, 11, 13};
+                                   x    →       5000
+  int *p = x;
+
+  printf("%p\n", (void *)x);
+  printf("%p\n", (void *)&x[0]);   &x[0]        →      5000
+  printf("%p\n", (void *)p);
+  printf("%p\n", (void *)&p);
+                                   p    →       5000
+
+
+
+                                   &p       →    6000
+
+
+                                   3 are the same. &p is where the pointer itself
+                                   lives.
+
+
+                                                                                    19
+ARRAYS AND POINTERS
+
+An array name is not quite a pointer variable
+
+                                                     arr     (array)                                     ptr    (pointer)
+
+
+
+         Can it move?                                arr++ ✗ error                                         ptr++ ✓ fine
+
+
+
+
+             sizeof                                20 bytes (all 5 ints)                             8 bytes (just an address)
+
+
+
+
+         Own storage?                          No: it is the address itself                    Yes: a variable holding an address
+
+
+
+ gcc on arr++: error: lvalue required as increment operand. (sizeof values for int arr[5] on a 64-bit system)
+
+
+
+                                                                                                                                    20
+STRINGS
+
+A string is a char array that ends with \0
+
+     char s[] = "Hi!";                                                No \0, no stop.
+                                                                      Functions would keep reading past the end
+                                                                      of the string.
+
+         5000            5001            5002             5003
+
+
+          H               i                !              \0
+
+                                                     the terminator
+
+
+ ■   3 letters need 4 bytes: the extra one is \0.
+ ■   printf("%s", s) reads from s until it hits the \0.
+
+
+
+
+                                                                                                                  21
+STRINGS
+
+A pointer to a string literal
+
+  char *ptr = "This is text";
+    ptr
+
+
+
+
+     T       h        i        s       ␣        i      s   ␣   t            e           x             t    \0
+     0        1       2        3        4       5      6   7   8              9         10            11   12
+
+                                             ptr + 5               Try this
+
+                                                                   "message"[4] is a
+  printf("%c %c\n", ptr[5], *(ptr + 5));   // i i                  A literal is already an address.
+  printf("%s\n", ptr + 5);               // is text
+
+
+
+
+                                                                                                           22
+STRINGS
+
+Literal or array? One crashes
+
+  char *p = "hello";       // points at a read-only literal         char *p = "hello"
+  char a[] = "hello";      // your own modifiable copy
+                                                                    Points into read-only memory.
+  a[0] = 'J';             // OK -> "Jello"                          Writing through it usually crashes.
+  p[0] = 'J';             // CRASH (undefined behaviour)
+
+
+
+
+                                                                    char a[] = "hello"
+ Tip: if you only read it, declare const char *p and the compiler
+ stops you from writing.                                            A fresh copy that belongs to you.
+                                                                    Safe to modify.
+
+
+
+
+          LIVE DEMO                                                                                       23
+STRINGS
+
+Build your own strlen
+
+  int my_strlen(const char *s)   How it works
+  {
+                                 Walk the pointer along the string.
+      int n = 0;
+      while (*s != '\0') {       Count each step until you reach \0.
+          s++;
+          n++;
+      }
+      return n;
+  }                              Relies on \0
+                                 No terminator? It runs past the end:
+                                 undefined behaviour.
+                                 my_strlen("pointer") is 7.
+
+
+
+
+                                                                        24
+STRINGS
+
+The string library, and what to watch out for
+ #include <string.h>
+
+          Function                         What it does                              Watch out
+
+
+ strlen(s)               length, not counting \0               needs a terminator
+
+
+ strcpy(dest, src)       copies src including \0               dest must be big enough
+
+
+ strncpy(dest, src, n)   copies at most n chars                no \0 added if src has n or more chars
+
+
+ strcat(dest, src)       appends src to dest                   dest must be big enough
+
+
+ strcmp(a, b)            0 equal, negative a<b, positive a>b   test < 0, == 0, > 0
+
+
+ strncmp(a, b, n)        compares the first n chars            same result rule as strcmp
+
+
+
+                                                                                                        25
+REAL-WORLD STORY
+
+Why size matters: the 1988 Morris worm
+
+ A FIXED-SIZE BUFFER, AN UNCHECKED COPY                                         WHAT HAPPENED
+  gets() copies input with no size limit                                        ■   November 1988
+                                                                                ■   fingerd used gets() with no size check
+                                                                                ■   Overflow rewrote the stack
+    ok         ok         ok         ok        !!         !!        !!     !!   ■ About 6,000 machines hit (roughly a
+                                                                                tenth of the internet)
+                 the buffer                           overwritten memory
+
+
+
+
+   strcpy, strcat and gets trust you. Know how big the destination is before you copy.
+   Safer habit: size-limited functions, and always leave room for \0.
+
+
+
+
+                                                                                                                             26
+PRACTICE TIME
+
+
+
+Five more questions. No compiler.
+
+   1     Predict                   2     Vote                     3      Reveal
+  Work it out alone. Draw boxes   Vote now and watch the class   We trace it together, step by step.
+  and arrows on paper.            results.
+
+
+
+
+                                                                                                       27
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q8: What is the output?
+
+  int *ptr, arr[5] = {10, 20, 30, 40, 50};              30 seconds
+  ptr = arr;
+                                             Hint: * binds tighter than +.
+  printf("Val1 = %d, ", *ptr + 2);
+                                             Vote now, then we reveal.
+  printf("Val2 = %d\n", *(ptr + 2));
+
+
+
+
+                                                                             28
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q8: Answer
+
+                                                          OUTPUT
+    int *ptr, arr[5] = {10, 20, 30, 40, 50};               Val1 = 12, Val2 = 30
+    ptr = arr;
+    printf("Val1 = %d, ", *ptr + 2);
+    printf("Val2 = %d\n", *(ptr + 2));
+
+
+WHY
+■   *ptr + 2: dereference first, then add: 10 + 2 = 12.
+■   *(ptr + 2): move two ints, then read: 30.
+
+
+
+
+                                                                                  29
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q9: What is the output?
+
+  int *ptr, arr[] = {10, 20, 30, 40, 50};              30 seconds
+
+  ptr = arr;
+                                            Hint: where is ptr after each
+  *ptr = 3;                                 line?
+  ptr += 2;                                 Vote now, then we reveal.
+  *ptr = 5;
+  printf("Val = %d\n", arr[0] + arr[2]);
+
+
+
+
+                                                                            30
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q9: Answer
+
+                                                 OUTPUT
+    int *ptr, arr[] = {10, 20, 30, 40, 50};       Val = 8
+    ptr = arr;
+    *ptr = 3;
+    ptr += 2;
+    *ptr = 5;
+    printf("Val = %d\n", arr[0] + arr[2]);
+
+
+WHY
+■   *ptr = 3 overwrites arr[0].
+■   ptr += 2 moves to arr[2], which becomes 5.
+■   So 3 + 5 = 8.
+
+
+                                                            31
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q10: What is the output?
+
+
+  char s[] = "pointer";                       30 seconds
+
+  char *p = s;                      Hint: p moves 3 characters
+                                    along.
+  p += 3;
+                                    Vote now, then we reveal.
+  printf("%s %c\n", p, *p);
+
+
+
+
+                                                                 32
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q10: Answer
+
+                                             OUTPUT
+    char s[] = "pointer";                     nter n
+    char *p = s;
+    p += 3;
+    printf("%s %c\n", p, *p);
+
+WHY
+■   p + 3 points at the 4th letter, n.
+■   %s prints from there to the end: nter.
+■   *p is the single character n.
+
+
+
+
+                                                       33
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q11: What is the output?
+
+  #include <string.h>                                        30 seconds
+
+
+  printf("%d\n", strcmp("apple", "apply") < 0);   Hint: compare letter by letter.
+                                                  Vote now, then we reveal.
+
+
+
+
+                                                                                    34
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q11: Answer
+
+                                                     OUTPUT
+    #include <string.h>
+                                                      1
+    printf("%d\n", strcmp("apple", "apply") < 0);
+
+
+WHY
+■   The first four letters match; then e versus y.
+■   e comes before y, so strcmp is negative.
+■   negative < 0 is true, which prints 1.
+
+
+
+
+                                                              35
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q12: What is the output?
+
+
+  int a = 5;                                   30 seconds
+
+  int *const p = &a;                Hint: what exactly is const here?
+
+  (*p)++;                           Vote now, then we reveal.
+
+  printf("%d\n", a);
+
+
+
+
+                                                                  36
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q12: Answer
+
+                                            OUTPUT
+    int a = 5;                               6
+    int *const p = &a;
+    (*p)++;
+    printf("%d\n", a);
+
+WHY
+■   A const pointer cannot move.
+■   But the data it points at can change.
+■   (*p)++ adds 1 to a: 6.
+
+
+
+
+                                                     37
+WRAP-UP
+
+Recap: five things to remember
+
+   1      const before * protects the data     const int *p: the pointer moves, the data is read-only.
+
+
+
+   2      const after * protects the pointer   int *const p: stuck in place, data can change.
+
+
+
+
+   3      arr == &arr[0]                       The array name is the address of its first element.
+
+
+
+   4      ptr + 1 moves one element            n × sizeof(type) bytes. And arr[i] is *(arr + i).
+
+
+
+
+   5      Strings end with \0                  Know the destination size before you copy.
+
+
+
+
+                                                                                                         38
+THINK ABOUT IT
+
+
+How would you store a whole list of names? An
+array of strings, or an array of pointers?
+
+
+NEXT LECTURE
+
+arrays of pointers · pointer arithmetic: subtracting and comparing
+
+
+
+
+                                                                     39
+

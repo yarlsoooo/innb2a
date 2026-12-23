@@ -1,0 +1,171 @@
+COMP1038.PGA
+
+
+Dr. Pushpendu Kar
+    Memory layout of C program
+    Dynamic Memory Allocation
+      ▪ malloc()
+      ▪ free()
+      ▪ realloc()
+    Conclusion
+
+
+2026.11.10    COMP1038.PGA: DMA   Slide: 2
+    ▪ Typical layout of a running process
+
+
+
+
+        Global and Static data that are
+        not initialized.
+
+        Global and Static data that are
+        initialized.
+
+        Code segment, executable
+
+
+
+
+                                                        Source: https://www.geeksforgeeks.org/
+
+
+
+
+2026.11.10               COMP1038.PGA: DMA   Slide: 3
+      Note the size of the uninitialized data (bss)
+
+
+
+
+                       Word Size: Word size refers to the number of bits processed, stored, or transmitted
+                       simultaneously by a computer's processor or memory. It determines the amount of
+                       data a processor can handle in a single operation, affecting the system's overall
+                       performance, addressable memory, and data types it can manage.
+                       * For a 64 bits machine word size is 64 bits or 8 bytes.
+
+
+
+
+2026.11.10        COMP1038.PGA: DMA                                 Slide: 4
+      Note the size of the initialised data (bss)
+
+
+
+
+2026.11.10        COMP1038.PGA: DMA            Slide: 5
+    Remember this!
+      ▪ The compiler allocates memory (i.e. stack)
+        to store the function’s parameters and the
+        variables when the function is called.
+      ▪ Once it’s terminated, the memory is
+        automatically deallocated.
+      ▪ … and YES, main is a function!!
+
+
+2026.11.10    COMP1038.PGA: DMA   Slide: 6
+2026.11.10   COMP1038.PGA: DMA   Slide: 7
+    Dynamic memory allocation usually takes
+     place in Heap section of memory.
+    Memory doesn’t get deallocated at the
+     end of a function call.
+    Manage by the programmer using e.g.
+     malloc and free functions.
+    malloc and free functions are inside stdlib.h
+     header file.
+
+
+2026.11.10   COMP1038.PGA: DMA    Slide: 8
+2026.11.10   COMP1038.PGA: DMA   Slide: 9
+    malloc()
+     ▪ This function takes parameter as size of memory
+        to be allocated.
+      ▪ Returns a pointer to a newly allocated block of
+        memory in the heap.
+      ▪ Size is determined in bytes.
+      ▪ How to use?
+             int *p = malloc(sizeof(int));
+             char *q = malloc(sizeof(char));
+
+
+
+
+2026.11.10           COMP1038.PGA: DMA         Slide: 10
+    Use of Dynamic Memory Allocation:
+      ▪ Create dynamic data structures that can
+         change size e.g., lists, trees, graphs.
+
+
+
+
+                                    Source: https://www.dyclassroom.com/c/c-dynamic-memory-allocation-malloc-function
+
+
+
+
+2026.11.10      COMP1038.PGA: DMA                    Slide: 11
+      free():
+       ▪ To deallocate the block of memory after you have finished using.
+       ▪ Trying to free memory not allocated by malloc is an error.
+       ▪ Trying to free the same memory multiple times is an error.
+       ▪ If forget to free memory which no longer required, it can make your
+         program use more and more memory the longer it is running.
+       ▪ When the program exits, the OS will reclaim all of the memory, even if
+         it has not been freed.
+       ▪ Syntax:
+           free(p)
+           Where p is the pointer to the memory to be freed.
+
+
+
+
+2026.11.10            COMP1038.PGA: DMA                   Slide: 12
+    Reusable
+      Prompt: To print
+      a prompt then
+      read in a string.                           Freeing dynamically
+                                                  allocated memory
+
+
+
+
+                                             Dynamically
+                                             allocating memory
+
+
+
+
+2026.11.10   COMP1038.PGA: DMA   Slide: 13
+    realloc():
+     ▪ To resize the
+         previously
+         allocated
+         memory.
+
+
+
+
+2026.11.10     COMP1038.PGA: DMA   Slide: 14
+    realloc() example
+
+
+
+
+2026.11.10   COMP1038.PGA: DMA   Slide: 15
+    Compiler allocated memories are
+     stored in stack segment.
+    Dynamically allocated memories are
+     stored in heap segment.
+    malloc() is used to dynamically allocate
+     memory.
+    free() is used to deallocate dynamically
+     allocated memory.
+
+2026.11.10   COMP1038.PGA: DMA   Slide: 16
+                    Thank you!
+
+
+
+
+2026.11.10   COMP1038.PGA: DMA   Slide: 17
+

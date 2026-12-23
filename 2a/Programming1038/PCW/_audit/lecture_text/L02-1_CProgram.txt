@@ -1,0 +1,397 @@
+Write a C Program
+
+
+
+
+Write a C Program
+Lecture 2-1
+
+
+
+Nazia Anwar
+COMP1038 Programming and Algorithms | Autumn 2026
+
+
+                                                    1 / 24
+Learning objectives
+By the end of this lecture you will be able to:
+
+        Write a C program
+   1
+        structure, functions, variables, input and output
+
+
+        Compile and run it
+   2
+        turn source code into a program with gcc
+
+
+        Practise hygienic coding
+   3
+        habits that prevent bugs before they happen
+
+
+
+                                                            2 / 24
+Every C program has a main function
+
+ 1    Functions              2   main starts it          3   Return type
+ A program is made of       Execution always            int means main
+ one or more                begins at the               hands back a whole
+ functions.                 function main.              number when it
+                                                        ends.
+
+
+
+
+ Tip: write int main(void) (not void main, which is non-standard).
+
+                                                                       3 / 24
+Anatomy of a C program
+ example.c                                       #include
+                                             1
+#include <stdio.h>                               Load the library that provides
+                                                 printf and scanf
+int main(void)                                   int main(void)
+                                             2
+{                                                The entry point: the program
+    int number = 0;                              starts here
+                                                 { }
+      printf("Current: %d\n", number);       3
+                                                 Braces mark the block (body) of
+      printf("Enter a number: ");                the function
+      scanf("%d", &number);                      int number = 0;
+      printf("You entered: %d\n", number);   4
+                                                 Declare and initialise a variable
+
+      return 0;
+                                                 return 0;
+}                                            5
+                                                 0 tells the system: finished
+                                                 successfully
+                                                                         4 / 24
+Return value: 0 means success
+
+ return 0;                                 return 1; or exit(1);
+ Program finished normally. The            Something went wrong. The shell
+ shell receives 0.                         receives a non-zero error code.
+
+
+
+
+ return leaves the current function.
+ exit() quits the whole program straight away.
+
+                                                                       5 / 24
+A program can have many functions
+ functions.c                                 Terminal
+
+#include <stdio.h>                           $ ./functions
+                                             Hello!
+void myPrint(void);                          Number: 5
+int myReturn(void);
+
+int main(void)
+{
+    myPrint();
+    int number = myReturn();                 void vs int
+    printf("Number: %d\n", number);
+    return 0;                                void returns nothing.
+}                                            int returns a whole number
+void myPrint(void) { printf("Hello!\n"); }
+                                             to the caller.
+int myReturn(void) { return 5; }
+
+                                                                  6 / 24
+Libraries: declare what you need
+
+Header                    What it gives you
+
+stdio.h                   printf, scanf: input and output
+
+math.h                    sqrt, pow, sin: maths functions
+
+limits.h                  INT_MAX, CHAR_MAX: type limits
+
+stdlib.h                  exit, rand, atoi: general utilities
+
+Rule: if your program uses it, include its header.
+
+                                                                7 / 24
+Variables: declare, then initialise
+
+int number = 0;    // good
+int counter;       // garbage   1. Declare before use
+                                Tell the compiler the name and
+                                type first.
+
+
+int a = 10;
+                                2. Give a start value
+printf("%d", a);
+                                An uninitialised variable holds an
+int b;                          unpredictable value.
+printf("%d", b);   // ???
+
+
+                                                               8 / 24
+Input with scanf
+
+scanf("%d", &number);                           Reading the call
+
+                                                "%d" expect an int
+                                                &number store it here
+                                                Forget & ? the program
+ Reads from the keyboard (stdin)                crashes or misbehaves.
+ The value typed by the user is stored in the
+ variable.
+
+
+
+
+                                                                        9 / 24
+Output with printf
+
+Code   Type               Example
+                                     Why it matters
+%d     int                42         printf formats data for the
+                                     screen. The specifier must
+%f     float / double     3.140000   match the variable type.
+
+%.2f   2 decimal places   3.14
+
+%c     one character      A
+
+%s     string             Hello
+
+
+                                                           10 / 24
+Useful escape sequences
+
+Sequence    Meaning
+
+\n          New line: move to the start of the next line
+
+\t          Tab: jump to the next tab stop
+
+\a          Alert: make a beep
+
+\\          Print a backslash
+
+\"          Print a double quote
+
+
+                                                           11 / 24
+Same data, different specifier
+                                               output
+printf("%c", 'A');
+printf("%d", 'A');                             A
+                                               65
+
+
+
+
+ Key idea: the specifier decides how the same bits are shown.
+ %c shows A, while %d shows 65.
+
+
+                                                                12 / 24
+Comments explain your intent
+ comments.c
+
+/* Block comment: can span                          /* ... */
+   several lines */
+                                                    Many lines
+int i = 10 % 3;   // remainder is 1
+
+// Single-line comment
+return 0;                                           // ...
+                                                    One line
+
+
+
+ Good comments say why the code exists, not what each symbol does.
+
+                                                                     13 / 24
+Compile: from source code to program
+
+    intro.c                           gcc             intro
+     source code                  compile + link      executable
+
+
+
+ gcc intro.c -o intro
+
+
+-o intro names the file. Omit it and you get a.out.
+
+
+                                                               14 / 24
+Run it: Windows vs Linux
+ Windows Command Prompt     Linux terminal
+
+ > gcc intro.c -o intro     $ gcc intro.c -o intro
+ > intro                    $ ./intro
+ Hello World!!              Hello World!!
+
+
+
+
+ Windows                    Linux
+ intro just type the name   ./intro ./ means 'this folder'
+
+
+
+                                                         15 / 24
+Example 1: add two numbers
+sum.c
+
+#include <stdio.h>                      Input
+int main(void)                          read the numbers
+{
+    int integer1 = 0;
+    int integer2 = 0;
+    int sum = 0;                        Process
+    printf("Enter first integer\n");
+    scanf("%d", &integer1);             add them
+    printf("Enter second integer\n");
+    scanf("%d", &integer2);
+    sum = integer1 + integer2;
+    printf("Sum is %d\n", sum);
+                                        Output
+    return 0;
+}                                       show the sum
+
+                                                           16 / 24
+Example 2: right-angled triangle?
+ triangle.c (extract)
+
+scanf("%d", &x);
+if (x < 1) { printf("Invalid\n"); exit(1); }
+// same checks for y and z
+
+int lhs = x * x + y * y;
+                                               a          c
+int rhs = z * z;
+
+if (lhs == rhs)
+    printf("Right angled\n");
+
+
+                                                      b
+ Validate each side
+ Sides must be positive; otherwise exit.           a² + b² = c²
+
+                                                                  17 / 24
+Style: make your intent clear
+ unclear                                clear
+
+switch (value)                          switch (value)
+{                                       {
+    case 1:                                 case 1:
+        doSomething();                          doSomething();
+        // no break!                            /* falls through */
+    case 2:                                 case 2:
+        doSomethingElse();                      doSomethingElse();
+        break;                                  break;
+}                                       }
+
+
+
+ Rule: add break, or write a comment when you fall through on purpose.
+
+                                                                      18 / 24
+A typo: = versus ==
+ bug                                 correct
+
+int a = 0;                           int a = 0;
+if (a = 1)   // assigns 1            if (a == 1) // compares
+    printf("a is NOT zero\n");           printf("a is NOT zero\n");
+
+
+
+
+ = assigns                           == compares
+ a becomes 1, and the condition is   a is 0, so the condition is false.
+ true.
+
+                                                                          19 / 24
+A silent error: int keeps no decimals
+                                           output
+int    b = 1.25;   // becomes 1
+double c = 1.25;
+printf("%.2f", c + b);
+                                           2.25
+
+
+
+
+ Expected                         Actual
+ 1.25 + 1.25 = 2.50               1 + 1.25 = 2.25
+
+
+
+                                                    20 / 24
+A run-time error: out of bounds
+
+int arr[2];
+arr[0] = 0;                                     Only 2 elements
+arr[1] = 1;
+                                                Valid indexes are 0 and 1.
+for (i = 0; i < 10; i++)
+    printf("%d\n", arr[i]);
+
+
+
+
+ C does not check array bounds. That job is yours.
+
+                                                                      21 / 24
+Hygienic coding
+
+ Correct                  Safe                   Readable
+ • Initialise variables   • Handle errors        • Use comments
+ • Validate input and     • Manage resources     • Indent and lay out
+   output                   explicitly             braces
+ • Validate your          • Check array bounds   • Keep statements
+   algorithms                                      simple
+
+
+
+
+                                                                  22 / 24
+Your turn: predict the output
+
+  1   printf("%d", 'A');
+
+
+
+  2   if (a = 1) ... else ...
+
+
+
+  3   int b = 1.25;   double c = 1.25;   c + b
+
+
+                                                 23 / 24
+Recap: you can now
+
+     Write a C program
+ ✓
+     structure, functions, variables, input and output
+
+
+     Compile and run it
+ ✓
+     turn source code into a program with gcc
+
+
+     Practise hygienic coding
+ ✓
+     habits that prevent bugs before they happen
+
+
+
+
+                                                         24 / 24
+

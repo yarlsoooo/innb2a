@@ -1,0 +1,67 @@
+// StockFlow helper: SfDiv27x16
+// Unsigned restoring division of a 27-bit numerator N = (nhi:nlo) by a
+// 16-bit divisor d.  One SfDivStep per numerator bit, most significant
+// first; after 27 steps q = N / d and r = N mod d (r < d).
+// Used for both the packaging calculation (N = quantity, d = packSize)
+// and the weighted average (N = exact total value, d = total quantity).
+CHIP SfDiv27x16 {
+    IN nlo[16], nhi[16], d[16];
+    OUT q[16], r[16];
+    PARTS:
+    Not16(in=d, out=notD);
+    Inc16(in=notD, out=nd);
+    // numerator bit 26
+    SfDivStep(r=false, q=false, nbit=nhi[10], d=d, nd=nd, r2=r1, q2=q1);
+    // numerator bit 25
+    SfDivStep(r=r1, q=q1, nbit=nhi[9], d=d, nd=nd, r2=r2, q2=q2);
+    // numerator bit 24
+    SfDivStep(r=r2, q=q2, nbit=nhi[8], d=d, nd=nd, r2=r3, q2=q3);
+    // numerator bit 23
+    SfDivStep(r=r3, q=q3, nbit=nhi[7], d=d, nd=nd, r2=r4, q2=q4);
+    // numerator bit 22
+    SfDivStep(r=r4, q=q4, nbit=nhi[6], d=d, nd=nd, r2=r5, q2=q5);
+    // numerator bit 21
+    SfDivStep(r=r5, q=q5, nbit=nhi[5], d=d, nd=nd, r2=r6, q2=q6);
+    // numerator bit 20
+    SfDivStep(r=r6, q=q6, nbit=nhi[4], d=d, nd=nd, r2=r7, q2=q7);
+    // numerator bit 19
+    SfDivStep(r=r7, q=q7, nbit=nhi[3], d=d, nd=nd, r2=r8, q2=q8);
+    // numerator bit 18
+    SfDivStep(r=r8, q=q8, nbit=nhi[2], d=d, nd=nd, r2=r9, q2=q9);
+    // numerator bit 17
+    SfDivStep(r=r9, q=q9, nbit=nhi[1], d=d, nd=nd, r2=r10, q2=q10);
+    // numerator bit 16
+    SfDivStep(r=r10, q=q10, nbit=nhi[0], d=d, nd=nd, r2=r11, q2=q11);
+    // numerator bit 15
+    SfDivStep(r=r11, q=q11, nbit=nlo[15], d=d, nd=nd, r2=r12, q2=q12);
+    // numerator bit 14
+    SfDivStep(r=r12, q=q12, nbit=nlo[14], d=d, nd=nd, r2=r13, q2=q13);
+    // numerator bit 13
+    SfDivStep(r=r13, q=q13, nbit=nlo[13], d=d, nd=nd, r2=r14, q2=q14);
+    // numerator bit 12
+    SfDivStep(r=r14, q=q14, nbit=nlo[12], d=d, nd=nd, r2=r15, q2=q15);
+    // numerator bit 11
+    SfDivStep(r=r15, q=q15, nbit=nlo[11], d=d, nd=nd, r2=r16, q2=q16);
+    // numerator bit 10
+    SfDivStep(r=r16, q=q16, nbit=nlo[10], d=d, nd=nd, r2=r17, q2=q17);
+    // numerator bit 9
+    SfDivStep(r=r17, q=q17, nbit=nlo[9], d=d, nd=nd, r2=r18, q2=q18);
+    // numerator bit 8
+    SfDivStep(r=r18, q=q18, nbit=nlo[8], d=d, nd=nd, r2=r19, q2=q19);
+    // numerator bit 7
+    SfDivStep(r=r19, q=q19, nbit=nlo[7], d=d, nd=nd, r2=r20, q2=q20);
+    // numerator bit 6
+    SfDivStep(r=r20, q=q20, nbit=nlo[6], d=d, nd=nd, r2=r21, q2=q21);
+    // numerator bit 5
+    SfDivStep(r=r21, q=q21, nbit=nlo[5], d=d, nd=nd, r2=r22, q2=q22);
+    // numerator bit 4
+    SfDivStep(r=r22, q=q22, nbit=nlo[4], d=d, nd=nd, r2=r23, q2=q23);
+    // numerator bit 3
+    SfDivStep(r=r23, q=q23, nbit=nlo[3], d=d, nd=nd, r2=r24, q2=q24);
+    // numerator bit 2
+    SfDivStep(r=r24, q=q24, nbit=nlo[2], d=d, nd=nd, r2=r25, q2=q25);
+    // numerator bit 1
+    SfDivStep(r=r25, q=q25, nbit=nlo[1], d=d, nd=nd, r2=r26, q2=q26);
+    // numerator bit 0
+    SfDivStep(r=r26, q=q26, nbit=nlo[0], d=d, nd=nd, r2=r, q2=q);
+}

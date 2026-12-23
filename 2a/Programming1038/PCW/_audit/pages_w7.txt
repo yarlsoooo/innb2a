@@ -1,0 +1,156 @@
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 5 ================
+    struct <structure tag>
+    {
+    structure element 1 ;
+    structure element 2 ;
+    structure element 3 ;
+    ......
+    };
+
+                                                    Source: https://www.geeksforgeeks.org/
+
+
+
+
+2025.11.17    COMP1038.PGA: Structures   Slide: 5
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 12 ================
+     Accessing structure members
+      ▪ Dot operator (.) used with structure variables
+             struct Student S1;
+             printf( "%s", S1.name );
+       ▪ Arrow operator (->) used with pointers to
+         structure variables
+             struct Student *SPtr = &S1;
+             printf( "%s", SPtr->name );
+       ▪ SPtr->name is equivalent to
+             ( *SPtr ).name;
+
+
+
+2025.11.17         COMP1038.PGA: Structures   Slide: 12
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 14 ================
+                  Array of structure
+                  Format: structure variable name [size]
+                  Like normal array index start from 0
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures                      Slide: 14
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 18 ================
+    3. Structures With Functions
+
+       Passing structures to functions
+        ▪ Pass entire structure
+        ▪ Or, pass individual members
+        ▪ Both pass call by value
+       To pass structure call-by-value
+        ▪ Like an ordinary variable, a structure variable can also be passed to a function.
+        ▪ Or whole structure can be passed to a function
+       To pass structures call-by-reference
+        ▪ Pass its address
+        ▪ Pass reference to it
+
+
+
+
+2025.11.17           COMP1038.PGA: Structures               Slide: 18
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 19 ================
+   3. Passing individual structure elements
+
+
+
+
+                                              Passing structure members
+
+                                              Called function
+
+
+
+
+2025.11.17         COMP1038.PGA: Structures                     Slide: 19
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 20 ================
+    3. Passing entire structure variable at a time
+
+
+
+
+                     Passing the entire structure
+
+                                         Called function
+
+
+
+
+2025.11.17         COMP1038.PGA: Structures                Slide: 20
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 25 ================
+             Passing pointer of structure array
+
+                                      Called function
+
+
+
+
+2025.11.17     COMP1038.PGA: Structures                 Slide: 25
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 26 ================
+                      Called function
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 26
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 35 ================
+     typedef
+       ▪ Creates aliases for previously defined data
+         types
+       ▪ Use typedef to create shorter type names
+     Typedef allows us to associate a name
+       with a structure (or other data type).
+
+
+2025.11.17    COMP1038.PGA: Structures   Slide: 35
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 37 ================
+    typedef struct
+    { char *first;
+      char *last;
+      char SSN[9];
+      float gpa;
+      char **classes;
+    } student;
+    student stud_a, stud[20] ,*sptr;
+             student is now ‘struct student’
+
+
+
+
+2025.11.17       COMP1038.PGA: Structures      Slide: 37
+
+

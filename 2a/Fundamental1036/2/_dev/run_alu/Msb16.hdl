@@ -1,0 +1,18 @@
+// ============================================================================
+// Msb16.hdl - most significant bit of a 16-bit bus
+//
+// Helper chip for Project 1.  The Hardware Simulator does not allow a sub-bus
+// of an internal wire to be used, so this chip is the standard way to bring
+// bit 15 of an internal bus out as a single wire.
+//
+//   in  : 16-bit bus
+//   out : in[15]  (the sign bit for signed two's complement values)
+// ============================================================================
+
+CHIP Msb16 {
+    IN in[16];
+    OUT out;
+
+    PARTS:
+    And(a=in[15], b=true, out=out);
+}

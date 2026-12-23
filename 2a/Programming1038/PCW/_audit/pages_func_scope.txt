@@ -1,0 +1,374 @@
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 11 ================
+2 · DECLARE, DEFINE, CALL
+
+
+Three steps: declare, define, call
+
+     1      DECLARE                             2    DEFINE                             3    CALL
+            Tell the compiler it exists              Say what it does                        Use it
+
+
+
+     int addition(int x, int y);               int addition(int x, int y)               int r = addition(3, 4);
+                                               {                                        /* r is now 7 */
+                                                   return x + y;
+   Just the header and a semicolon. No
+                                               }
+   body yet.                                                                           Use the name and give the arguments in
+                                                                                       brackets.
+                                              The same header, then the body in { }.
+
+
+
+
+    The compiler reads top to bottom.
+    So a function must be declared (or defined) BEFORE the line that calls it.
+
+
+                                                                                                                                11
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 12 ================
+2 · DECLARE, DEFINE, CALL
+
+
+Declaration: the function's "menu entry"
+
+
+   return_type                        function_name(parameter_list);
+
+   Ends with a semicolon                                                   Parameter names are optional here
+   It is a promise, not the code itself.                                   Only the types matter to the compiler.
+
+     int addition(int x, int y);                                            int addition(int, int);
+
+
+
+   No parameters? Write void                                               No result? Return type void
+   Empty () means "unspecified", not "none".                               Always write a return type.
+
+     int rand_num(void);                                                    void show(char ch);
+
+
+
+Library functions: #include <stdio.h> brings in the declarations of printf and scanf. Your own: put them in a .h file (Lecture 5-3).
+
+                                                                                                                                       12
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 14 ================
+2 · DECLARE, DEFINE, CALL
+
+
+return: stop and hand back a value
+
+  int max(int a, int b)                                       Matches the return type            void functions
+  {
+                                                              return 3.9; in an int function     No value: use return; or just
+      if (a > b)                                              gives 3: the value is converted.   reach the closing brace.
+          return a;   /* leaves here */
+      return b;
+  }
+                                                              return 0; in main                  Every path must return
+
+                                                              Means "the program finished        A non-void function that falls off
+                                                              normally".                         the end gives garbage.
+
+
+
+
+    Think of return as a hand-off
+    The caller's expression max(3, 8) is replaced by the returned value 8.
+
+
+
+                                                                                                                                      14
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 16 ================
+WORKED EXAMPLE 1
+
+
+No inputs, no result: void
+
+                                                                                                 OUTPUT
+  #include <stdio.h>
+                                                                                                   Hi
+  void introduction(void);                            /* declaration */                            My name is John
+                                                                                                   How are you guys?
+  int main(void)
+  {
+      introduction();                                 /* call */
+      return 0;
+  }                                                                                                Notice
+
+  void introduction(void)            /* definition */                                              void result: there is no return value, so nothing
+                                                                                                   to store.
+  {
+      printf("Hi\n");                                                                              No inputs: (void).
+      printf("My name is John\n");
+      printf("How are you guys?\n");
+  }
+
+
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d1_introduction.c -o d1_introduction && ./d1_introduction
+                                                                                                                                                       16
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 17 ================
+WORKED EXAMPLE 2
+
+
+Inputs and a result
+
+  #include <stdio.h>                                                                         1    main reads 5 and 4 into a and b.
+  int addition(int x, int y);
+                                                                                             2    addition(a, b) is called: control jumps.
+  int main(void)
+  {
+      int a, b;                                                                              3    num1 = 5, num2 = 4 (copies).
+      printf("Enter two numbers: ");
+      scanf("%d %d", &a, &b);
+      int res = addition(a, b);                                                              4    return sum; sends 9 back.
+      printf("Output: %d\n", res);
+      return 0;
+  }                                                                                          5    res = 9; main carries on.
+
+  int addition(int num1, int num2)
+                                                                                           OUTPUT
+  {
+      int sum = num1 + num2;
+                                                                                             Enter two numbers: 5 4
+      return sum;
+                                                                                             Output: 9
+  }
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d2_addition.c -o d2_addition && ./d2_addition
+                                                                                                                                             17
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 39 ================
+2 · PASS BY ADDRESS
+
+
+Fix it: the caller sends addresses
+
+  void swap(int *a, int *b);                                     Two changes in the caller
+                                                                 &a, &b in the call.
+  int main(void)
+                                                                 int * in the declaration.
+  {
+      int a = 10, b = 20;
+      printf("Before swap in main: a = %d, b = %d\n", a, b);
+      swap(&a, &b);
+      printf("After swap in main: a = %d, b = %d\n", a, b);
+      return 0;
+  }
+                                                               Now the function must use * to reach the
+                                                               originals.
+
+
+
+
+                                                                                                      39
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 40 ================
+2 · PASS BY ADDRESS
+
+Fix it: the function reaches through *
+
+                                                                                                   OUTPUT
+  void swap(int *a, int *b)
+  {                                                                                                  Before swap in main: a = 10, b = 20
+      int temp = *a;                                                                                 Inside swap:         a = 20, b = 10
+                                                                                                     After swap in main: a = 20, b = 10
+      *a = *b;
+      *b = temp;
+      printf("Inside swap:                          a = %d, b = %d\n", *a, *b);
+  }
+
+
+
+
+   Three changes in total
+   int * in the declaration · &a, &b in the call · *a, *b inside the function.
+
+
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d7_swap_by_pointer.c -o d7_swap_by_pointer && ./d7_swap_by_pointer
+                                                                                                                                           40
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+
+
+================ Lec05-3_Scope_Recursion_student_version.txt PAGE 21 ================
+3 · SCOPE AND STORAGE
+
+
+Local and global variables in code
+
+   int global = 10;                                   /* global: whole program */          Global
+   void test(int a, int b)                            /* a, b: local to test */            visible in every function
+   {
+       int c = a + b;                                 /* c: local to test */
+   }
+                                                                                           Local
+   int main(void)
+   {                                                                                       visible only inside its own function, from its
+                                                                                           declaration to the closing }
+       int c = 1;                                     /* a different c: local to main */
+       test(10, 20);
+       return 0;
+   }                                                                                       Same name?
+                                                                                           A local hides a global of the same name
+                                                                                           (shadowing).
+
+
+
+
+                                                                                                                                            21
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+
+
+
+================ Lec05-3_Scope_Recursion_student_version.txt PAGE 22 ================
+3 · SCOPE AND STORAGE
+
+
+Why globals are risky
+
+   int total = 0;                                   /* global */           Risk
+                                                                           Any function can read or change it, so a bug can hide
+   void add(int x)                                                         anywhere.
+   {
+       total += x;
+   }                                                                       Prefer
+                                                                           Pass values in as parameters, send results back with
+   void oops(void)
+                                                                           return.
+   {
+       total = -1;                                    /* breaks add() */
+   }                                                                       Fine for
+                                                                           Constants that never change, e.g. const int N = 3;
+
+
+
+
+    Unintended side effects
+    A function that only needs to read a value should never be able to change it by accident.
+
+                                                                                                                                   22
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+
+
+
+================ Lec05-3_Scope_Recursion_student_version.txt PAGE 24 ================
+3 · SCOPE AND STORAGE
+
+
+static: a local variable with a memory
+
+                                                                                                   OUTPUT
+   int global = 10;                                     /* whole program */
+                                                                                                     i = 101, j = 1
+   void test(void)                                                                                   i = 102, j = 1
+   {
+       static int i = 100;        /* created once */
+       int j = 0;                 /* created every call */
+       i++;
+       j++;                                                                                          Remember
+       printf("i = %d, j = %d\n", i, j);
+   }                                                                                                 i is static: set up once, keeps its value.
+                                                                                                     j is local: reborn each call, so always 1.
+   int main(void)
+   {
+       test();
+       test();
+       return 0;
+   }
+
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d4_scope_static.c -o d4_scope_static && ./d4_scope_static
+                                                                                                                                                  24
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+
+
+
+================ Lec05-3_Scope_Recursion_student_version.txt PAGE 26 ================
+4 · ARRAYS AS ARGUMENTS
+
+
+An array argument is an address
+IN main
+                                                                                         void zero(int a[], int n)
+        v[0]                v[1]                 v[2]
+                                                                                         {
+                                                                                             for (int i = 0; i < n; i++)
+          1                   2                   3                                              a[i] = 0;     // edits the caller's array
+                                                                                         }
+         1000                1004                1008
+
+
+                                                                                       OUTPUT
+                       IN zero(int a[], int n)
+                                                                                         in main: sizeof(v) = 12
+             a                                                                           inside function: sizeof(a) = 8
+                              a holds the address of the first                           0 0 0
+         1000                 element, so a[i] is the caller's own
+                              array.
+           3000
+                                                                                         sizeof trap
+                                                                                         Inside the function sizeof(a) is the size of a pointer, not the
+                                                                                         array. Pass n separately.
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d7_array_args.c -o d7_array_args && ./d7_array_args
+                                                                                                                                                           26
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+
+
+
+================ Lec05-3_Scope_Recursion_student_version.txt PAGE 27 ================
+4 · ARRAYS AS ARGUMENTS
+
+
+const: promise not to change it
+
+                                                                                          THE COMPILER SAYS
+   void show(const int a[], int n)
+   {                                                                                        error: assignment of read-only location '*a'
+       for (int i = 0; i < n; i++)
+           printf("%d ", a[i]);
+       a[0] = 99;          // ✗ compile error
+   }
+                                                                                             Good habit
+                                                                                             If a function only reads an array, declare it const. The
+                                                                                             compiler will catch accidental writes for you.
+
+
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d6_const_array.c -o d6_const_array && ./d6_const_array
+                                                                                                                                                        27
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+
+

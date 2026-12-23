@@ -1,0 +1,35 @@
+// ============================================================================
+// Cmp16.hdl - 16-bit comparison: signed "less" and equality
+//
+// Built-in first: the Hack ALU already computes a difference and reports the
+// zero / negative flags of its result, so the equality test needs no gates at
+// all and the signed "<" only needs the classic sign rule:
+//
+//   ALU(x=b, y=a, zx=0, nx=0, zy=0, ny=1, f=1, no=1)  ->  out = a - b
+//       zr = 1  <=>  a == b
+//       ng = 1  <=>  (a - b) < 0
+//
+//   if sign(a) != sign(b) then a < b <=> sign(a) = 1
+//   else                      then a < b <=> sign(a - b) = 1
+// (when the signs are equal a - b cannot overflow, so its sign is reliable)
+//
+//   a, b : 16-bit signed operands
+//   less : 1 if a < b
+//   eq   : 1 if a == b
+// ============================================================================
+
+CHIP Cmp16 {
+    IN a[16], b[16];
+    OUT less, eq;
+
+    PARTS:
+    // out = a - b: zy=0 keeps b, ny=1 gives ~a, f=1 adds, no=1 complements the
+    // result, so out = ~(b + ~a) = a - b.
+    ALU(x=b, y=a, zx=false, nx=false, zy=false, ny=true, f=true, no=true,
+        zr=eq, ng=differenceNegative);
+
+    // signed comparison: if the signs differ the negative operand is smaller,
+    // otherwise the sign of the difference decides.
+    Xor(a=a[15], b=b[15], out=signsDiffer);
+    Mux(a=differenceNegative, b=a[15], sel=signsDiffer, out=less);
+}

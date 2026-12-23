@@ -1,0 +1,1459 @@
+                                                              INPUT
+
+
+                                                             x = 3
+COMP1038 · PROGRAMMING AND ALGORITHMS
+
+
+
+Functions                                                 square(x)
+                                                          return x * x;
+Lectures 5-1 and 5-2: writing, calling and passing data
+to functions
+
+Created by Nazia Anwar
+Week 5 · Autumn 2026                                            9
+                                                              OUTPUT
+
+   Part 1 · 50 min     Break · 10 min   Part 2 · 50 min
+LEARNING OUTCOMES
+
+
+By the end of today you can…
+
+
+     1        Explain what a function is and why programs are built from them.   PART 1
+
+
+
+
+     2        Write a function: declaration, definition and call.                PART 1
+
+
+
+
+     3        Trace the call stack when functions call other functions.          PART 1
+
+
+
+
+     4        Explain pass by value, and why swap(a, b) does not swap.           PART 2
+
+
+
+
+     5        Use pointers so a function can change the caller's variables.      PART 2
+
+
+
+
+                                                                                          2
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+RECAP · LECTURE 4
+
+
+Last time: pointers
+
+  int a = 10;
+  int *p = &a;                 // p holds a's address                 &a       the address of a: "where does it live?"
+  *p = 99;                     // go there and write
+  // a is now 99
+                                                                               a pointer: a variable that stores an
+                                                                      int *p   address
+
+
+
+
+                                                                      *p       go to that address, then read or write
+
+
+
+
+    Why it matters today
+    Pointers let a function change variables that belong to its caller.
+
+
+                                                                                                                         3
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WARM-UP
+
+
+A function is a machine
+
+                     INPUT                        THE MACHINE                           OUTPUT
+
+
+        coins + button B3                    does the work inside                a snack comes out
+
+         = the ARGUMENTS                     = the FUNCTION BODY                = the RETURN VALUE
+
+
+
+ You press B3 without knowing how the spiral turns. A function hides HOW it works and only shows WHAT it
+ does. Programmers call this encapsulation.
+
+
+
+    In C: a function takes inputs, does one job, and (optionally) gives back one result.
+
+
+                                                                                                           4
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WARM-UP
+
+
+Puzzle: what does this print?
+
+                                                      30 seconds
+  int square(int n)
+  {                                          VOTE NOW
+      return n * n;
+  }                                            A 13
+
+  /* in main: */                               B 25
+  printf("%d\n", square(2) + square(3));
+
+                                               C 10
+
+                                               D compile error
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          5
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+ROADMAP
+
+
+Part 1 today: from using functions to writing them
+
+               What a function is                                                     TODAY'S TIMETABLE
+      1
+               Why we use them; the anatomy
+                                                                                      Part 1 50 min
+                                                                                      Break 10 min
+               Declare, define, call                                                  Part 2 50 min
+      2
+               Parameters, arguments, return
+
+                                                                                      Part 2: passing data by value and by
+               The call stack                                                         address.
+      3
+               What the computer does when functions call functions
+
+
+
+   ◉ Mentimeter                                                         X2Go
+   Vote on predictions when you see VOTE NOW                          We run the code live; you can follow on csubuntu
+
+
+
+
+                                                                                                                             6
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · WHAT A FUNCTION IS
+
+
+You already use functions
+
+
+    printf                                                                  stdio.h                  scanf                                  stdio.h
+
+
+    prints text to the screen                                                                        reads input from the keyboard
+
+
+
+    pow(x, y)                                                               math.h                   main                                  your code
+
+
+    returns x to the power y                                                                         the function the system calls first
+
+
+
+    So far you have CALLED functions. Today you learn to WRITE them.
+    Library functions are 'prepacked': tested by experts, ready to use after #include.
+
+
+Source: Deitel and Deitel (2016). C How to Program with an Introduction to C++ (8th ed.). Pearson.
+
+
+                                                                                                                                                       7
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · WHAT A FUNCTION IS
+
+
+A function: one named job
+                                                         INPUTS   3                   4
+■   A named block of code that does one specific job.
+■   Runs only when it is called.
+■   Takes zero or more inputs (called parameters).                int addition(int x, int y)
+■   Gives back zero or one output (the return value).
+■   Has its own variables: a small program inside your
+    program.
+                                                                                            OUTPUT
+                                                                                     7
+
+                                                           You may ignore the result
+                                                           printf and scanf both return values. We usually just
+                                                           do not store them.
+
+
+
+                                                                                                                  8
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · WHAT A FUNCTION IS
+
+
+Why bother with functions?
+
+   Divide and conquer                        Reuse                                      Less repetition
+   Split a big problem into small jobs you   Write once, call from many places. Build   Fix a bug or change the behaviour in one
+   can write and test one at a time.         new programs from existing blocks.         place, not six.
+
+
+
+WITHOUT A FUNCTION                                                 WITH A FUNCTION
+
+
+  printf("-----\n");                                                  void banner(void)
+  printf("Welcome\n");                                                {
+  printf("-----\n");                                                      printf("-----\n");
+  ...                                                                 }
+  printf("-----\n");                                                  ...
+  printf("Goodbye\n");                                                banner();
+  printf("-----\n");                                                  printf("Welcome\n");
+                                                                      banner();
+
+Change the dashes once, and every banner changes.
+
+
+                                                                                                                                   9
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · WHAT A FUNCTION IS
+
+
+Anatomy of a function
+
+
+       int addition(int num1, int num2)
+
+    RETURN TYPE             NAME                       PARAMETERS
+
+
+
+                                                                       ■   Header: return type, name, parameter list.
+  {
+         int sum = num1 + num2;              // BODY: the work         ■   Body: the statements between { and }.
+         return sum;                         // RETURN: send it back
+                                                                       ■   return: ends the function and sends a value back.
+  }
+                                                                       ■   The call addition(3, 4) becomes the value 7.
+
+
+Read it as: "addition takes two ints and gives back an int."
+
+
+
+
+                                                                                                                          10
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · DECLARE, DEFINE, CALL
+
+
+Three steps: declare, define, call
+
+     1      DECLARE                             2    DEFINE                             3    CALL
+            Tell the compiler it exists              Say what it does                        Use it
+
+
+
+     int addition(int x, int y);               int addition(int x, int y)               int r = addition(3, 4);
+                                               {                                        /* r is now 7 */
+                                                   return x + y;
+   Just the header and a semicolon. No
+                                               }
+   body yet.                                                                           Use the name and give the arguments in
+                                                                                       brackets.
+                                              The same header, then the body in { }.
+
+
+
+
+    The compiler reads top to bottom.
+    So a function must be declared (or defined) BEFORE the line that calls it.
+
+
+                                                                                                                                11
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · DECLARE, DEFINE, CALL
+
+
+Declaration: the function's "menu entry"
+
+
+   return_type                        function_name(parameter_list);
+
+   Ends with a semicolon                                                   Parameter names are optional here
+   It is a promise, not the code itself.                                   Only the types matter to the compiler.
+
+     int addition(int x, int y);                                            int addition(int, int);
+
+
+
+   No parameters? Write void                                               No result? Return type void
+   Empty () means "unspecified", not "none".                               Always write a return type.
+
+     int rand_num(void);                                                    void show(char ch);
+
+
+
+Library functions: #include <stdio.h> brings in the declarations of printf and scanf. Your own: put them in a .h file (Lecture 5-3).
+
+                                                                                                                                       12
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · DECLARE, DEFINE, CALL
+
+
+Definition: the function's body
+
+  void test(void);                           /* declaration */   ■    No semicolon after the header of a definition.
+                                                                 ■    The body runs only when the function is
+  int main(void)
+                                                                      called.
+  {
+      test();                                /* call */          ■    It stops at a return statement or at the closing
+      return 0;                                                       }.
+  }
+                                                                 ■    Control then jumps back to just after the call.
+  void test(void)                            /* definition */
+  {
+      printf("In\n");
+  }                                                              OUTPUT
+
+
+                                                                     In
+
+
+
+
+                                                                                                                        13
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · DECLARE, DEFINE, CALL
+
+
+return: stop and hand back a value
+
+  int max(int a, int b)                                       Matches the return type            void functions
+  {
+                                                              return 3.9; in an int function     No value: use return; or just
+      if (a > b)                                              gives 3: the value is converted.   reach the closing brace.
+          return a;   /* leaves here */
+      return b;
+  }
+                                                              return 0; in main                  Every path must return
+
+                                                              Means "the program finished        A non-void function that falls off
+                                                              normally".                         the end gives garbage.
+
+
+
+
+    Think of return as a hand-off
+    The caller's expression max(3, 8) is replaced by the returned value 8.
+
+
+
+                                                                                                                                      14
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · DECLARE, DEFINE, CALL
+
+
+Parameters vs arguments
+
+   PARAMETERS · the blanks in the definition                             ARGUMENTS · the values in the call
+
+
+
+     int addition(int num1, int num2)                                      int r = addition(3, 4);
+     { ... }
+
+
+   Variables that exist inside the function.                             The actual values you hand over.
+
+
+
+MATCHED BY POSITION: 3 → num1, 4 → num2
+
+
+  Same number                                  Compatible types                                 Any expression
+  addition(5) is an error: too few             The compiler converts if it can (e.g. int to     addition(a + 1, abs(b)) works: it is
+  arguments.                                   double).                                         evaluated first.
+
+
+
+
+                                                                                                                                       15
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED EXAMPLE 1
+
+
+No inputs, no result: void
+
+                                                                                                 OUTPUT
+  #include <stdio.h>
+                                                                                                   Hi
+  void introduction(void);                            /* declaration */                            My name is John
+                                                                                                   How are you guys?
+  int main(void)
+  {
+      introduction();                                 /* call */
+      return 0;
+  }                                                                                                Notice
+
+  void introduction(void)            /* definition */                                              void result: there is no return value, so nothing
+                                                                                                   to store.
+  {
+      printf("Hi\n");                                                                              No inputs: (void).
+      printf("My name is John\n");
+      printf("How are you guys?\n");
+  }
+
+
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d1_introduction.c -o d1_introduction && ./d1_introduction
+                                                                                                                                                       16
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED EXAMPLE 2
+
+
+Inputs and a result
+
+  #include <stdio.h>                                                                         1    main reads 5 and 4 into a and b.
+  int addition(int x, int y);
+                                                                                             2    addition(a, b) is called: control jumps.
+  int main(void)
+  {
+      int a, b;                                                                              3    num1 = 5, num2 = 4 (copies).
+      printf("Enter two numbers: ");
+      scanf("%d %d", &a, &b);
+      int res = addition(a, b);                                                              4    return sum; sends 9 back.
+      printf("Output: %d\n", res);
+      return 0;
+  }                                                                                          5    res = 9; main carries on.
+
+  int addition(int num1, int num2)
+                                                                                           OUTPUT
+  {
+      int sum = num1 + num2;
+                                                                                             Enter two numbers: 5 4
+      return sum;
+                                                                                             Output: 9
+  }
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d2_addition.c -o d2_addition && ./d2_addition
+                                                                                                                                             17
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+CHECK YOUR UNDERSTANDING
+
+
+Which call is wrong?
+
+                                                      30 seconds
+  int addition(int x, int y);
+                                             VOTE NOW
+  /* Which call will NOT compile? */
+                                               A addition(2, 3)
+  (A)      addition(2, 3)
+  (B)      addition(2)
+  (C)      addition(2 + 1, 5 * 2)              B addition(2)
+  (D)      addition(2, 3) + 1
+
+                                               C addition(2 + 1, 5 * 2)
+
+                                               D addition(2, 3) + 1
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          18
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED PROBLEM · I DO
+
+
+I do: write max3, the largest of three
+
+             What goes in, what comes out?
+                                                         int max3(int a, int b, int c)
+     1       Three ints in. One int out: the largest.    {
+                                                             int m = a;
+                                                             if (b > m)
+             Write the header first                              m = b;
+     2       int max3(int a, int b, int c)                   if (c > m)
+                                                                 m = c;
+                                                             return m;
+             Plan: keep the biggest so far               }
+     3       Start with a, then compare b, then c.
+                                                        OUTPUT
+
+
+                                                         max3(4, 9, 2) = 9
+             Test it
+     4       max3(4, 9, 2) should give 9.
+
+
+
+
+                                                                                         19
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED PROBLEM · WE DO
+
+
+We do: finish min3
+
+                                                      30 seconds
+  int min3(int a, int b, int c)
+  {                                          VOTE NOW
+      int m = a;
+      if (b < m)                               A b, then c
+          m = ___;
+      if (c < m)
+          m = ___;                             B a, then b
+      return m;
+  }                                            C m, then m
+
+                                               D b, then b
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          20
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED PROBLEM · YOU DO
+
+
+You do: is_even
+
+                                                                                2 minutes
+    YOUR TASK
+
+    Write a function that returns 1 if n is even and 0                HINTS
+
+    if n is odd.                                                      ■   What goes in? What comes out?
+                                                                      ■   Which operator gives the remainder after
+                                                                          dividing by 2?
+                                                                      ■   A comparison such as x == 0 already gives 1
+      int is_even(int n)                                                  or 0.
+
+
+
+
+Write it on paper first. Then compare with your neighbour before we
+reveal.
+
+
+
+
+                                                                                                                     21
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+AVOID THE CRASH
+
+
+Four classic function mistakes
+
+   1 Missing return                              2 Semicolon after the header
+
+     int twice(int x)                             int twice(int x);
+     {                                            {
+         int y = x * 2;                               return x * 2;
+     }     // ✗ no return                         }
+
+   Falls off the end: the caller gets garbage.   With a ; it is only a declaration, then a stray block.
+
+
+
+   3 Wrong number of arguments                   4 Calling before declaring
+
+     int addition(int, int);                      int main(void)
+     addition(5);     // ✗                        {
+                                                      greet();            // ✗ unknown
+   Compile error: too few arguments.              }
+
+                                                 Declare (or define) the function above its first call.
+
+
+
+                                                                                                          22
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+
+Practice 1: what is the output?
+
+                                                      30 seconds
+  int triple(int n)
+  {                                          VOTE NOW
+      return n * 3;
+  }
+                                               A 9
+  int main(void)
+  {                                            B 6
+      int x = triple(2) + triple(1);
+      printf("%d\n", x);
+      return 0;
+                                               C 3
+  }
+                                               D 27
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          23
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+3 · THE CALL STACK
+
+
+Calls stack up like trays
+
+                                                                            ONE STACK FRAME HOLDS
+
+                                             CALL: push
+                                                                            ■   The function's parameters
+                        c()
+                                                                            ■   Its local variables
+                                                                            ■   The return address: where to continue after it
+                        b()                                                     finishes
+                                                          RETURN: pop
+                     main()
+          top = the function running now
+
+
+    Stack = LIFO
+    Last in, first out: the last frame pushed is the first one popped.
+
+
+                                                                         Local variables are created on a call and destroyed on the return.
+
+
+                                                                                                                                              24
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+3 · THE CALL STACK
+
+
+Follow the stack: main calls b, b calls c
+
+  void c(void)
+  {
+                                                                                                  c
+      printf("c\n");
+  }
+                                                                           b                      b                       b
+  void b(void)
+  {                                                                      main                   main                    main                  main
+      printf("b start\n");
+      c();                                                          ① main calls b           ② b calls c              ③ c returns          ④ b returns
+      printf("b end\n");
+  }
+                                                                 OUTPUT
+  int main(void)
+  {                                                                 b start                                c started last but finished first: last in, first
+      b();                                                          c                                      out.
+      return 0;                                                     b end
+  }
+
+
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d4_call_order.c -o d4_call_order && ./d4_call_order
+                                                                                                                                                         25
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+3 · THE CALL STACK
+
+
+Stack overflow: when the trays run out
+
+    void forever(int n)
+    {
+                                                                                                               STACK (full!)
+        printf("depth %d\n", n);
+        forever(n + 1);   // no base case!
+    }                                                                                                              ...            crash
+    int main(void)
+    {                                                                                                          forever(4)
+        forever(1);
+        return 0;                                                                                              forever(3)
+    }
+
+                                                                                                               forever(2)
+■    Stack memory is finite.
+■    Every call adds a frame; frames are only removed on return.                                               forever(1)
+■    Too many nested calls: the stack fills up and the program
+     crashes.
+                                                                                                                   main
+
+
+          LIVE DEMO · safe crash             gcc -Wall -std=c99 d5_stack_overflow.c -o d5_stack_overflow && ./d5_stack_overflow
+                                                                                                                                          26
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+
+Practice 2: what is the output?
+
+                                                      30 seconds
+  void c(void) { printf("C "); }
+                                             VOTE NOW
+  void b(void)
+  {
+      printf("B1 ");                           A M1 B1 C B2 M2
+      c();
+      printf("B2 ");
+  }                                            B M1 B1 B2 C M2
+
+  int main(void)
+  {                                            C M1 M2 B1 C B2
+      printf("M1 ");
+      b();
+                                               D C B1 B2 M1 M2
+      printf("M2\n");
+      return 0;
+  }                                          Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          27
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WRAP-UP · PART 1
+
+
+Part 1: five things to remember
+
+     1        A function is a named job                   Zero or more inputs, zero or one result.
+
+
+
+     2        Declare, define, call                       The compiler must see the declaration before the call.
+
+
+
+     3        return ends the function                    It hands one value back to the caller.
+
+
+
+     4        Arguments match parameters by position Same number, compatible types.
+
+
+     5        Calls build a stack                         Last in, first out; too deep and it overflows.
+
+
+
+
+                                                                                                                   28
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+                                                       THINK ABOUT IT
+
+
+BREAK                                                  Can a function change
+                                                       the caller's variable?
+
+10 minutes                                             swap(x, y) with x = 1 and y =
+                                                       2.
+Stretch, drink some water, and try the puzzle on the   Will x and y be exchanged
+right.                                                 afterwards?
+
+
+
+Part 2 starts with a vote on the same puzzle.
+RECAP · PART 1
+
+
+Quick recall before Part 2
+
+
+                What three steps do you need to use a function?
+      1
+                Declare it, define it, call it.
+
+
+
+                What does return do?
+      2
+                Ends the function and hands one value back to the caller.
+
+
+
+                Where do a function's local variables live?
+      3
+                In its stack frame, which is removed when the function returns.
+
+
+
+
+                                                                                  30
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WARM-UP · PART 2
+
+
+Puzzle: does swap swap?
+
+                                                      30 seconds
+  void swap(int a, int b)
+  {
+                                             VOTE NOW
+      int t = a;
+      a = b;
+      b = t;                                   A 21
+  }
+
+  int main(void)                               B 12
+  {
+      int x = 1, y = 2;
+      swap(x, y);                              C 11
+      printf("%d %d\n", x, y);
+      return 0;
+                                               D compile error
+  }
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          31
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+ROADMAP
+
+
+Part 2 today: how data gets into a function
+
+               Pass by value                                                          THE BIG QUESTION
+      1
+               The function gets a copy
+                                                                                      How can a function
+                                                                                      change a variable that
+               Pass by address                                                        belongs to someone else?
+      2
+               Pointers let it change the original
+
+
+
+               Practice
+      3
+               Three questions, no compiler
+
+
+
+
+    Outcomes for Part 2
+    Explain pass by value · Explain why swap(a, b) fails · Use pointers to change the caller's variables.
+
+
+                                                                                                                 32
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · PASS BY VALUE
+
+
+Photocopy or original?
+
+
+    Photocopy                                                      Locker address
+    = pass by VALUE                                                = pass by ADDRESS
+
+    The teacher scribbles on the copy.                             The teacher opens the locker
+    Your original essay stays clean.                               and edits your original.
+
+
+
+
+    In C, every argument is handed over as a copy.
+    Today: what that means, and how an address lets us reach the original.
+
+
+
+
+                                                                                                  33
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · PASS BY VALUE
+
+
+Pass by value: each parameter is a copy
+
+                                                                CALLER (main)
+    void test(int a, int b);
+                                                                   test(10, 20)
+    int main(void)
+    {
+        test(10, 20);                                                               10 copied       20 copied
+        return 0;
+    }
+                                                                INSIDE test
+
+    void test(int a, int b)                                                     a               b
+    {                                                                                                           new
+        /* a and b are copies */                                                                                variables
+                                                                              10                20
+    }
+
+
+■    Changes to the copy do not affect the caller's variable.
+■    Use it whenever the function only needs to read the value.
+
+
+                                                                                                                            34
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · PASS BY VALUE
+
+
+Swap by value: the caller
+
+  void swap(int a, int b);                                       Predict
+                                                                 main prints 10 20 before the call.
+  int main(void)
+                                                                 What will it print after swap(a, b)?
+  {
+      int a = 10, b = 20;
+      printf("Before swap in main: a = %d, b = %d\n", a, b);
+      swap(a, b);
+      printf("After swap in main: a = %d, b = %d\n", a, b);
+      return 0;
+  }
+                                                               Hold your answer. We look inside swap
+                                                               next.
+
+
+
+
+                                                                                                        35
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · PASS BY VALUE
+
+
+Swap by value: the function
+
+                                                                                                   OUTPUT
+  void swap(int a, int b)
+  {                                                                                                  Before swap in main: a = 10, b = 20
+      int temp = a;                                                                                  Inside swap:         a = 20, b = 10
+                                                                                                     After swap in main: a = 10, b = 20
+      a = b;
+      b = temp;
+      printf("Inside swap:                          a = %d, b = %d\n", a, b);
+  }
+
+
+
+
+   Notice
+   The swap worked inside swap, but main still sees 10 and 20. The function only swapped its own copies.
+
+
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d6_swap_by_value.c -o d6_swap_by_value && ./d6_swap_by_value
+                                                                                                                                           36
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+1 · PASS BY VALUE
+
+
+What happens in memory
+
+① swap(a, b) is called                        ② inside swap, after the swap       ③ back in main
+
+  main                                         main                                main
+              a                          b              a                     b            a                 b
+
+
+             10                        20              10                 20              10                20
+             1000                      2000            1000               2000            1000              2000
+
+
+
+
+  swap                                         swap
+              a                          b              a                     b
+
+                                                                                           swap's frame is gone
+             10                        20              20                 10               main: a = 10, b = 20
+             3000                      4000            3000               4000
+
+
+
+
+Different addresses (1000, 2000 vs 3000, 4000): they are different variables.
+
+                                                                                                                   37
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · PASS BY ADDRESS
+
+
+To change the original, hand over its address
+
+  int a = 10;                                                                                  a                        p
+  int *p = &a;                 // p holds a's address
+  *p = 99;                     // go there and write                                          99                      1000
+  // a is now 99
+                                                                                              1000                     2000
+
+
+
+
+                                                                                      & asks "where?"   * says "go there"
+
+
+
+    A copy of an address still leads to the same house.
+    So a function that receives &a can change a itself.
+
+
+If this feels shaky, revisit Lecture 4 (pointers) tonight: the next ten minutes use it directly.
+
+
+                                                                                                                              38
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · PASS BY ADDRESS
+
+
+Fix it: the caller sends addresses
+
+  void swap(int *a, int *b);                                     Two changes in the caller
+                                                                 &a, &b in the call.
+  int main(void)
+                                                                 int * in the declaration.
+  {
+      int a = 10, b = 20;
+      printf("Before swap in main: a = %d, b = %d\n", a, b);
+      swap(&a, &b);
+      printf("After swap in main: a = %d, b = %d\n", a, b);
+      return 0;
+  }
+                                                               Now the function must use * to reach the
+                                                               originals.
+
+
+
+
+                                                                                                      39
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · PASS BY ADDRESS
+
+Fix it: the function reaches through *
+
+                                                                                                   OUTPUT
+  void swap(int *a, int *b)
+  {                                                                                                  Before swap in main: a = 10, b = 20
+      int temp = *a;                                                                                 Inside swap:         a = 20, b = 10
+                                                                                                     After swap in main: a = 20, b = 10
+      *a = *b;
+      *b = temp;
+      printf("Inside swap:                          a = %d, b = %d\n", *a, *b);
+  }
+
+
+
+
+   Three changes in total
+   int * in the declaration · &a, &b in the call · *a, *b inside the function.
+
+
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d7_swap_by_pointer.c -o d7_swap_by_pointer && ./d7_swap_by_pointer
+                                                                                                                                           40
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · PASS BY ADDRESS
+
+
+What happens in memory
+
+① swap(&a, &b) is called                            ② after *a = *b                       ③ after *b = temp, back in main
+
+  main                                               main                                  main
+               a                         b                       a             b                    a                  b
+
+              10                        20                      20            20                   20                 10
+              1000                     2000                     1000          2000                 1000              2000
+
+
+
+
+  swap                                               swap
+
+         a                 b                 temp           a           b          temp
+                                                                                                  swap's frame is gone,
+      1000              2000                  ?         1000           2000          10             but main keeps
+       3000              4000                5000        3000          4000        5000
+                                                                                                     a = 20, b = 10
+
+
+
+
+                                                                                                                            41
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · PASS BY ADDRESS
+
+
+Value vs address: same job, different result
+
+BY VALUE                                                                          BY ADDRESS
+
+
+  void change_value(int num)                                                        void change_ref(int *num)
+  {                                                                                 {
+      num = num + 100;                                                                  *num = *num + 100;
+  }                                                                                 }
+
+  /* in main */                                                                     /* in main */
+  int x = 100;                                                                      int x = 100;
+  change_value(x);                                                                  change_ref(&x);
+
+
+
+
+              after the call:                        x = 100                                 after the call:                    x = 200
+
+
+           LIVE DEMO · X2Go                  gcc -Wall -std=c99 d8_value_vs_pointer.c -o d8_value_vs_pointer && ./d8_value_vs_pointer
+                                                                                                                                          42
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · PASS BY ADDRESS
+
+
+Which one should I use?
+
+                                                            Pass by value                            Pass by address
+
+
+  The function gets                          a copy of the value                       a copy of the address
+
+
+
+  Can it change the caller's variable?       No                                        Yes, through *
+
+
+
+  Use when                                   it only needs to read: the safe default   it must modify the original, or the data is huge
+
+
+
+  Risk                                       none for the caller                       the function can change your data: trust it
+
+
+
+    Strictly, C always passes by value.
+    "Pass by reference" in C means passing an address: the address itself is copied.
+
+                                                                                                                                      43
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED PROBLEM · I DO
+
+
+I do: minmax, two results from one function
+
+             Two results?                                      void minmax(int a, int b, int *min, int *max)
+     1       return carries only one value.                    {
+                                                                   if (a < b) {
+                                                                       *min = a;
+             Hand over two addresses to fill in                        *max = b;
+     2       void minmax(int a, int b, int *min, int *max)         } else {
+                                                                       *min = b;
+                                                                       *max = a;
+                                                                   }
+             Write through the pointers
+                                                               }
+     3       *min = ... and *max = ... inside the function.
+
+                                                              OUTPUT
+
+
+             Call it with &                                    min = 3, max = 8
+     4       minmax(8, 3, &lo, &hi) fills in lo and hi.
+
+
+
+
+                                                                                                               44
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED PROBLEM · WE DO
+
+
+We do: finish order
+
+                                                      30 seconds
+  void order(int *x, int *y)
+  {                                          VOTE NOW
+      /* before: *x is 9, *y is 4 */
+      if (*x > *y) {                           A t
+          int t = *x;
+          *x = *y;
+          *y = ___;                            B *x
+      }
+  }                                            C x
+
+                                               D y
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          45
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WORKED PROBLEM · YOU DO
+
+
+You do: double_it
+
+                                                                                 2 minutes
+    YOUR TASK
+
+    Write a function so that after x = 5;                             HINTS
+
+    double_it(&x); the variable x is 10.                              ■   It receives an address, so it needs * to reach
+                                                                          the variable.
+                                                                      ■   Read the value with *n, write it back with *n =
+                                                                          ....
+      void double_it(int *n)                                          ■   No return value is needed.
+
+
+
+
+Write it on paper first. Then compare with your neighbour before we
+reveal.
+
+
+
+
+                                                                                                                           46
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+2 · PASS BY ADDRESS
+
+
+Now you know why scanf needs &
+
+    printf only READS                                                         scanf must WRITE
+
+       printf("%d", age);                                                       scanf("%d", &age);
+
+
+    It gets a copy of the value: no &.                                        It must change age, so you hand over its address.
+
+
+
+
+    Forgetting & in scanf is the most common beginner crash.
+    scanf("%d", age) passes the VALUE of age as if it were an address: undefined behaviour.
+
+
+Strings and arrays are different: the array name already is an address (Lecture 5-3).
+
+
+                                                                                                                                  47
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+AVOID THE CRASH
+
+
+Four classic pass-by-address mistakes
+
+   1 Forgetting & in the call                    2 Forgetting * inside
+
+     swap(a, b);   // ✗                           a = b;          // ✗ copies pointers
+     swap(&a, &b); // ✓                           *a = *b;        // ✓ copies values
+
+   Passing int where int * is expected.          Only the local pointer copies change.
+
+
+
+
+   3 The *n++ trap                               4 Pointer to nothing
+
+     *n++;           // ✗ moves the pointer       int *p;           // ✗ garbage
+     (*n)++;         // ✓ increments the value    inc(p);
+
+   ++ binds tighter than *: use brackets.        Always point it at a real variable first.
+
+
+
+
+                                                                                             48
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+PRACTICE TIME
+
+
+Three questions. No compiler.
+
+
+       1         Predict                     Work it out alone on paper. Draw boxes and arrows.
+
+
+
+       2         Vote                        Answer on Mentimeter before the timer ends.
+
+
+
+       3         Reveal                      We trace it together and fix any misunderstanding.
+
+
+
+
+    Q1 and Q2 differ by one character. Q3 is a trap.
+
+
+                                                                                                  49
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+
+Practice 1: what is the output?
+
+                                                      30 seconds
+  void inc(int n)
+  {
+                                             VOTE NOW
+      n++;
+  }
+                                               A 5
+  int main(void)
+  {
+      int x = 5;                               B 6
+      inc(x);
+      printf("%d\n", x);
+      return 0;                                C 0
+  }
+                                               D compile error
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          50
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+
+Practice 2: what is the output?
+
+                                                      30 seconds
+  void inc(int *n)
+  {
+                                             VOTE NOW
+      (*n)++;
+  }
+                                               A 5
+  int main(void)
+  {
+      int x = 5;                               B 6
+      inc(&x);
+      printf("%d\n", x);
+      return 0;                                C 0
+  }
+                                               D compile error
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          51
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+
+Practice 3: what is the output?
+
+                                                      30 seconds
+  void inc(int *n)
+  {
+                                             VOTE NOW
+      *n++;
+  }
+                                               A 5
+  int main(void)
+  {
+      int x = 5;                               B 6
+      inc(&x);
+      printf("%d\n", x);
+      return 0;                                C garbage
+  }
+                                               D compile error
+
+                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                          52
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WRAP-UP · PART 2
+
+
+Part 2: five things to remember
+
+     1        Arguments are copies                    Changing a parameter never changes the caller's variable.
+
+
+
+     2        Pass by value is the safe default       Use it when the function only reads.
+
+
+
+     3        & hands over an address, * goes there   That lets a function change the original.
+
+
+
+     4        Need two results? Use pointers          return carries only one value.
+
+
+
+     5        scanf needs & because it writes         printf does not, because it only reads.
+
+
+
+
+                                                                                                                  53
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+WHAT NEXT
+
+
+Before the next lecture
+
+
+      1                                          2                                          3
+
+   Re-do from memory                           In the lab                                  Read
+   Without looking, write swap with            Write small functions: max, area, swap,     Deitel and Deitel, C How to Program
+   pointers and run it on csubuntu.            and one that returns two results.           (8th ed.), Chapter 5: Functions.
+
+
+
+
+    NEXT: Lecture 5-3
+    Header files · Recursion (a function calling itself) · Scope of variables and static
+
+
+
+
+                                                                                                                                 54
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+

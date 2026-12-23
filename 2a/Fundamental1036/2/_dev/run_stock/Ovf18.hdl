@@ -1,0 +1,44 @@
+// ============================================================================
+// Ovf18.hdl - exact-overflow detector for an 18-bit exact sum
+//
+// A 16-bit signed result can represent every value in [-32768, 32767].  In
+// 18-bit two's complement that interval is exactly the set of values whose
+// upper three bits (bit 17, bit 16, bit 15) are all equal (000 or 111).
+// Therefore:
+//
+//   ovf = NOT (bit17 == bit16 == bit15)
+//
+// Splitting the flag into a sign gives the two saturation directions:
+//
+//   pos (result >  32767) : bit17 = 0 and (bit16 or bit15) = 1
+//   neg (result < -32768) : bit17 = 1 and not (bit16 and bit15) = 1
+//
+// Bit 15 is read straight off the input bus: s is an IN pin, and input pins
+// may be sliced, so no bit-extractor helper is needed.
+//
+// Inputs  : s[16], sExt1 (bit 16), sExt2 (bit 17) - the exact 18-bit result
+// Outputs : ovf, pos, neg
+// ============================================================================
+
+CHIP Ovf18 {
+    IN s[16], sExt1, sExt2;
+    OUT ovf, pos, neg;
+
+    PARTS:
+    // positive overflow: bit17 = 0, and the next bit(s) are not a 0 sign fill
+    Not(in=sExt2, out=notSExt2);
+    Or(a=sExt1, b=s[15], out=upperOr);
+    And(a=notSExt2, b=upperOr, out=posFlag);
+
+    // negative overflow: bit17 = 1, but bits 16/15 are not an all-ones fill
+    And(a=sExt1, b=s[15], out=upperAnd);
+    Not(in=upperAnd, out=notUpperAnd);
+    And(a=sExt2, b=notUpperAnd, out=negFlag);
+
+    // exact overflow = result outside the signed 16-bit range
+    Or(a=posFlag, b=negFlag, out=ovf);
+
+    // an output pin cannot be read back, so copy the flags out explicitly
+    Or(a=posFlag, b=false, out=pos);
+    Or(a=negFlag, b=false, out=neg);
+}

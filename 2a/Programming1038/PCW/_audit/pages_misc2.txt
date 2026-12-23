@@ -1,0 +1,259 @@
+
+================ Lec03-1_arrays.txt PAGE 26 ================
+getchar() function
+• … and we are back on input buffer again!!!
+       #include <stdio.h>
+
+       int main(void) {
+         char c;
+
+           printf("Enter character: ");
+           c = getchar();
+
+           printf("Character entered: ");
+           putchar(c);
+
+           return(0);
+       }
+                                               26 / 29
+
+
+
+================ Lec03-1_arrays.txt PAGE 27 ================
+getchar vs. scanf
+• scanf is a formatted
+  of reading input
+  from the keyboard.
+• getchar reads a
+  single character
+  from the keyboard.
+
+
+                         Source: https://pediaa.com/what-is-the-difference-between-scanf-and-getchar/
+
+
+                                                                                        27 / 29
+
+
+
+================ L02-1_CProgram.txt PAGE 4 ================
+Anatomy of a C program
+ example.c                                       #include
+                                             1
+#include <stdio.h>                               Load the library that provides
+                                                 printf and scanf
+int main(void)                                   int main(void)
+                                             2
+{                                                The entry point: the program
+    int number = 0;                              starts here
+                                                 { }
+      printf("Current: %d\n", number);       3
+                                                 Braces mark the block (body) of
+      printf("Enter a number: ");                the function
+      scanf("%d", &number);                      int number = 0;
+      printf("You entered: %d\n", number);   4
+                                                 Declare and initialise a variable
+
+      return 0;
+                                                 return 0;
+}                                            5
+                                                 0 tells the system: finished
+                                                 successfully
+                                                                         4 / 24
+
+
+
+================ L02-1_CProgram.txt PAGE 8 ================
+Variables: declare, then initialise
+
+int number = 0;    // good
+int counter;       // garbage   1. Declare before use
+                                Tell the compiler the name and
+                                type first.
+
+
+int a = 10;
+                                2. Give a start value
+printf("%d", a);
+                                An uninitialised variable holds an
+int b;                          unpredictable value.
+printf("%d", b);   // ???
+
+
+                                                               8 / 24
+
+
+
+================ L02-1_CProgram.txt PAGE 12 ================
+Same data, different specifier
+                                               output
+printf("%c", 'A');
+printf("%d", 'A');                             A
+                                               65
+
+
+
+
+ Key idea: the specifier decides how the same bits are shown.
+ %c shows A, while %d shows 65.
+
+
+                                                                12 / 24
+
+
+
+================ L02-1_CProgram.txt PAGE 22 ================
+Hygienic coding
+
+ Correct                  Safe                   Readable
+ • Initialise variables   • Handle errors        • Use comments
+ • Validate input and     • Manage resources     • Indent and lay out
+   output                   explicitly             braces
+ • Validate your          • Check array bounds   • Keep statements
+   algorithms                                      simple
+
+
+
+
+                                                                  22 / 24
+
+
+
+================ L02-2_Types.txt PAGE 22 ================
+Conditions: true or false
+
+Operator   Meaning            Example
+                                        0 is false
+==         equal to           x == y
+                                        Any non-zero value is true.
+!=         not equal to       x != y
+
+>          greater than       x>y
+
+<          less than          x<y
+                                        Careful!
+                                        = assigns, == compares.
+>=         greater or equal   x >= y
+
+<=         less or equal      x <= y
+
+                                                             22 / 41
+
+
+
+================ L02-2_Types.txt PAGE 30 ================
+Arithmetic operators
+int A = 10, B = 20;
+
+ Operator              Description                        Example
+
+ +                     add                                A + B = 30
+
+ -                     subtract                           A - B = -10
+
+ *                     multiply                           A * B = 200
+
+ /                     divide                             B/A=2
+
+ %                     remainder                          B%A=0
+Source: tutorialspoint.com/cprogramming/c_operators.htm
+
+                                                                        30 / 41
+
+
+
+================ Lec04-1_Pointers.txt PAGE 8 ================
+2 · WHAT A POINTER IS
+
+A pointer is a variable that stores an address
+
+    POINTER = contact card                                            ORDINARY VARIABLE = the person
+
+
+    It does not contain the person.                                   It holds the real data.
+    It tells you where to find them.                                  (a number, a letter...)
+
+
+
+
+  WHAT POINTERS UNLOCK
+
+     Pass by reference                      Functions as data                        Dynamic structures
+     let a function change your variables   pass functions to other functions        linked lists, stacks, queues, trees
+
+
+
+
+                                                                                                                           8
+
+
+
+================ COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt PAGE 10 ================
+    malloc()
+     ▪ This function takes parameter as size of memory
+        to be allocated.
+      ▪ Returns a pointer to a newly allocated block of
+        memory in the heap.
+      ▪ Size is determined in bytes.
+      ▪ How to use?
+             int *p = malloc(sizeof(int));
+             char *q = malloc(sizeof(char));
+
+
+
+
+2026.11.10           COMP1038.PGA: DMA         Slide: 10
+
+
+
+================ COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt PAGE 12 ================
+      free():
+       ▪ To deallocate the block of memory after you have finished using.
+       ▪ Trying to free memory not allocated by malloc is an error.
+       ▪ Trying to free the same memory multiple times is an error.
+       ▪ If forget to free memory which no longer required, it can make your
+         program use more and more memory the longer it is running.
+       ▪ When the program exits, the OS will reclaim all of the memory, even if
+         it has not been freed.
+       ▪ Syntax:
+           free(p)
+           Where p is the pointer to the memory to be freed.
+
+
+
+
+2026.11.10            COMP1038.PGA: DMA                   Slide: 12
+
+
+
+================ Lec05-1_2_Functions_student_version.txt PAGE 10 ================
+1 · WHAT A FUNCTION IS
+
+
+Anatomy of a function
+
+
+       int addition(int num1, int num2)
+
+    RETURN TYPE             NAME                       PARAMETERS
+
+
+
+                                                                       ■   Header: return type, name, parameter list.
+  {
+         int sum = num1 + num2;              // BODY: the work         ■   Body: the statements between { and }.
+         return sum;                         // RETURN: send it back
+                                                                       ■   return: ends the function and sends a value back.
+  }
+                                                                       ■   The call addition(3, 4) becomes the value 7.
+
+
+Read it as: "addition takes two ints and gives back an int."
+
+
+
+
+                                                                                                                          10
+COMP1038 · Lecture 5-1 and 5-2 · Functions
+
+

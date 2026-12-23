@@ -1,0 +1,197 @@
+// ============================================================================
+// CustomALU.hdl
+// COMP1036 Coursework 2026-2027 - Project 1
+// Student: <fill in your student ID and name>
+//
+// Three-input combinational arithmetic / comparison unit.
+//
+//   IN  x[16], y[16], z[16] : signed 16-bit operands
+//   IN  op[5]               : 5-bit operation selector
+//   OUT out[16]             : signed 16-bit result
+//   OUT overflow            : exact signed overflow / saturation flag
+//
+// Design overview
+// ---------------
+// 1. Exact arithmetic.  Signed overflow must be detected on the *exact*
+//    mathematical result, not on intermediate 16-bit sums.  Every operand is
+//    therefore sign extended to 18 bits (bits 17..16 = bit 15) and the sums are
+//    built with the Add18 helper (an 18-bit ripple-carry adder).  The largest
+//    value produced here is 3 * 32768 = 98304, which always fits in 18 bits.
+//    A result is representable in 16 bits iff bits 17,16,15 of the exact
+//    18-bit sum are all equal - one uniform rule for 2-input and 3-input
+//    modes (see Ovf18).
+// 2. Subtraction.  -v is represented as (~v) + 1, so Add18 is used with the
+//    inverted bus and ci = 1.
+// 3. Ordering.  Signed comparison is done by Less16.  min / max are Mux16
+//    selections driven by a comparison, the median is
+//    (x + y + z) - min(x,y,z) - max(x,y,z) in 16-bit modular arithmetic, and
+//    the dynamic clamp is two chained Mux16 selections.
+// 4. Saturation.  The saturating modes reuse the exact three-input sums and
+//    replace an out-of-range result with 0x7FFF / 0x8000; overflow is then
+//    asserted exactly when a replacement happened.
+// 5. Opcode decoding.  All 32 candidate results are built in parallel and
+//    selected by a three-level mux tree:
+//        8 x Mux4Way16  (op[1:0])  ->  2 x Mux4Way16  (op[3:2])  ->  1 x Mux16 (op[4])
+//    The overflow flag is selected by the same opcode with 1-bit mux trees.
+//    Reserved opcodes (11000..11111) select constant 0 for both outputs.
+// ============================================================================
+
+CHIP CustomALU {
+    IN x[16], y[16], z[16], op[5];
+    OUT out[16], overflow;
+
+    PARTS:
+    // ------------------------------------------------------------------
+    // Constants: max = 0x7FFF, min = 0x8000, one = 0x0001
+    // ------------------------------------------------------------------
+    Const16(max=max16, min=min16, one=one16);
+
+    // ------------------------------------------------------------------
+    // Exact 18-bit sums.
+    // An 18-bit operand V is (V17, V16, V15..V0) = (sign, sign, v);
+    // -V is represented by (~v, ~sign, ~sign) with the carry in set to 1.
+    // ------------------------------------------------------------------
+    Not16(in=y, out=notY);
+    Not(in=y[15], out=notYsign);
+    Not16(in=z, out=notZ);
+    Not(in=z[15], out=notZsign);
+
+    // t1 = x + y
+    Add18(a=x, aExt1=x[15], aExt2=x[15], b=y, bExt1=y[15], bExt2=y[15], ci=false,
+          s=t1, sExt1=t1E1, sExt2=t1E2);
+    // t2 = x - y
+    Add18(a=x, aExt1=x[15], aExt2=x[15], b=notY, bExt1=notYsign, bExt2=notYsign, ci=true,
+          s=t2, sExt1=t2E1, sExt2=t2E2);
+    // t3 = x + y + z
+    Add18(a=t1, aExt1=t1E1, aExt2=t1E2, b=z, bExt1=z[15], bExt2=z[15], ci=false,
+          s=t3, sExt1=t3E1, sExt2=t3E2);
+    // t4 = x + y - z
+    Add18(a=t1, aExt1=t1E1, aExt2=t1E2, b=notZ, bExt1=notZsign, bExt2=notZsign, ci=true,
+          s=t4, sExt1=t4E1, sExt2=t4E2);
+    // t5 = x - y + z
+    Add18(a=t2, aExt1=t2E1, aExt2=t2E2, b=z, bExt1=z[15], bExt2=z[15], ci=false,
+          s=t5, sExt1=t5E1, sExt2=t5E2);
+    // t6 = x - y - z
+    Add18(a=t2, aExt1=t2E1, aExt2=t2E2, b=notZ, bExt1=notZsign, bExt2=notZsign, ci=true,
+          s=t6, sExt1=t6E1, sExt2=t6E2);
+
+    // Exact overflow / saturation-direction flags for each exact sum.
+    Ovf18(s=t1, sExt1=t1E1, sExt2=t1E2, ovf=ovf1, pos=pos1, neg=neg1);
+    Ovf18(s=t2, sExt1=t2E1, sExt2=t2E2, ovf=ovf2, pos=pos2, neg=neg2);
+    Ovf18(s=t3, sExt1=t3E1, sExt2=t3E2, ovf=ovf3, pos=pos3, neg=neg3);
+    Ovf18(s=t4, sExt1=t4E1, sExt2=t4E2, ovf=ovf4, pos=pos4, neg=neg4);
+    Ovf18(s=t5, sExt1=t5E1, sExt2=t5E2, ovf=ovf5, pos=pos5, neg=neg5);
+    Ovf18(s=t6, sExt1=t6E1, sExt2=t6E2, ovf=ovf6, pos=pos6, neg=neg6);
+
+    // ------------------------------------------------------------------
+    // Signed comparison and ordering
+    // ------------------------------------------------------------------
+    Less16(a=x, b=y, less=ltXY);
+    Less16(a=x, b=z, less=ltXZ);
+    Less16(a=y, b=z, less=ltYZ);
+    Eq16(a=x, b=y, eq=eqXY);
+    Eq16(a=x, b=z, eq=eqXZ);
+    Eq16(a=y, b=z, eq=eqYZ);
+
+    // op 01001 / 01010: min(x,y) and max(x,y)
+    Mux16(a=y, b=x, sel=ltXY, out=minXY);
+    Mux16(a=x, b=y, sel=ltXY, out=maxXY);
+
+    // op 01011 / 01100: min(x,y,z) and max(x,y,z)
+    Less16(a=minXY, b=z, less=ltMinZ);
+    Mux16(a=z, b=minXY, sel=ltMinZ, out=minXYZ);
+    Less16(a=maxXY, b=z, less=ltMaxZ);
+    Mux16(a=maxXY, b=z, sel=ltMaxZ, out=maxXYZ);
+
+    // op 01101: median = x + y + z - min - max  (mod 2^16, exactly correct
+    // because the median is one of the three 16-bit inputs)
+    Not16(in=minXYZ, out=notMinXYZ);
+    Inc16(in=notMinXYZ, out=minusMinXYZ);
+    Not16(in=maxXYZ, out=notMaxXYZ);
+    Inc16(in=notMaxXYZ, out=minusMaxXYZ);
+    Add16(a=t3, b=minusMinXYZ, out=median1);
+    Add16(a=median1, b=minusMaxXYZ, out=median);
+
+    // op 10100: dynamic clamp of x into [min(y,z), max(y,z)]
+    Mux16(a=z, b=y, sel=ltYZ, out=lowYZ);
+    Mux16(a=y, b=z, sel=ltYZ, out=highYZ);
+    Less16(a=x, b=lowYZ, less=ltXLow);
+    Less16(a=highYZ, b=x, less=ltHighX);
+    Mux16(a=x, b=lowYZ, sel=ltXLow, out=clampedLow);
+    Mux16(a=clampedLow, b=highYZ, sel=ltHighX, out=clamped);
+
+    // op 01110..10011: 16-bit numerical results (0 or 1) of the comparisons
+    Mux16(a=false, b=one16, sel=ltXY, out=resultLTXY);
+    Mux16(a=false, b=one16, sel=eqXY, out=resultEQXY);
+    Mux16(a=false, b=one16, sel=ltXZ, out=resultLTXZ);
+    Mux16(a=false, b=one16, sel=eqXZ, out=resultEQXZ);
+    Mux16(a=false, b=one16, sel=ltYZ, out=resultLTYZ);
+    Mux16(a=false, b=one16, sel=eqYZ, out=resultEQYZ);
+
+    // ------------------------------------------------------------------
+    // op 10101..10111: three-input saturating arithmetic
+    //   sat(r) = 0x7FFF if r > 32767, 0x8000 if r < -32768, else r
+    // ------------------------------------------------------------------
+    Mux16(a=t3, b=max16, sel=pos3, out=satXYZPos);
+    Mux16(a=satXYZPos, b=min16, sel=neg3, out=satXYZ);
+    Mux16(a=t4, b=max16, sel=pos4, out=satXYmZPos);
+    Mux16(a=satXYmZPos, b=min16, sel=neg4, out=satXYmZ);
+    Mux16(a=t5, b=max16, sel=pos5, out=satXmYZPos);
+    Mux16(a=satXmYZPos, b=min16, sel=neg5, out=satXmYZ);
+
+    // ==================================================================
+    // Result multiplexer - one candidate per opcode, selected with a
+    // three-level tree: (op[4:2] group) x (op[1:0] position).
+    // ==================================================================
+    // group 0: opcodes 00000..00011  (select x, select y, select z, x+y)
+    Mux4Way16(a=x, b=y, c=z, d=t1, sel=op[0..1], out=resultGroup0);
+    // group 1: opcodes 00100..00111  (x-y, x+y+z, x+y-z, x-y+z)
+    Mux4Way16(a=t2, b=t3, c=t4, d=t5, sel=op[0..1], out=resultGroup1);
+    // group 2: opcodes 01000..01011  (x-y-z, min(x,y), max(x,y), min(x,y,z))
+    Mux4Way16(a=t6, b=minXY, c=maxXY, d=minXYZ, sel=op[0..1], out=resultGroup2);
+    // group 3: opcodes 01100..01111  (max(x,y,z), median, x<y, x=y)
+    Mux4Way16(a=maxXYZ, b=median, c=resultLTXY, d=resultEQXY, sel=op[0..1], out=resultGroup3);
+    // group 4: opcodes 10000..10011  (x<z, x=z, y<z, y=z)
+    Mux4Way16(a=resultLTXZ, b=resultEQXZ, c=resultLTYZ, d=resultEQYZ, sel=op[0..1], out=resultGroup4);
+    // group 5: opcodes 10100..10111  (clamp, sat(x+y+z), sat(x+y-z), sat(x-y+z))
+    Mux4Way16(a=clamped, b=satXYZ, c=satXYmZ, d=satXmYZ, sel=op[0..1], out=resultGroup5);
+    // groups 6 and 7: opcodes 11000..11111 are reserved -> result 0
+    Mux4Way16(a=false, b=false, c=false, d=false, sel=op[0..1], out=resultGroup6);
+    Mux4Way16(a=false, b=false, c=false, d=false, sel=op[0..1], out=resultGroup7);
+
+    // level 2: select the op[4:2] group
+    Mux4Way16(a=resultGroup0, b=resultGroup1, c=resultGroup2, d=resultGroup3,
+              sel=op[2..3], out=resultLowGroups);
+    Mux4Way16(a=resultGroup4, b=resultGroup5, c=resultGroup6, d=resultGroup7,
+              sel=op[2..3], out=resultHighGroups);
+    // level 3: select between op[4] = 0 and op[4] = 1
+    Mux16(a=resultLowGroups, b=resultHighGroups, sel=op[4], out=out);
+
+    // ==================================================================
+    // Overflow multiplexer (1-bit mux trees, grouped by op[4:3]).
+    // Only opcodes 00011..01000 and 10101..10111 can assert overflow.
+    // ==================================================================
+    // group A: op[4:3] = 00, opcodes 00000..00111
+    Mux(a=false, b=ovf1, sel=op[0], out=ovfA23);
+    Mux(a=ovf2, b=ovf3, sel=op[0], out=ovfA45);
+    Mux(a=ovf4, b=ovf5, sel=op[0], out=ovfA67);
+    Mux(a=false, b=ovfA23, sel=op[1], out=ovfA03);
+    Mux(a=ovfA45, b=ovfA67, sel=op[1], out=ovfA47);
+    Mux(a=ovfA03, b=ovfA47, sel=op[2], out=ovfGroupA);
+
+    // group B: op[4:3] = 01, opcodes 01000..01111 (only 01000 = x-y-z)
+    Mux(a=ovf6, b=false, sel=op[0], out=ovfB89);
+    Mux(a=ovfB89, b=false, sel=op[1], out=ovfB811);
+    Mux(a=ovfB811, b=false, sel=op[2], out=ovfGroupB);
+
+    // group C: op[4:3] = 10, opcodes 10000..10111 (only 10101..10111)
+    Mux(a=false, b=ovf3, sel=op[0], out=ovfC2021);
+    Mux(a=ovf4, b=ovf5, sel=op[0], out=ovfC2223);
+    Mux(a=ovfC2021, b=ovfC2223, sel=op[1], out=ovfC1623);
+    Mux(a=false, b=ovfC1623, sel=op[2], out=ovfGroupC);
+
+    // group D: op[4:3] = 11, opcodes 11000..11111 are reserved -> 0
+    Mux(a=ovfGroupA, b=ovfGroupB, sel=op[3], out=ovfGroupAB);
+    Mux(a=ovfGroupC, b=false, sel=op[3], out=ovfGroupCD);
+    Mux(a=ovfGroupAB, b=ovfGroupCD, sel=op[4], out=overflow);
+}

@@ -1,0 +1,468 @@
+Relational Algebra
+
+
+Mattew Pike & Yanwen Mao
+
+Univeristy of Nottingham Ningbo China (UNNC)
+Overview
+Content
+
+
+
+
+     Selection
+     Projection
+     Product
+     Join
+     Union, Intersection, Difference
+     Rename
+
+
+
+
+                                        1
+Learning Outcomes
+
+
+
+
+     Understand the meaning of each operator.
+     Write relational algebra to query data in given relations.
+     Calculate the data specified by a particular relational algebra.
+
+
+
+
+                                                                         2
+Relational Algebra
+What is the Relational Algebra?
+
+   Data Manipulation:
+
+                     English ⇔ Relational Algebra ⇔ SQL queries
+
+                                         University
+
+                          uID    uName     Country    Enrollment
+                          ...    ...       ...        ...
+
+      English: “Find all universities with more than 20000 students.”
+      Relational Algebra: πuName (σEnrollment > 20000(University ))
+      SQL: SELECT uName FROM University WHERE Enrollment > 20000
+
+                                                                         3
+Relational Model and Relational Algebra
+
+
+
+      Relational Model: Data → Relations
+      Data Manipulation → operations on relations
+      Relational Algebra:
+          A theoretical language with operations that work on relations.
+          Takes relations as input and produce new relations.
+          Operations won’t affect the original relations!
+          Theoretical foundation for SQL.
+      Operators: +,-,×,÷ for numbers, &, |, ¬ for boolean
+          Common to Set-theoretic one
+          Specific to relations
+
+
+                                                                            4
+Unary Operations
+Example: University Applications
+                                   University
+   What are the primary keys?
+                                   uName County            Enrollment
+                                   UON        Nott/shire   18000
+                                   CAM        Cam/shire    22000
+                                   UCL        Great/Lon    20000
+                                     Student
+                                     SID    sName      GPA    HS
+                                     0135 John         18.5   100
+                                     0025 Mary         19.3   1000
+                                     0423 Mary         17.5   300
+                                     Apply
+                                     SID     uName     Subj    Dec
+                                     0135    CAM       CS      ’A’
+                                     0135    UON       CS      ’A’
+                                     0423    UON       ENG     ’R’      5
+Example: University Applications
+                                           University
+   Primary keys are:
+                                           uName County            Enrollment
+       uName for University.
+                                           UON        Nott/shire   18000
+       SID for Student.
+                                           CAM        Cam/shire    22000
+       (SID, uName, Subj) for Apply.
+                                           UCL        Great/Lon    20000
+   I want to know the informtion of the
+                                             Student
+    students who has a GPA less then 19.
+                                             SID    sName      GPA    HS
+       What operator should I use?
+                                             0135 John         18.5   100
+       How to write a query?
+                                             0025 Mary         19.3   1000
+                                             0423 Mary         17.5   300
+                                             Apply
+                                             SID     uName     Subj    Dec
+                                             0135    CAM       CS      ’A’
+                                             0135    UON       CS      ’A’
+                                             0423    UON       ENG     ’R’      6
+Relations: Mathematical definition
+
+
+      A relation R of degree n, where the domains for each attributes are D1 , . . . , Dn , is
+       a subset of the Cartesian product of the domains:
+
+                                            R ⊆ D1 × · · · × Dn
+
+      Cartesian product:
+
+                                D1 × · · · × Dn = {(v1 , . . . , vn )|vi ∈ Di }
+
+      Example:
+           if A1 = {1, 2} and A2 = {3, 4}, then
+           A1 × A2 = {(1, 3), (1, 4), (2, 3), (2, 4)}
+
+
+                                                                                                  7
+Selection
+
+
+
+
+      Selection works as filters.
+      Let R be a relation with n columns and α is some properties of tuples.
+      Selection from R subject to condition α is defined as:
+
+                        σα (R) = {(a1 , . . . , an )|(a1 , . . . , an ) ∈ R, α(a1 , . . . , an )}
+
+      σ: the selection operator.
+      (a1 , . . . , an ) ∈ R means (a1 , . . . , an ) is a tuple in relation R.
+
+
+
+                                                                                                    8
+What are properties?
+
+     Properties are expressions connected with logical symbols, i.e., and, or, not.
+     Each expression is either:
+         Attributes comparisons (=, ̸=, >, <, ≥, ≤)
+              e.g., Enrollment = HS
+         Or comparision between an attribute and a value
+              e.g., GPA <15
+     σGPA<19 (Student)
+
+                                Student
+                                SID    sName     GPA    HS
+                                0135 John        18.5   100
+                                0025 Mary        19.3   1000
+                                0423 Mary        17.5   300
+
+                                                                                       9
+Excercise: Selection
+                                              University
+   Find out all students with GPA more
+                                              uName County            Enrollment
+    than 19.
+                                              UON        Nott/shire   18000
+   Find out all students with GPA more       CAM        Cam/shire    22000
+    than 18 and high school size less than    UCL        Great/Lon    20000
+    1000.                                       Student
+   Find out all applications to University     SID    sName      GPA    HS
+    of Nottingham (UoN) with subject            0135 John         18.5   100
+                                                0025 Mary         19.3   1000
+    CS.
+                                                0423 Mary         17.5   300
+                                                Apply
+                                                SID     uName     Subj    Dec
+                                                0135    CAM       CS      ’A’
+                                                0135    UON       CS      ’A’
+                                                0423    UON       ENG     ’R’      10
+Excercise: Selection
+
+
+      Find out all students with GPA more than 19.
+
+                                       σGPA>19 (Student)
+
+      Find out all students with GPA more than 18 and high school size less than 1000.
+
+                                σGPA>18 and HS<1000 (Student)
+
+      Find out all applications to University of Nottingham (UoN) with subject CS.
+
+                              σuName=′ UON ′ and Subj=′ CS ′ (Apply )
+
+                              σuName=′ UON ′ (σSubj=′ CS ′ (Apply ))
+
+                                                                                          11
+Projection
+
+      Projection works as slicing.
+      Let R be a relation with n columns and X is a set of attributes.
+      Projection of R on X is defined as:
+                                            πX (R)
+      π: the projection operator.
+      πX (R) generate a new relation which only contains attributes from X.
+
+                                Student
+                                SID    sName   GPA    HS
+                                0135 John      18.5   100
+                                0025 Mary      19.3   1000
+                                0423 Mary      17.5   300
+
+                                                                               12
+Excercise: Projection
+                                         University
+   Get IDs and decisions from all
+                                         uName County            Enrollment
+    applications.
+                                         UON        Nott/shire   18000
+   Get IDs and names of students with   CAM        Cam/shire    22000
+    GPA greater than 19.                 UCL        Great/Lon    20000
+                                           Student
+                                           SID    sName      GPA    HS
+                                           0135 John         18.5   100
+                                           0025 Mary         19.3   1000
+                                           0423 Mary         17.5   300
+                                           Apply
+                                           SID     uName     Subj    Dec
+                                           0135    CAM       CS      ’A’
+                                           0135    UON       CS      ’A’
+                                           0423    UON       ENG     ’R’      13
+Excercise: Projection
+
+
+
+      Get IDs and decisions from all applications.
+
+                                        πSID,Dec (Apply )
+
+      Get IDs and names of students with GPA greater than 19.
+
+                                 πSID,sName (σGPA>19 (Student))
+
+      Can we change the order?
+
+                                 σGPA>19 (πSID,sName (Student))
+
+
+                                                                  14
+Set Operations
+Union
+
+     The definition from standard set-theory:
+
+                                   A ∪ B = {x|x ∈ A or x ∈ B}
+
+     E.g., {a, b, c} ∪ {a, d, e} = {a, b, c, d, e}
+
+
+   ID      Name                        ID       Name            ID     Name
+   M139    John Smith                  M140     Mary Jones      M139   John Smith
+   A368    Jane Brown                  A222     Mark Brown      M140   Mary Jones
+   A367    David Jones                 A367     David Jones     A368   Jane Brown
+                                                                A222   Mark Brown
+                                                                A367   David Jones
+
+
+                                                                                     15
+Union-compatible
+
+
+
+
+     Two relations R1 and R2 are union-compatible if and only if they have the same
+      number of attributes, and corresponding attributes have the same domain.
+
+          ID      Name                                       ID      Age
+          M139    John Smith                                 M140    23
+          A368    Jane Brown                                 A222    31
+          A367    David Jones                                A367    28
+
+
+
+
+                                                                                       16
+Set Difference
+
+
+      The definition from standard set-theory:
+
+                                  A − B = {x|x ∈ A and x ∈
+                                                         / B}
+
+      E.g., {a, b, c} − {a, d, e} = {b, c}
+      Require union-compatible.
+
+
+    ID      Name                       ID     Name              ID     Name
+    M139    John Smith                 M140   Mary Jones        M139   John Smith
+    A368    Jane Brown                 A222   Mark Brown        A368   Jane Brown
+    A367    David Jones                A367   David Jones
+
+
+                                                                                    17
+Intersection
+
+
+      The definition from standard set-theory:
+
+                                  A ∩ B = {x|x ∈ A and x ∈ B}
+
+      E.g., {a, b, c} ∩ {a, d, e} = {a}
+      Require union-compatible.
+
+
+    ID      Name                      ID     Name               ID     Name
+    M139    John Smith                M140   Mary Jones         A367   David Jones
+    A368    Jane Brown                A222   Mark Brown
+    A367    David Jones               A367   David Jones
+
+
+                                                                                     18
+Cartesian Product
+
+     The definition from standard set-theory:
+                                      A × B = {(x, y )|x ∈ A, x ∈ B}
+     E.g., {a, b} × {d, e} = {(a, d), (a, e), (b, d), (b, e)}
+     Does not require union-compatible.
+     Extended Cartesian product:
+             A × B = {(c1 , . . . , cn , d1 , . . . , dm )|(c1 , . . . , cn ) ∈ A, (d1 , . . . , dm ) ∈ B}
+
+       Student                                                         Apply
+       SID    sName       GPA      HS                                  SID       uName       Subj     Dec
+       0135 John          18.5     100                                 0135      CAM         CS       ’A’
+       0025 Mary          19.3     1000                                0135      UON         CS       ’A’
+       0423 Mary          17.5     300                                 0423      UON         ENG      ’R’
+                                                                                                             19
+Example: Cartesian Product
+
+              Student x Apply
+              S.SID sName       GPA    HS     A.SID   uName   Subj   Dec
+              0135    John      18.5   100    0135    CAM     CS     ’A’
+              0135    John      18.5   100    0135    UON     CS     ’A’
+              0135    John      18.5   100    0423    UON     ENG    ’R’
+              0025    Mary      19.3   1000   0135    CAM     CS     ’A’
+              0025    Mary      19.3   1000   0135    UON     CS     ’A’
+              0025    Mary      19.3   1000   0423    UON     ENG    ’R’
+              0423    Mary      17.5   300    0135    CAM     CS     ’A’
+              0423    Mary      17.5   300    0135    UON     CS     ’A’
+              0423    Mary      17.5   300    0423    UON     ENG    ’R’
+
+     What do the tuples in red mean?
+     How to solve the problem?
+                                                                           20
+Join Operators
+Natural Join Operator
+
+
+     Student ▷◁ Apply (bowtie)
+         Similar to Cartesian Product but enforce equality on all attributes with the same
+          name (SID in the previous case).
+         Automatically sets values equal when attribute names are the same.
+         Get rid of multiple copies of the attributes with the same name.
+
+
+                   Student x Apply
+                   SID    sName GPA          HS     uName      Subj    Dec
+                   0135 John       18.5      100    CAM        CS      ’A’
+                   0135 John       18.5      100    UON        CS      ’A’
+                   0423 Mary       17.5      300    UON        ENG     ’R’
+
+
+                                                                                              21
+Excercise: Natural Join
+                                             University
+   Get names and GPAs of the students
+                                             uName County            Enrollment
+    with high school size greater than
+                                             UON        Nott/shire   18000
+    1000 who applied to CS and were
+                                             CAM        Cam/shire    22000
+    rejected.                                UCL        Great/Lon    20000
+   Get names and GPAs of the students         Student
+    with high school size greater than         SID    sName      GPA    HS
+    1000 who applied to CS at Universities     0135 John         18.5   100
+    with enrollment greater than 20000         0025 Mary         19.3   1000
+    and were rejected.                         0423 Mary         17.5   300
+                                               Apply
+                                               SID     uName     Subj    Dec
+                                               0135    CAM       CS      ’A’
+                                               0135    UON       CS      ’A’
+                                               0423    UON       ENG     ’R’      22
+Excercise: Natural Join
+
+
+
+      Get names and GPAs of the students with high school size greater than 1000 who
+       applied to CS and were rejected.
+
+                πGPA,sName (σHS>1000 and Subj=′ CS ′ and Dec=′ R ′ (Student ▷◁ Apply ))
+
+      Get names and IDs of the students who applied to CS at Universities with
+       enrollment greater than 20000.
+
+                   πsID,sName (σSubj=′ CS ′ and Enrollment>20000 (Student ▷◁ Apply
+
+                                           ▷◁ University ))
+
+
+                                                                                          23
+Theta Join Operator
+
+
+
+     Cartesian Product satisfying certain properties.
+     Can be implemented via Cartesian Product and Select operator.
+     If R1 and R2 are two relations, θ is a property or properties, then the Theta Join
+      Operator is defined as:
+                                 R1 ▷◁θ R2 = σθ (R1 × R2 )
+
+     The results consists of all combinations of tuples in R1 and R2 that satisfy
+      properties θ.
+     Can we define Natural Join based on Theta Join?
+
+
+
+                                                                                           24
+Rename Operator
+
+
+
+
+     The rename operator has 3 forms. Suppose E is a relational algebra that
+      generates a new relation, S(T1 , . . . , Tn ).
+          ρR(A1 ,...,An ) (E ): return a relation R(A1 , . . . , An )
+          ρR (E ): returns a relation R(T1 , . . . , Tn )
+          ρ(A1 ,...,An ) (E ): returns a relation S(A1 , . . . , An )
+     R is the new name of the relation generated by E
+     A1 , . . . , An are the new names for the attributes in the new relation.
+
+
+
+
+                                                                                  25
+Rename Operator
+
+
+  Why we want a rename operator?
+
+     Unifies schemas for Union, Difference and Intersection
+         List all Student and University names
+
+                         ρ(name) (πsName (Student)) ∪ ρ(name) (πuName (University ))
+
+     Help to disambiguation in self joins
+         Pairs of Universities in the same County.
+         We want to use rename and natural join
+
+                         σn1>n2 (ρU1 (n1 ,c,e1 ) (University ) ▷◁ ρU2 (n2 ,c,e2 ) (University ))
+
+
+
+                                                                                                   26
+

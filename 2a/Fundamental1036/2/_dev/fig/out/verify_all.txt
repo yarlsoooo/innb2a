@@ -1,0 +1,38 @@
+﻿== page2  (42 hdl instances)
+   chips expected: {'And': 13, 'Not': 7, 'SfInc3': 7, 'SfMux3': 7, 'SfMux8Way1': 8}
+   chips drawn   : {'And': 13, 'Not': 7, 'SfInc3': 7, 'SfMux3': 7, 'SfMux8Way1': 8}
+   OK
+== page3  (25 hdl instances)
+   chips expected: {'And': 14, 'DMux8Way': 1, 'Not': 4, 'Or': 1, 'SfInc3': 1, 'SfMux3': 2, 'SfReg3': 1, 'SfZext8': 1}
+   chips drawn   : {'And': 14, 'DMux8Way': 1, 'Not': 4, 'Or': 1, 'SfInc3': 1, 'SfMux3': 2, 'SfReg3': 1, 'SfZext8': 1}
+   OK
+== page4  (40 hdl instances)
+   chips expected: {'Bit': 8, 'Or': 8, 'Register': 24}
+   chips drawn   : {'Bit': 8, 'Or': 8, 'Register': 24}
+   OK
+== page5  (24 hdl instances)
+   chips expected: {'ALU': 8, 'And': 8, 'Or': 7, 'SfPriEnc3': 1}
+   chips drawn   : {'ALU': 8, 'And': 8, 'Or': 7, 'SfPriEnc3': 1}
+   OK
+== page6  (14 hdl instances)
+   chips expected: {'And': 3, 'Mux': 1, 'Mux16': 3, 'Mux8Way16': 3, 'SfLow8': 1, 'SfMux3': 2, 'SfMux8Way1': 1}
+   chips drawn   : {'And': 3, 'Mux': 1, 'Mux16': 3, 'Mux8Way16': 3, 'SfLow8': 1, 'SfMux3': 2, 'SfMux8Way1': 1}
+   OK
+== page7  (24 hdl instances)
+   chips expected: {'Mux16': 16, 'SfMul16x8': 8}
+   chips drawn   : {'Mux16': 16, 'SfMul16x8': 8}
+   OK
+== page8  (14 hdl instances)
+   chips expected: {'ALU': 1, 'And': 1, 'Mux16': 1, 'Mux8Way16': 2, 'Not': 1, 'SfAdd32': 8}
+   chips drawn   : {'ALU': 1, 'And': 1, 'Mux16': 1, 'Mux8Way16': 2, 'Not': 1, 'SfAdd32': 8}
+   OK
+== page9  (38 hdl instances)
+   chips expected: {'ALU': 2, 'Add16': 16, 'Inc16': 1, 'Mux16': 16, 'Not': 2, 'SfZext8': 1}
+   chips drawn   : {'ALU': 2, 'Add16': 16, 'Inc16': 1, 'Mux16': 16, 'Not': 2, 'SfZext8': 1}
+   OK
+== page10  (26 hdl instances)
+   chips expected: {'ALU': 2, 'Add16': 1, 'And': 4, 'Mux16': 8, 'Mux8Way16': 6, 'Not': 2, 'SfDiv27x16': 1, 'SfMux8Way1': 2}
+   chips drawn   : {'ALU': 2, 'Add16': 1, 'And': 4, 'Mux16': 8, 'Mux8Way16': 6, 'Not': 2, 'SfDiv27x16': 1, 'SfMux8Way1': 2}
+   OK
+
+0 count mismatches across 9 sheets

@@ -1,0 +1,16 @@
+CHIP Ovf18 {
+IN s[16],sExt1,sExt2;
+OUT ovf,pos,neg;
+
+PARTS:
+ALU(x=s,y=false,zx=false,nx=false,zy=true,ny=false,f=true,no=false,ng=sMsb);
+Not(in=sExt2,out=notSExt2);
+Or(a=sExt1,b=sMsb,out=upperOr);
+And(a=notSExt2,b=upperOr,out=posFlag);
+And(a=sExt1,b=sMsb,out=upperAnd);
+Not(in=upperAnd,out=notUpperAnd);
+And(a=sExt2,b=notUpperAnd,out=negFlag);
+Or(a=posFlag,b=negFlag,out=ovf);
+Or(a=posFlag,b=false,out=pos);
+Or(a=negFlag,b=false,out=neg);
+}

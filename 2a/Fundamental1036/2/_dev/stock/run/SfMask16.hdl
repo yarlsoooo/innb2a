@@ -1,0 +1,8 @@
+// StockFlow helper: SfMask16
+// out = in when m = 1, otherwise out = 0. Used to invalidate unwanted terms.
+CHIP SfMask16 {
+    IN in[16], m;
+    OUT out[16];
+    PARTS:
+    Mux16(a=false, b=in, sel=m, out=out);
+}

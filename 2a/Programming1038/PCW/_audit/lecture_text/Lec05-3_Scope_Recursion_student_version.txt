@@ -1,0 +1,856 @@
+                                                         THE CALL STACK
+
+
+
+                                                         fact(1)
+COMP1038 · PROGRAMMING AND ALGORITHMS
+
+
+
+Scope and Recursion                                      fact(2)
+
+
+                                                         fact(3)
+Lecture 5-3: header files, recursive functions and the
+scope of variables
+                                                         fact(4)
+Created by Nazia Anwar
+Week 5 · Autumn 2026                                      main()
+LEARNING OUTCOMES
+
+
+By the end of today you can…
+
+
+      1        Split a program into .h and .c files and protect a header with include guards.
+
+
+      2        Write a recursive function with a base case and a recursive case.
+
+
+      3        Compare recursion with iteration: clarity against cost.
+
+
+      4        Predict the scope and lifetime of local, global and static variables.
+
+
+      5        Explain how arrays reach a function, and use const to protect them.
+
+
+                                                                                                2
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+RECAP · LECTURES 5-1 AND 5-2
+
+
+Last time: functions and data
+
+
+      1      Declare, define, call                             2    Pass by value                          3    Pass by address
+
+
+     int add(int x, int y);                                   swap(a, b);                                 swap(&a, &b);
+
+
+
+   A function must be declared before it is                  The function gets copies, so the caller's   The function gets addresses, so it can
+   called.                                                   variables do not change.                    change the originals.
+
+
+
+
+    Today
+    Organise functions in files · Functions that call themselves · Where variables live
+
+
+
+                                                                                                                                                  3
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+WARM-UP
+
+
+Puzzle: what does this print?
+
+                                                                      30 seconds
+   void f(void)
+   {                                                         VOTE NOW
+       static int n = 0;
+       n += 2;                                                 A 222
+       printf("%d ", n);
+   }
+                                                               B 246
+   /* in main: */
+   f(); f(); f();                                              C 024
+
+                                                               D compile error
+
+                                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                                          4
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+ROADMAP
+
+
+Today: four ideas, then practice
+
+               Header files
+      1                                                      8 min
+               Menus and kitchens: .h and .c
+
+
+               Recursion
+      2                                                      17 min
+               A function that calls itself
+
+
+               Scope and static
+      3                                                      10 min
+               Where variables live, and for how long
+
+
+               Arrays as arguments
+      4                                                      3 min
+               What the function really receives
+
+
+               Practice
+      5                                                      4 min
+               Two predict, vote, reveal questions
+
+
+
+                                                                      5
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+1 · HEADER FILES
+
+
+A header is a menu, a .c file is the kitchen
+
+    Header (.h)                                                Source (.c)
+    = the MENU                                                 = the KITCHEN
+
+    Names and shapes of the functions:                         The real code: the function
+    prototypes, constants, types.                              definitions that do the work.
+    No real code.
+
+
+STANDARD LIBRARY HEADERS YOU HAVE MET
+
+
+   stdio.h                                        math.h      stdlib.h                         string.h
+   printf, scanf                                  pow, sqrt   rand, abs                        strlen, strcpy
+
+
+
+    Your own project works the same way.
+
+                                                                                                                6
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+1 · HEADER FILES
+
+
+Three files, one program
+
+                                                             my_math.h
+                                                             declarations
+                                                             (the menu)
+
+
+       #include "my_math.h"                                                                #include "my_math.h"
+
+
+
+
+                    math_func.c                                                                     my_prog.c
+                          definitions                                                          main() calls add, subtract
+                         (the kitchen)                                                             (the customer)
+
+
+COMPILE BOTH .C FILES TOGETHER
+                                                                  #include <stdio.h> standard headers
+ gcc my_prog.c math_func.c -o prog                                #include "my_math.h" your own headers
+
+
+
+                                                                                                                            7
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+1 · HEADER FILES
+
+
+The header: declarations plus an include guard
+
+   #ifndef MY_MATH_H                       /* not defined yet? */          #ifndef
+   #define MY_MATH_H                       /* define it now */             "if not defined": only continue if the name is new.
+
+   int add(int x, int y);
+   int subtract(int x, int y);                                             #define
+                                                                           Mark it as seen: a second include is skipped.
+   #endif                                  /* end of the guarded part */
+
+
+                                                                           #endif
+                                                                           Closes the guarded region.
+
+
+
+
+    Name the guard after the file
+    my_math.h → MY_MATH_H. Put the whole header between #ifndef and #endif.
+
+
+
+                                                                                                                                 8
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+1 · HEADER FILES
+
+
+Header + source + main: run it
+MATH_FUNC.C                                                            MY_PROG.C
+
+
+   #include "my_math.h"                                                  #include <stdio.h>
+                                                                         #include "my_math.h"
+   int add(int x, int y)
+   {                                                                     int main(void)
+       return x + y;                                                     {
+   }                                                                         printf("%d\n", add(2, 1));
+                                                                             printf("%d\n", subtract(2, 1));
+   int subtract(int x, int y)                                                return 0;
+   {                                                                     }
+       return x - y;
+   }
+                                                                       OUTPUT
+
+
+                                                                        3
+   Compile both                                                         1
+   gcc my_prog.c math_func.c -o prog
+
+
+
+
+            LIVE DEMO · X2Go                   demos_5-3/header_demo
+                                                                                                               9
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+1 · HEADER FILES
+
+
+Why the include guard matters
+
+   Without a guard                                                                     With a guard
+   shapes.h included twice                                                             shapes.h included twice
+
+
+     struct point { int x, y; };                                                        #ifndef SHAPES_H
+                                                                                        #define SHAPES_H
+                                                                                        struct point { int x, y; };
+                                                                                        #endif
+
+
+
+     error: redefinition of 'struct point'                                              compiles: second copy is skipped
+
+
+
+
+    #ifndef is general conditional compilation
+    It also guards macros: #ifndef YEARS_OLD then #define YEARS_OLD 10 gives a default only if none exists.
+
+
+            LIVE DEMO · X2Go                   demos_5-3/include_guard_demo   and   d9_ifndef.c
+                                                                                                                           10
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+2 · RECURSION
+
+
+Recursion: Russian dolls
+
+                                                               1 Base case
+                                                               The smallest problem. Answer directly and stop.
+
+
+
+
+                                                               2 Recursive case
+                                                               Call yourself on a smaller problem.
+                                         stop!
+
+                                                             A recursive function is a function that calls itself. No
+                                                             base case means it never stops.
+
+
+
+    Solve a big problem by solving a slightly smaller version of it.
+
+                                                                                                                    11
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+2 · RECURSION
+
+
+Example: factorial
+
+    int fact(int n)                                                                 n! = n × (n − 1)!
+    {                                                                               1! = 1
+        if (n <= 1)                                          /* base case */
+            return 1;                                                               5! = 5 × 4 × 3 × 2 × 1 = 120
+        return n * fact(n - 1);                              /* recursive case */
+    }
+
+
+
+■   Each call works on a smaller n.                                                 Watch out
+                                                                                    int overflows from 13! upwards. Use long long
+■   So it always reaches the base case.                                             for bigger inputs.
+■   Then the answers come back up.
+
+
+
+
+                                                                                                                                    12
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+2 · RECURSION
+
+
+Trace fact(4): down, then back up
+CALLS GO DOWN                                                                   ANSWERS COME UP      OUTPUT
+
+
+                                                                                                       fact(4) called
+              fact(4)                          4 * fact(3)                          24                 fact(3) called
+                                                                                                       fact(2) called
+                                                                                                       fact(1) called
+                                                                                                       fact(1) returns 1
+              fact(3)                          3 * fact(2)                           6                 fact(2) returns 2
+                                                                                                       fact(3) returns 6
+                                                                                                       fact(4) returns 24
+
+
+              fact(2)                          2 * fact(1)                           2
+
+
+              fact(1)                          base case                             1                  Stack depth
+                                                                                                        At its deepest, 4 fact frames sit on the stack
+Each call waits for the one below it before it can multiply.                                            above main.
+
+
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d1_factorial_trace.c -o d1_factorial_trace && ./d1_factorial_trace
+                                                                                                                                                         13
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+2 · RECURSION
+
+
+Same answer, two styles
+RECURSIVE                                                                           ITERATIVE (LOOP)
+
+
+   int fact_recursive(int n)                                                           int fact_iterative(int n)
+   {                                                                                   {
+       if (n <= 1)                                                                         int result = 1;
+           return 1;                                                                       for (int i = 2; i <= n; i++)
+       return n * fact_recursive(n - 1);                                                       result = result * i;
+   }                                                                                       return result;
+                                                                                       }
+
+
+OUTPUT
+                                                                                       Compare
+  5! recursive = 120
+  5! iterative = 120                                                                   Recursion mirrors the maths: n × (n-1)!.
+                                                                                       The loop is cheaper: one frame, no extra calls.
+
+
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d2_factorial.c -o d2_factorial && ./d2_factorial
+                                                                                                                                         14
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+CHECK YOUR UNDERSTANDING
+
+
+What if we forget the base case?
+
+                                                                                    30 seconds
+   int sum(int n)
+   {                                                                       VOTE NOW
+       return n + sum(n - 1);                         /* no base case */
+   }
+                                                                             A 6
+   int main(void)
+   {                                                                         B 0
+       printf("%d\n", sum(3));
+       return 0;
+   }
+                                                                             C runs forever, prints nothing
+
+                                                                             D crashes: stack overflow
+
+                                                                           Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                                                        15
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+2 · RECURSION
+
+
+Recursion or iteration?
+
+                                                             Recursion                                    Iteration (loop)
+
+
+  Memory                                  One stack frame per call                       One frame in total
+
+
+
+  Speed                                   Pays call overhead every level                 No extra calls
+
+
+
+  Risk                                    Stack overflow if too deep                     Infinite loop if the condition is wrong
+
+
+
+  Best when                               The problem repeats itself in a smaller form   You are simply repeating a step
+
+
+    So why choose recursion?
+    Sometimes the code is much easier to understand and debug. If a simple loop works, prefer the loop.
+
+                                                                                                                                   16
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+WORKED PROBLEM · I DO
+
+
+I do: power(b, n), b to the power n
+
+             Base case first
+                                                              int power(int b, int n)
+     1       n == 0: anything to the power 0 is 1.
+                                                              {
+                                                                  if (n == 0)
+                                                                      return 1;
+             Find the smaller problem
+                                                                  return b * power(b, n - 1);
+     2       b^n = b × b^(n−1), so call power(b, n - 1).
+                                                              }
+
+                                                             OUTPUT
+             Write it
+     3       Base case, then b * power(b, n - 1).             power(2, 3) = 8
+
+
+
+             Trace power(2, 3)
+     4       2 × (2 × (2 × 1)) = 8
+
+
+
+
+                                                                                                17
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+WORKED PROBLEM · WE DO
+
+
+We do: finish count_digits
+
+                                                                      30 seconds
+   int count_digits(int n)
+   {                                                         VOTE NOW
+       if (n < 10)
+           return ___;                                         A 1 and n / 10
+       return 1 + count_digits(___);
+   }
+                                                               B 0 and n / 10
+
+                                                               C 1 and n - 1
+
+                                                               D 1 and n % 10
+
+                                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                                          18
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+WORKED PROBLEM · YOU DO
+
+
+You do: sum_digits
+
+                                                                                 2 minutes
+    YOUR TASK
+
+    Write a recursive function so that                                HINTS
+
+    sum_digits(345) is 3 + 4 + 5 = 12.                                ■   Base case: a one-digit number is its own sum.
+                                                                      ■   The last digit is n % 10.
+                                                                      ■   The rest of the number is n / 10.
+
+      int sum_digits(int n)
+
+
+
+
+Write it on paper first. Then compare with your neighbour before we
+reveal.
+
+
+
+
+                                                                                                                     19
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+3 · SCOPE AND STORAGE
+
+
+Scope: who can see this variable?
+
+
+    Local                                                          Global
+    = a note on your desk                                          = a notice on the campus board
+
+    Declared inside a function.                                    Declared outside every function.
+    Only that function can use it.                                 Every function can use it.
+
+
+
+
+    Scope = the part of the program where a name can be used.
+    Two functions can each have their own variable called c without any clash.
+
+
+
+
+                                                                                                      20
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+3 · SCOPE AND STORAGE
+
+
+Local and global variables in code
+
+   int global = 10;                                   /* global: whole program */          Global
+   void test(int a, int b)                            /* a, b: local to test */            visible in every function
+   {
+       int c = a + b;                                 /* c: local to test */
+   }
+                                                                                           Local
+   int main(void)
+   {                                                                                       visible only inside its own function, from its
+                                                                                           declaration to the closing }
+       int c = 1;                                     /* a different c: local to main */
+       test(10, 20);
+       return 0;
+   }                                                                                       Same name?
+                                                                                           A local hides a global of the same name
+                                                                                           (shadowing).
+
+
+
+
+                                                                                                                                            21
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+3 · SCOPE AND STORAGE
+
+
+Why globals are risky
+
+   int total = 0;                                   /* global */           Risk
+                                                                           Any function can read or change it, so a bug can hide
+   void add(int x)                                                         anywhere.
+   {
+       total += x;
+   }                                                                       Prefer
+                                                                           Pass values in as parameters, send results back with
+   void oops(void)
+                                                                           return.
+   {
+       total = -1;                                    /* breaks add() */
+   }                                                                       Fine for
+                                                                           Constants that never change, e.g. const int N = 3;
+
+
+
+
+    Unintended side effects
+    A function that only needs to read a value should never be able to change it by accident.
+
+                                                                                                                                   22
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+3 · SCOPE AND STORAGE
+
+
+Storage classes: how long does a variable live?
+
+   auto                                                                      register
+   The default for local variables.                                          A hint to keep it in a CPU register.
+
+   Created when the block is entered, destroyed when it ends. The            The compiler may ignore it. You cannot take its address with &.
+   keyword is rarely written.
+
+
+
+
+   extern                                                                    static
+   "Defined in another file."                                                Created once, remembered.
+
+   Lets this file use a global variable that lives in a different .c file.   Inside a function: keeps its value between calls. Lives for the
+                                                                             whole program.
+
+
+
+
+                                                                                                                                               23
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+3 · SCOPE AND STORAGE
+
+
+static: a local variable with a memory
+
+                                                                                                   OUTPUT
+   int global = 10;                                     /* whole program */
+                                                                                                     i = 101, j = 1
+   void test(void)                                                                                   i = 102, j = 1
+   {
+       static int i = 100;        /* created once */
+       int j = 0;                 /* created every call */
+       i++;
+       j++;                                                                                          Remember
+       printf("i = %d, j = %d\n", i, j);
+   }                                                                                                 i is static: set up once, keeps its value.
+                                                                                                     j is local: reborn each call, so always 1.
+   int main(void)
+   {
+       test();
+       test();
+       return 0;
+   }
+
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d4_scope_static.c -o d4_scope_static && ./d4_scope_static
+                                                                                                                                                  24
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+3 · SCOPE AND STORAGE
+
+
+Local, global, static: side by side
+
+                                                 Local (auto)               Global                  static local
+
+
+ Visible in                           its own function          the whole program      its own function
+
+
+
+ Lives                                during the call           whole program          whole program
+
+
+
+ Created                              each call                 once, at start         once, at start
+
+
+
+ Starts as                            garbage if not set        0                      0
+
+
+    Rule of thumb
+    Default to local variables. Use static when a function must remember something. Avoid mutable globals.
+
+                                                                                                                   25
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+4 · ARRAYS AS ARGUMENTS
+
+
+An array argument is an address
+IN main
+                                                                                         void zero(int a[], int n)
+        v[0]                v[1]                 v[2]
+                                                                                         {
+                                                                                             for (int i = 0; i < n; i++)
+          1                   2                   3                                              a[i] = 0;     // edits the caller's array
+                                                                                         }
+         1000                1004                1008
+
+
+                                                                                       OUTPUT
+                       IN zero(int a[], int n)
+                                                                                         in main: sizeof(v) = 12
+             a                                                                           inside function: sizeof(a) = 8
+                              a holds the address of the first                           0 0 0
+         1000                 element, so a[i] is the caller's own
+                              array.
+           3000
+                                                                                         sizeof trap
+                                                                                         Inside the function sizeof(a) is the size of a pointer, not the
+                                                                                         array. Pass n separately.
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d7_array_args.c -o d7_array_args && ./d7_array_args
+                                                                                                                                                           26
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+4 · ARRAYS AS ARGUMENTS
+
+
+const: promise not to change it
+
+                                                                                          THE COMPILER SAYS
+   void show(const int a[], int n)
+   {                                                                                        error: assignment of read-only location '*a'
+       for (int i = 0; i < n; i++)
+           printf("%d ", a[i]);
+       a[0] = 99;          // ✗ compile error
+   }
+                                                                                             Good habit
+                                                                                             If a function only reads an array, declare it const. The
+                                                                                             compiler will catch accidental writes for you.
+
+
+
+
+            LIVE DEMO · X2Go                   gcc -Wall -std=c99 d6_const_array.c -o d6_const_array && ./d6_const_array
+                                                                                                                                                        27
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+PRACTICE TIME
+
+
+Two questions. No compiler.
+
+
+       1          Predict                                    Work it out alone on paper.
+
+
+
+       2          Vote                                       Answer on Mentimeter before the timer ends.
+
+
+
+       3          Reveal                                     We trace it together.
+
+
+
+
+    They test array arguments and scope.
+
+
+                                                                                                           28
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+
+Practice 1: what is the output?
+
+                                                                      30 seconds
+   void zero(int a[], int n)
+   {
+                                                             VOTE NOW
+       for (int i = 0; i < n; i++)
+           a[i] = 0;
+   }                                                           A 123
+
+   int main(void)
+   {                                                           B 000
+       int v[3] = {1, 2, 3};
+       zero(v, 3);
+       printf("%d %d %d\n", v[0], v[1], v[2]);                 C 023
+       return 0;
+   }
+                                                               D garbage
+
+                                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                                          29
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+
+Practice 2: what is the output?
+
+                                                                      30 seconds
+   int x = 10;
+                                                             VOTE NOW
+   void show(void)
+   {
+       int x = 5;                                              A 55
+       printf("%d ", x);
+   }
+                                                               B 10 10
+   int main(void)
+   {
+       show();                                                 C 5 10
+       printf("%d\n", x);
+       return 0;
+                                                               D compile error
+   }
+
+                                                             Predict on paper first. No compiler. Vote, then we reveal.
+
+
+
+
+        ◉ MENTIMETER POLL
+                                                                                                                          30
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+WRAP-UP
+
+
+Five things to remember
+
+      1        Header = menu, .c = kitchen                   Declarations in .h with an include guard; definitions in .c.
+
+
+
+      2        Recursion = base case + smaller step          No base case means a stack overflow.
+
+
+
+      3        Prefer a loop when it is simple               Recursion costs one stack frame per call.
+
+
+
+      4        Local, global, static                         Default to local; static remembers; avoid mutable globals.
+
+
+
+      5        An array argument is an address               The function edits the caller's array; use const to protect it.
+
+
+
+
+                                                                                                                               31
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+WHAT NEXT
+
+
+Before the next lecture
+
+
+      1                                                       2                                      3
+
+   Rebuild it                                                In the lab                             Read
+   Write power(base, n) recursively,                         Practise the demos from this week on   Deitel and Deitel, C How to Program
+   put it in my_power.c and my_power.h                       csubuntu. Break them on purpose        (8th ed.), Chapter 5: Functions
+   with an include guard.                                    and read the compiler messages.        (recursion and storage classes).
+
+
+
+
+    This week in one line
+    Functions: write them, pass data in and out, organise them in files, and know where their variables live.
+
+
+
+                                                                                                                                          32
+COMP1038 · Lecture 5-3 · Header files, recursion and scope
+

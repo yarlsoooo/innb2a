@@ -1,0 +1,549 @@
+Relational Model
+
+
+Mattew Pike & Yanwen Mao
+
+Univeristy of Nottingham Ningbo China (UNNC)
+Overview
+Content
+
+
+
+
+     Relational Model - definition, structure, terminology.
+     Candidate, Primary and Foreign Keys.
+     Entity and Referential Integrity.
+
+
+
+
+                                                               1
+Learning Outcomes
+
+
+
+
+     Understand what is the relational model.
+     Familiar with each component in the model.
+     Point out keys in a given relaitonal model.
+     Design primary and foreign keys.
+     Understand the basic concept of referential integrity.
+
+
+
+
+                                                               2
+Relational Model
+What is the Relational Model?
+
+
+
+     An approach to managing data using a structure and language consistent with:
+         First-order predicate logic (FOL)
+     Originally introduced by E.F. Codd in his paper in 1970:
+         “A Relational Model of Data for Large Shared Databanks”
+     The foundation for most (but not all) modern DBMS.
+     Provide a declarative method for specifying data and queries.
+         What info DB contains and what info users want
+     Chapter 4 of the DB book.
+
+
+
+                                                                                     3
+Relational Data Structure
+
+
+             Relational Data
+             Structure
+  Data is stored in relations                                        Relation
+     which are tables with columns
+                ● Data is stored in relations
+     and rows.     which are tables with                       John         23
+                     columns and rows.
+    An attribute    An a
+                  ● of     relation
+                        attribute       is
+                                   is a named                  Mary         20
+                     column
+     a column in the table.   of a relation           Tuples
+                                                               Mark         18
+                  ● A mathematical relation is
+    A relation is a aset      tuples.
+                           oftuples
+                       set of         (rows), e.g.,            Jane         21
+         e.g., (John, 23).
+                     (John, 23)
+
+
+                                                                      Attributes
+
+
+
+
+                                                                                   4
+Relational Data Structure
+
+                    Relational Data
+  Each relationStructure
+                 has a schema.
+                                                                      Relation
+         Schemas define the
+                         Each relation has a schema
+          relation’s ●attributes.
+                           ○ sometimes called         Schema   Name         Age
+         Sometimes called ■ scheme
+          headings.             ■ heading                      John         23
+                      ● The schema defines the
+    Each attribute has     a attributes
+                        relation’s
+                                                               Mary         20
+                                                      Tuples
+                        (columns).
+     corresponding domain.                                     Mark         18
+                    ● Each column has a domain
+        i.e., A set of -possible
+                         a set from which all                  Jane         21
+          values.       possible values can come.
+
+
+                                                                      Attributes
+
+
+
+
+                                                                                   5
+How to represent relations
+
+                                                      Student
+                                                   Name       Age
+                                                   John       23
+
+      Attribute: the name of each attribute, e.g., Age
+      Schema: (A1 , . . . , An )
+           Ai : attributes in R.
+           E.g., (Name, Age).
+      Relation: R(A1 , . . . , An )
+           R: the name of a relation.
+           E.g., Student(Name, Age)
+      Tuples:
+           Named: {(A1 : V11 , . . . , An : Vn1 ), . . . , (A1 : V1m , . . . , An : Vnm )}
+           E.g., {(Name : John, Age : 23)}
+                                                                                              6
+           Unnamed: {(V11 , . . . , Vn1 ), . . . , (V1m , . . . , Vnm )}
+Relational Data Structure
+
+
+
+More formally:
+   A relational schema is a set of                         Student
+    attributes.
+                                                           Name   Age
+   A tuple assigns a value to each
+                                                           John   23
+    attribute in the schema.
+                                                           Mary   20
+   A relation is a set of tuples with the                 Mark   18
+    same schema.
+                                              Schema: ?
+                                              Tuples: ?
+
+
+                                                                        7
+Relational Data Structure
+
+More formally:
+   A relational schema is a set of                        Student
+    attributes.
+                                                         Name    Age
+   A tuple assigns a value to each
+                                                         John    23
+    attribute in the schema.
+                                                         Mary    20
+   A relation is a set of tuples with the               Mark    18
+    same schema.
+                                              Schema: (Name, Age)
+                                              Tuples: {(Name : John, Age : 23),
+                                               (Name : Mary , Age : 20),
+                                               (Name : Mark, Age : 18)}
+
+                                                                                   8
+Relational Data Structure
+
+More formally:
+   A relational schema is a set of                        Student
+    attributes.
+                                                         Name    Age
+   A tuple assigns a value to each
+                                                         John    23
+    attribute in the schema.
+                                                         Mary    20
+   A relation is a set of tuples with the               Mark    18
+    same schema.
+                                              Schema: (Name, Age)
+                                              Tuples: {(Name : John, Age : 23),
+                                               (Age : 20, Name : Mary ),
+                                               (Name : Mark, Age : 18)}
+
+                                                                                   9
+Terminology
+
+
+
+
+     Degree of a relation: the number of attributes in the relational schema, i.e.,
+      how many columns.
+     Cardinality of a relation: the number of tuples in a relation, i.e., how many rows.
+
+
+
+
+                                                                                            10
+Example
+
+                                         Employee
+
+                       ID       Name              Salary   Department
+                       M139     John Smith        18000    Marketing
+                       M140     Mary Jones        22000    Marketing
+                       A368     Jane Brown        22000    Accounts
+                       P222     Mark Brown        24000    Personnel
+                       A367     David Jones       20000    Accounts
+
+     What are the attributes?
+     What is the schema?
+     How to represent this relation?
+     What is the degree of this relation?
+     What is the cardinality of this relation?                         11
+Example
+
+
+     Attributes: ID, Name, Salary, Department.
+     Schema: (ID, Name, Salary , Department)
+     Relation: Employee(ID, Name, Salary , Department)
+     Relation:{(M139, JohnSmith, 18000, Marketing ),
+      (M140, MaryJones, 22000, Marketing ),
+      (A368, JaneBrown, 22000, Accounts),
+      (P222, MarkBrown, 24000, Personnel),
+      (A367, DavidJones, 20000, Accounts)}
+     Degree: 4
+     Cardinality: 5
+
+                                                          12
+Properties
+
+
+
+
+      Each relation has a distinct name.
+      Each cell contains exactly one single value.
+      Each attribute has a distinct name.
+      The values of an attribute are all from the same domain.
+      The order of attributes has no significance.
+      The order of tuples has no significance.
+
+
+
+
+                                                                  13
+Problems without DBMS
+
+
+
+     No standards.
+     Incompatible file format.
+     Data duplication.
+     Data dependence.
+     Fixed queries.
+     Concurrency.
+     Security.
+     No theoretical foundations.
+
+
+                                    14
+Data duplication
+
+
+
+                                 Employee
+
+
+                   ID     Name          Salary   Department
+                   M139   John Smith    18000    Marketing
+                   M140   Mary Jones    22000    Marketing
+                   A368   Jane Brown    22000    Accounts
+                   P222   Mark Brown    24000    Personnel
+                   A367   David Jones   20000    Accounts
+                   M140   Mary Jones    22000    Marketing
+
+
+                                                              15
+Data duplication
+
+
+
+                                 Employee
+
+
+                   ID     Name          Salary   Department
+                   M139   John Smith    18000    Marketing
+                   M140   Mary Jones    22000    Marketing
+                   A368   Jane Brown    22000    Accounts
+                   P222   Mark Brown    24000    Personnel
+                   A367   David Jones   20000    Accounts
+                   A369   Mary Jones    21000    Accounts
+
+
+                                                              16
+Candidate Keys
+
+
+
+     SuperKey: an attribute, or a set of attributes, that uniquely identifies a tuple
+      within a relation.
+     Candidate Key: a superkey such that no proper subset is a superkey within the
+      relation.
+
+  Definition (Candidate Key)
+  A set of attributes K is a candidate key for a relation R iff
+
+     In each tuple of R, the values of K uniquely identify that tuple. (Uniqueness)
+     There is no subset of K can uniquely identify the tuples in R. (Irreducibility )
+
+
+                                                                                         17
+Example: Candidate Keys
+
+
+
+                                         Office
+
+
+           OfficeID   Name            Country     Postcode   Phone
+           O1001      Headquarters    UK          W1 1AA     0044 20 1545 3241
+           O1002      R&D Labs        UK          W1 1AA     0044 20 1545 4984
+           O1003      US West         USA         94130      001 415 665981
+           O1004      US East         USA         10201      001 212 448731
+           O1005      Telemarketing   UK          NE5 2GE    0044 1909 559862
+           O1006      Telemarketing   USA         84754      001 385 994763
+
+
+
+                                                                                 18
+Example: Candidate Keys
+
+  Candidate Keys: OfficeID, Phone, (Name, Postcode), (Name, Country)
+
+            OfficeID   Name            Country   Postcode   Phone
+            O1001      Headquarters    UK        W1 1AA     0044 20 1545 3241
+            O1002      R&D Labs        UK        W1 1AA     0044 20 1545 4984
+            O1003      US West         USA       94130      001 415 665981
+            O1004      US East         USA       10201      001 212 448731
+            O1005      Telemarketing   UK        NE5 2GE    0044 1909 559862
+            O1006      Telemarketing   USA       84754      001 385 994763
+
+     You cannot necessarily infer the candidate keys based solely on the data in your
+      table.
+     You must use knowledge of the real-world to help
+
+                                                                                         19
+Primary Keys and NULLs
+
+
+
+     To identify each row in a table.
+     Each relation must have a primary key to avoid data duplication.
+
+  Definition (Primary Key)
+  A primary key is selected from the set of candidate key to identify tuples in a relation.
+
+     A NULL indicates a missing or unknown value in a relation.
+          Is a NULL the same as 0?
+          Is a NULL the same as a blank space character?
+          Can primary keys contains a NULL value?
+
+
+
+                                                                                              20
+Foreign Keys
+
+
+
+               Department                                       Employee
+
+           DID    DName                              EID      EName        DID
+           13     Marketing                          15       John Smith   13
+           14     Accounts                           16       Mary Brown   14
+           15     Personnel                          17       Mark Jones   13
+                                                     18       Jane Smith   NULL
+                            parent/referenced
+                                                                      child/referencing
+     What are the primary keys?
+     What are the connections between these two relations?
+
+                                                                                          21
+Foreign Keys
+
+   Definition (Foreign Key)
+   An attribute, or set of attributes F within one relation R1 is a foreign key, if it
+   matches the candidate key in another relation.
+
+   Definition (Referential Integrity)
+   If F is a foreign key which connects the data in R1 to those in another relation R2 ,
+   then each value of F must:
+
+      matche a primary/candidate key values in R2
+
+   or:
+
+      be Null
+
+                                                                                           22
+Foreign Keys
+
+
+
+               Department                Employee
+
+           DID    DName          EID   EName        DID
+           13     Marketing      15    John Smith   13
+           14     Accounts       16    Mary Brown   14
+           15     Personnel      17    Mark Jones   13
+                                 18    Jane Smith   NULL
+
+     What is the foreign key?
+
+
+                                                           23
+Foreign Keys
+
+
+
+               Department                           Employee
+
+           DID    DName                     EID   EName        DID
+           13     Marketing                 15    John Smith   13
+           14     Accounts                  16    Mary Brown   14
+           15     Personnel                 17    Mark Jones   13
+                                            18    Jane Smith   NULL
+
+     DID is the foreign key of Employee.
+
+
+                                                                      24
+Referential Integrity
+
+
+   Referential Integerity might be violated when a referenced tuple is
+
+      updated, e.g., the DID 13 is changed to 16 in the Department relation.
+
+   or:
+
+      delete, e.g., the tuple starts with DID 14 is deleted.
+
+   Three options:
+
+      RESTRICT
+      CASCADE
+      SET NULL
+
+                                                                                25
+Example: Referential Integrity
+
+   What will happen if:
+       We change the DID of Marketing to            Department
+        16 in Department?                           DID   DName
+       We delete the tuple for Accounts in         13    Marketing
+        Department?                                 14    Accounts
+                                                    15    Personnel
+
+                                                      Employee
+                                              EID   EName         DID
+                                              15    John Smith    13
+                                              16    Mary Brown    14
+                                              17    Mark Jones    13
+                                              18    Jane Smith    NULL
+                                                                         26
+RESTRICT
+
+  What will happen if:
+      We change the DID of Marketing to            Department
+       16 in Department?                           DID   DName
+      We delete the tuple for Accounts in         13    Marketing
+       Department?                                 14    Accounts
+  RESTRICT stops any actions that                 15    Personnel
+   violates referential integrity:
+      You cannot change the DID of
+                                                     Employee
+       Marketing.
+      You are not allowed to delete the     EID   EName         DID
+       tuple for Accounts.                   15    John Smith    13
+                                             16    Mary Brown    14
+                                             17    Mark Jones    13
+                                             18    Jane Smith    NULL
+                                                                        27
+CASCADE
+
+  What will happen if:
+      We change the DID of Marketing to             Department
+       16 in Department?                           DID     DName
+      We delete the tuple for Accounts in         1—
+                                                   —3 16   Marketing
+       Department?                                 1—
+                                                   —4      —
+                                                           A—
+                                                            c—
+                                                             c—
+                                                              o— n—
+                                                                u— s
+                                                                  t—
+  CASCADE allows the changes made                 15      Personnel
+   to flow through:
+      The DID of John Smith and Mark
+                                                      Employee
+       Jones will be changed to 16.
+      The tuple for Mary Brown will be      EID    EName       DID
+       deleted from Employee.                15     John Smith  —3 16
+                                                                1—
+                                             1—
+                                             —6     —
+                                                    M— r—
+                                                      a—y—
+                                                         —
+                                                         B—o—
+                                                          r—w—  1—
+                                                              n —4
+                                             17     Mark Jones  —3 16
+                                                                1—
+                                             18     Jane Smith  NULL
+                                                                        28
+SET NULL
+
+  What will happen if:
+      We change the DID of Marketing to             Department
+       16 in Department?                           DID     DName
+      We delete the tuple for Accounts in         1—
+                                                   —3 16   Marketing
+       Department?                                 1—
+                                                   —4      —
+                                                           A—
+                                                            c—
+                                                             c—
+                                                              o— n—
+                                                                u— s
+                                                                  t—
+  SET NULL allows the changes to                  15      Personnel
+   happen, but...
+      The DID of John Smith and Mark
+                                                      Employee
+       Jones will be set to Null.
+      The DID of Mary Brown in              EID   EName          DID
+       Employee will be set to Null.         15    John Smith     —3 NULL
+                                                                  1—
+                                             16    Mary Brown     —4 NULL
+                                                                  1—
+                                             17    Mark Jones     —3 NULL
+                                                                  1—
+                                             18    Jane Smith     NULL
+                                                                            29
+

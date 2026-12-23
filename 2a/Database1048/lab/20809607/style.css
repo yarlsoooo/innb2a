@@ -1,0 +1,25 @@
+h1{
+    color:brown;
+}
+.title{
+    font-size: 23px;
+}
+h2{
+    color:chocolate
+}
+body {
+  background-color: rgb(255, 247, 219);
+}
+.input{
+    font-size: 18px;
+    color:rgb(90, 40, 5);
+
+}
+caption{
+    color:rgb(173, 81, 14);
+    font-size:20px;
+    font-weight:bold;
+}
+#input{
+    color:blueviolet;
+}

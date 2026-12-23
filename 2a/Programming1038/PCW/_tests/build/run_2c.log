@@ -1,0 +1,48 @@
+build : & "D:\mingw64\bin\gcc.exe" -std=c99 -Wall -Wextra -o C:\Users\SLR\Desktop\slr\innb\2a\Programming1038\PCW\_tests\build\2.exe C:\Users\SLR\Desktop\slr\innb\2a\Programming1038\PCW\2.c
+build : ok, 0 warning(s)
+PASS 01_example1
+PASS 02_example2
+PASS 03_count_negative
+PASS 04_count_21
+PASS 05_initial_invalid_id
+PASS 06_initial_invalid_duration
+PASS 07_initial_duplicate_id
+PASS 08_eof_count
+PASS 09_eof_command
+PASS 10_eof_mid_update
+PASS 11_eof_mid_find
+PASS 12_lowercase_commands
+PASS 13_other_letter_then_q
+PASS 14_invalid_command_eof
+PASS 15_capacity_and_checks
+PASS 16_delete_readd_end
+PASS 17_update_same_duration
+PASS 18_separators
+PASS 19_signs_zeros
+PASS 20_no_trailing_newline
+PASS 21_charge_boundaries
+PASS 22_total_240
+PASS 23_ignore_after_q
+PASS 24_eof_mid_add
+PASS 25_eof_mid_delete
+PASS 26_check_order_update
+PASS 27_check_order_add
+PASS 28_find_cases
+PASS 29_delete_cases
+PASS 30_boundary_values
+PASS 31_multiple_reports
+PASS 32_initial_error_partial
+PASS 33_eof_initial_id
+PASS 34_eof_initial_minutes
+PASS 35_n0_eof
+PASS 36_update_not_found
+PASS 37_eof_preserves_output
+PASS 38_initial_check_order
+PASS 39_id_upper_bound
+PASS 40_initial_second_invalid_duration
+PASS 41_trailing_separators
+PASS 42_all_one_line
+
+PASS 42/42
+gcc warnings (-Wall -Wextra): 0 (must be 0)
+

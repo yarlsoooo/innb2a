@@ -1,0 +1,209 @@
+
+================ L02-3_Iteration.txt PAGE 17 ================
+scanf returns a count
+ return value
+
+int myInt1 = 0, myInt2 = 0;                 Why care?
+int count = 0;
+count = scanf("%d %d", &myInt1, &myInt2);   • count = 2: good input
+                                            • count < 2: bad input
+                                            • Check before using the
+                                              values
+You type             count
+
+2 3                  2
+
+2,3                  1 (comma stops it)
+
+
+                                                                 17 / 30
+
+
+
+================ L02-3_Iteration.txt PAGE 18 ================
+Example: date of birth
+ scanf format
+
+count = scanf("%d/%d/%d", &day, &month, &year);   The format must match
+                                                  Characters in the format
+                                                  string must appear in the
+                                                  input. A mismatch stops
+You type          count       day, month, year    reading.
+01/02/1234        3           1, 2, 1234
+
+01 02 1234        1           1, 0, 0
+
+
+
+
+                                                                          18 / 30
+
+
+
+================ L02-3_Iteration.txt PAGE 24 ================
+Avoid while (1)
+ avoid                                      prefer
+
+while (1)   // poor style                   while (quit == 0)
+{                                           {
+    scanf("%d", &input);                        scanf("%d", &input);
+    if (input == -1)                            if (input == -1)
+        break;                                      quit = 1;
+}                                           }
+
+
+
+
+ Readers should see why the loop ends in its header.
+
+
+                                                                       24 / 30
+
+
+
+================ L02-3_Iteration.txt PAGE 25 ================
+Named constants
+const                                        #define
+
+const int NUM_MONTHS = 12;                   #define NUM_MONTHS 12    // no ;
+
+for (int i = 0; i < NUM_MONTHS; i++)         for (int i = 0; i < NUM_MONTHS; i++)
+
+
+
+
+ const                                        #define
+ Assigning to it later is a compile error.    Replaced by text before compiling.
+
+
+
+                                                                                   25 / 30
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 13 ================
+   ▪ Reading a string character-by-character
+
+
+
+
+                         Note that character strings read in %s format end with ‘\0’
+
+        Read the string character-by-character
+
+
+
+
+2026.11.10          COMP1038.PGA: Stings                  Slide: 13
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 20 ================
+Returns an integer value
+                               scanf()
+which indicates the             ▪   Input a string from a standard keyboard.
+number of input items           ▪   Input a string until blank space or newline encounters.                        These are the additional
+successfully matched            ▪   This function can input a string with blank space using scanset.               arguments corresponding to
+and assigned. If the            ▪   Syntax:
+input does not match                                                                                               the format specifiers. Each
+the format specifiers, or
+                                    The format string specifies the type of input expected and is                  argument must be a pointer
+if the end of the input
+stream is reached before            composed of conversion specifications starting with a % character.             to a variable where the
+any matches are made,                                                                                              parsed input will be stored.
+scanf returns EOF.                           int scanf(const char *format, ...);
+
+                                                           Character array to
+                                                           store the input
+                                                           string.
+
+                                                                                                                            scanset
+                                                          Format specifier.
+                                                          %s for sting input.
+
+
+
+
+2026.11.10                                COMP1038.PGA: Stings                                         Slide: 20
+
+
+
+================ L02-2_Types.txt PAGE 18 ================
+printf: precision and width
+                                           output
+float a = 1.2365;
+printf("%f\n", a);                         1.236500
+printf("%.2f\n", a);
+                                           1.24
+
+
+Format             Output for 1.23456789
+%.4f               1.2346
+%.0f               1
+%11.4f                 1.2346 (width 11)
+
+
+                                                      18 / 41
+
+
+
+================ L02-2_Types.txt PAGE 31 ================
+Assignment operators
+
+Operator   Example     Same as     Result
+
++=         c += 7      c = c + 7   c = 10
+
+-=         d -= 4      d = d - 4   d=1
+
+*=         e *= 5      e = e * 5   e = 20
+
+/=         f /= 3      f = f / 3   f=2
+
+%=         g %= 9      g = g % 9   g=3
+
+
+                                            31 / 41
+
+
+
+================ L02-1_CProgram.txt PAGE 5 ================
+Return value: 0 means success
+
+ return 0;                                 return 1; or exit(1);
+ Program finished normally. The            Something went wrong. The shell
+ shell receives 0.                         receives a non-zero error code.
+
+
+
+
+ return leaves the current function.
+ exit() quits the whole program straight away.
+
+                                                                       5 / 24
+
+
+
+================ L02-1_CProgram.txt PAGE 6 ================
+A program can have many functions
+ functions.c                                 Terminal
+
+#include <stdio.h>                           $ ./functions
+                                             Hello!
+void myPrint(void);                          Number: 5
+int myReturn(void);
+
+int main(void)
+{
+    myPrint();
+    int number = myReturn();                 void vs int
+    printf("Number: %d\n", number);
+    return 0;                                void returns nothing.
+}                                            int returns a whole number
+void myPrint(void) { printf("Hello!\n"); }
+                                             to the caller.
+int myReturn(void) { return 5; }
+
+                                                                  6 / 24
+
+

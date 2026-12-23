@@ -1,0 +1,488 @@
+COMP1038.PGA
+
+
+Dr. Pushpendu Kar
+     Introduction
+     Structure Definitions
+     Initializing Structures
+     Accessing Members of Structures
+     Using Structures with Functions
+     Typedef
+     Union
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 2
+     Variables of primitive data types can only hold
+      one value of a particular data type
+     Array can hold multiple values of same data type
+     In real life, data of different types is organized
+      together
+     Such as, Address book , library book
+      information, student information, etc.
+     Structure and Union are solution for this
+
+
+
+2025.11.17    COMP1038.PGA: Structures   Slide: 3
+     Collections of related variables
+      (aggregates) under one name
+     Can contain variables of different data
+      types
+     Commonly used to define records to be
+      stored in files
+     Combined with pointers, can create
+      linked lists, stacks, queues, and trees
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 4
+    struct <structure tag>
+    {
+    structure element 1 ;
+    structure element 2 ;
+    structure element 3 ;
+    ......
+    };
+
+                                                    Source: https://www.geeksforgeeks.org/
+
+
+
+
+2025.11.17    COMP1038.PGA: Structures   Slide: 5
+     Example
+              struct Student {
+                     char name [20];
+                     char address [20];
+                     int rollno;
+                     char class[5];
+                     char year[20];
+               };
+
+     struct introduces the definition for structure
+      Student.
+     Student is the structure name and is used to declare
+      variables of the structure type.
+
+
+2025.11.17    COMP1038.PGA: Structures    Slide: 6
+       Structure information
+        ▪ A structure cannot contain an instance of itself
+        ▪ Can contain a member that is a pointer to the same structure type
+        ▪ A structure definition does not reserve space in memory
+          ▪ Instead creates a new data type used to declare structure variables
+
+       Declarations
+        ▪ Declared like other variables:
+                 struct Student oneStud, Stud[66], *SPtr;
+       Can use a comma separated list:
+                struct Student {
+                            char name [20];
+                            char address [20];
+                    }oneStud, Stud[66], *SPtr;
+
+
+
+
+2025.11.17         COMP1038.PGA: Structures              Slide: 7
+     struct book                     struct book
+      {                               {
+                        Inline          char name ;                    General
+        char name ;
+        float price ;   structure       float price ;                  structure
+        int pages ;     declaration     int pages ;                    declaration
+      } b1, b2, b3 ;                  };
+                                      struct book b1, b2, b3;
+     struct
+      {
+                        Anonymous       N. B. If you declare structure variables
+        char name ;
+        float price ;   structure       through anonymous structure
+        int pages ;     declaration     declaration, then you can’t declarer
+      } b1, b2, b3 ;                    more structure variables later of the
+                                        same structure type.
+
+
+
+
+2025.11.17          COMP1038.PGA: Structures         Slide: 8
+     Valid Operations
+       ▪ Assigning a structure to a structure of the
+         same type
+       ▪ Taking the address ( & ) of a structure
+       ▪ Accessing the members of a structure
+       ▪ Using the sizeof operator to determine the
+         size of a structure
+
+
+2025.11.17    COMP1038.PGA: Structures   Slide: 9
+       Initialize structures
+        ▪   Example:
+              struct Student {
+                      char name [20];
+                      char address [20];
+                      int rollno;
+                      char class[5];
+                      char year[20];
+                      };
+              struct Student S1 = {"Peter", "Ningbo", 2543, "CS", "2021-2022"};
+
+              struct book
+                {
+                  char name[10] ;
+                  float price ;
+                  int pages ;
+                };
+                struct book b1 = { "Basic", 200.50, 550 } ;
+                struct book b2 = { "Physics", 300.48, 800 } ;
+
+
+
+
+2025.11.17              COMP1038.PGA: Structures                  Slide: 10
+     Example:                              Same type of structure variables can directly copy
+             struct Student S2 = S1;        from one another using assignment operator
+
+     Could also declare and initialize as follows:
+             struct Student S2;
+             S2.name = “Peter”;
+             S2.address = “Ningbo”;
+             S2.rollno = 2543;          Member-by-member initialization
+
+             S2.class = “CS”;
+             s2.year=“2021-2022”;
+
+
+
+2025.11.17       COMP1038.PGA: Structures             Slide: 11
+     Accessing structure members
+      ▪ Dot operator (.) used with structure variables
+             struct Student S1;
+             printf( "%s", S1.name );
+       ▪ Arrow operator (->) used with pointers to
+         structure variables
+             struct Student *SPtr = &S1;
+             printf( "%s", SPtr->name );
+       ▪ SPtr->name is equivalent to
+             ( *SPtr ).name;
+
+
+
+2025.11.17         COMP1038.PGA: Structures   Slide: 12
+                  struct book
+                  {
+                     char name;
+                     float price;
+                     int pages;
+                  };
+                  struct book b1 = {'B',130.00,550};
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures           Slide: 13
+                  Array of structure
+                  Format: structure variable name [size]
+                  Like normal array index start from 0
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures                      Slide: 14
+    1. Structure and Assignment operator
+     The values of a structure variable can
+      be assigned to another structure
+      variable of the same type using the
+      assignment operator.
+     No piecemeal copy is needed .
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 15
+    Structure and Assignment operator
+
+
+
+
+                             Member-by-member copy
+
+               Copying all the elements at one go
+
+
+
+
+2025.11.17       COMP1038.PGA: Structures            Slide: 16
+    2. Nested structure: One structure can be nested within another structure. Using this facility
+    complex data types can be created. The following program shows nested structures at work.
+
+
+
+
+                                Nested structure
+
+
+
+
+                                                          Look carefully how to access nested structure member
+
+
+
+2025.11.17             COMP1038.PGA: Structures                     Slide: 17
+    3. Structures With Functions
+
+       Passing structures to functions
+        ▪ Pass entire structure
+        ▪ Or, pass individual members
+        ▪ Both pass call by value
+       To pass structure call-by-value
+        ▪ Like an ordinary variable, a structure variable can also be passed to a function.
+        ▪ Or whole structure can be passed to a function
+       To pass structures call-by-reference
+        ▪ Pass its address
+        ▪ Pass reference to it
+
+
+
+
+2025.11.17           COMP1038.PGA: Structures               Slide: 18
+   3. Passing individual structure elements
+
+
+
+
+                                              Passing structure members
+
+                                              Called function
+
+
+
+
+2025.11.17         COMP1038.PGA: Structures                     Slide: 19
+    3. Passing entire structure variable at a time
+
+
+
+
+                     Passing the entire structure
+
+                                         Called function
+
+
+
+
+2025.11.17         COMP1038.PGA: Structures                Slide: 20
+     The way we can have a pointer pointing to an
+      int, or a pointer pointing to a char.
+     Similarly, we can have a pointer pointing to a
+      structure.
+     Such pointers are known as ‘structure pointers’
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 21
+                                                     Structure variable
+                     Defining structure pointer
+             Creating structure pointer
+                                                       Accessing structure
+                                                       members through
+                                                       structure pointer
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures             Slide: 22
+2025.11.17   COMP1038.PGA: Structures   Slide: 23
+   Passing address of a structure variable
+
+
+
+
+                 Passing structure pointer
+
+                                     Called function
+
+
+
+
+2025.11.17     COMP1038.PGA: Structures                Slide: 24
+             Passing pointer of structure array
+
+                                      Called function
+
+
+
+
+2025.11.17     COMP1038.PGA: Structures                 Slide: 25
+                      Called function
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 26
+       Data base management
+       Changing the size of the cursor
+       Clearing the contents of the screen
+       Placing the cursor at an appropriate position on screen
+       Drawing any graphics shape on the screen
+       Receiving a key from the keyboard
+       Checking the memory size of the computer
+       Finding out the list of equipment attached to the computer
+       Hiding a file from the directory
+       Displaying the directory of a disk
+       Sending the output to printer
+       Interacting with the mouse
+
+
+
+
+2025.11.17        COMP1038.PGA: Structures       Slide: 27
+                       Thank you!
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 28
+COMP1038.PGA
+
+
+Dr. Pushpendu Kar
+2025.11.17   COMP1038.PGA: Structures   Slide: 30
+2025.11.17   COMP1038.PGA: Structures   Slide: 31
+                                    1. At line 12, age will be e.age
+                                    2. At line 13, age will be e.age
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures      Slide: 32
+                                    1. At line 5, structure name is
+                                       missing. It will be ‘struct
+                                       employee’
+                                    2. At line 10, 2nd format specifier of
+                                       printf statement will be %s
+                                       instead of %d
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures       Slide: 33
+             1. At line 12, array indexes of ‘v.signature’ and ‘v.status’ are
+             missing. They will be ‘v[i].signature’ and ‘v[i].status’
+
+
+
+
+2025.11.17          COMP1038.PGA: Structures                 Slide: 34
+     typedef
+       ▪ Creates aliases for previously defined data
+         types
+       ▪ Use typedef to create shorter type names
+     Typedef allows us to associate a name
+       with a structure (or other data type).
+
+
+2025.11.17    COMP1038.PGA: Structures   Slide: 35
+    Put typedef at the start of your program.
+
+
+
+
+                 line1 is now a structure of line type
+
+
+
+
+2025.11.17     COMP1038.PGA: Structures                  Slide: 36
+    typedef struct
+    { char *first;
+      char *last;
+      char SSN[9];
+      float gpa;
+      char **classes;
+    } student;
+    student stud_a, stud[20] ,*sptr;
+             student is now ‘struct student’
+
+
+
+
+2025.11.17       COMP1038.PGA: Structures      Slide: 37
+    struct employee
+    { char name[25];
+      int age;
+      float bs;
+    }
+    typedef empoyee emp;
+                                        emp is now ‘struct employee’
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures    Slide: 38
+       Like structures, but every member occupies the same
+        region of memory!
+        ▪ Structures: members are “and”ed together
+        ▪ Unions: members are “xor”ed together
+
+        union VALUE
+        { float f;
+          int i;
+          char *s;
+        };
+
+
+
+2025.11.17       COMP1038.PGA: Structures    Slide: 39
+     Storage
+      ▪ size of union is the size of its
+        largest member
+      ▪ avoid unions with widely
+        varying member sizes;
+      ▪ for the larger data types,
+        consider using pointers instead
+     Initialization
+      ▪ Union may only be initialized to
+        a value appropriate for the type
+        of its first member
+
+
+
+
+2025.11.17             COMP1038.PGA: Structures   Slide: 40
+                                        union techno
+                                        { char nm;
+                                          int comp_id;
+                                          float sal;
+                                        }tch;
+                                        Accessing element:
+                                        tch.nm
+                                        tch.comp_id
+                                        tch.sal
+
+
+
+2025.11.17   COMP1038.PGA: Structures      Slide: 41
+                                                                                           Size of a structure variable is the total
+                                                                                           size of all the members.
+                                                                                           Here, 4 byte (for int) + 4 bytes (for
+                                                                                           floats) + 8 bytes (for double) = 16
+                                                                                           bytes
+      Size of a union variable is the size of largest member. Here, 8 bytes (for double)
+
+
+
+
+2025.11.17                 COMP1038.PGA: Structures                                    Slide: 42
+     Variable format input records
+      (coded records)
+     Sharing an area to save storage
+      usage
+     Unions not used nearly as much as
+      structures
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 43
+                       Thank you!
+
+
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 44
+

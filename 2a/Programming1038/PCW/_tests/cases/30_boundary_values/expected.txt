@@ -1,0 +1,5 @@
+ID Minutes Charge
+1000 1 1.50
+9999 600 12.00
+Total: CNY 13.50
+Goodbye.

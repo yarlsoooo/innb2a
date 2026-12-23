@@ -1,0 +1,10 @@
+﻿== page1 : 169 texts, 2274 segments, 0 findings
+== page2 : 134 texts, 1539 segments, 0 findings
+== page3 : 106 texts, 1018 segments, 0 findings
+== page4 : 134 texts, 1709 segments, 0 findings
+== page5 : 87 texts, 1040 segments, 0 findings
+== page6 : 83 texts, 580 segments, 0 findings
+== page7 : 123 texts, 850 segments, 0 findings
+== page8 : 92 texts, 691 segments, 0 findings
+== page9 : 143 texts, 1465 segments, 0 findings
+== page10 : 220 texts, 1061 segments, 0 findings

@@ -1,0 +1,27 @@
+// StockFlow helper: SfDivStep
+// One restoring-division step.  Shifts the partial remainder r left by one,
+// brings in the next numerator bit nbit, and if the shifted value is at least
+// the divisor d, subtracts d (nd is the 16-bit two's complement of d) and sets
+// the corresponding quotient bit.  The working values stay below 2*2040, so
+// the difference fits in a signed 16-bit bus and bit 15 is never borrowed.
+//
+// Built-in first: shifted - d and its sign bit are produced by the built-in
+// ALU (out = shifted + nd, ng = sign of the difference), so no bit extractor
+// chip is needed.
+CHIP SfDivStep {
+    IN r[16], q[16], nbit, d[16], nd[16];
+    OUT r2[16], q2[16];
+
+    PARTS:
+    Add16(a=r, b=r, out=rShift);
+    Inc16(in=rShift, out=rShiftPlusBit);
+    Mux16(a=rShift, b=rShiftPlusBit, sel=nbit, out=shifted);
+    // out = shifted - d, ng = sign of the difference
+    ALU(x=shifted, y=nd, zx=false, nx=false, zy=false, ny=false, f=true, no=false,
+        out=shiftedMinusD, ng=minusDMsb);
+    Not(in=minusDMsb, out=geD);
+    Mux16(a=shifted, b=shiftedMinusD, sel=geD, out=r2);
+    Add16(a=q, b=q, out=qShift);
+    Inc16(in=qShift, out=qShiftPlusBit);
+    Mux16(a=qShift, b=qShiftPlusBit, sel=geD, out=q2);
+}

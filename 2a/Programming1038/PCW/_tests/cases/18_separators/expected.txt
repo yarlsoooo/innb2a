@@ -1,0 +1,11 @@
+ID Minutes Charge
+4102 30 1.50
+3001 31 3.00
+Total: CNY 4.50
+Found: 4102 30 1.50
+Updated: 4102 61 4.50
+ID Minutes Charge
+4102 61 4.50
+3001 31 3.00
+Total: CNY 7.50
+Goodbye.

@@ -1,0 +1,557 @@
+Week 3 - Lecture 3
+Simple Algorithms
+  Edited by: Nazia Anwar
+       Autumn 2026
+                           1 / 42
+Overview
+• Sorting Algorithms
+• Search Algorithms
+• Type Casting
+• Array of Pointers
+
+
+
+
+                       2 / 42
+Example: Module Mark
+• There are 3 students in the year. Each of
+  them has taken 2 modules.
+
+• Write a C program to read their marks one
+  by one, student by student, then print
+  them out module by module.
+
+
+
+
+                                              3 / 42
+Example: Module Mark
+• There are 3 students in the year. Each of
+  them has taken 2
+  modules.
+• Read their marks
+  one by one,
+  student by student,
+  then print them out
+  module by module.
+
+   Use nested for loops to solve this problem.   4 / 42
+                 marks                 marks[s][m]
+             0
+                  m      1
+                                       marks[0][0]
+      0   marks[0][0] marks[0][1]      marks[0][1]
+  s                                    marks[1][0]
+      1   marks[1][0] marks[1][1]
+                                       marks[1][1]
+      2   marks[2][0] marks[2][1]      marks[2][0]
+                          3            marks[2][1]
+for (s = 0; s < NUM_STUDENTS; s++)
+{                           2
+       for (m = 0; m < NUM_MOD; m++)
+       {
+             ………….. marks[s][m]………….
+       }
+}                                               5 / 42
+                marks                marks[s][m]
+            0
+                 m      1
+                                     marks[0][0]
+     0   marks[0][0] marks[0][1]     marks[1][0]
+ s                                   marks[2][0]
+     1   marks[1][0] marks[1][1]
+                                     marks[0][1]
+     2   marks[2][0] marks[2][1]     marks[1][1]
+                         2           marks[2][1]
+for (m = 0; m < NUM_MOD; m++)
+{                          3
+      for (s = 0; s < NUM_STUDENTS; s++)
+      {
+             ………….. marks[s][m]………….
+      }
+}                                             6 / 42
+Example: 2D shapes
+• Create a program that holds an 80 x 25 array
+  of characters to show a shape.
+• You can change the values in the array as if
+  you were drawing.
+• E.g., http://www.ascii-art.de/ascii/
+
+
+
+
+                                                 7 / 42
+Overview
+• Sorting Algorithms
+• Searching Algorithms
+• Type Casting
+• Array of Pointers
+
+
+
+
+                         8 / 42
+Selection Sort
+• Repeatedly find the
+  minimum element
+  and swap with the
+  element at the index
+  where it is supposed
+  to be (from the
+  beginning of the
+  array).
+    https://www.w3resource.com/php-exercises/searching-and-sorting-algorithm/searching-and-sorting-algorithm-exercise-4.php
+
+
+                                                                                                                              9 / 42
+Selection Sort (2)                                      Outer Loop
+ for(i = 0; i < n - 1; i++)
+ {
+               position=i;
+               for(j = i + 1; j < n; j++)                   Inner Loop
+               {
+                            if(a[position] > a[j])
+                                          position=j;
+               }
+               if(position != i)
+               {
+                            temp=a[i];
+                            a[i]=a[position];             swap
+                            a[position]=temp;
+               }
+ }
+
+ printf("Sorted Array\n");
+ for(i = 0; i < n; i++)
+               printf("%d\n", a[i]);
+
+
+
+                                                                         10 / 42
+      0    1   2   3     4     5      6       7   8
+
+      29 72 98 13 87 66 52 51 36
+
+
+                         Inner loop control
+  i        j             variable j
+
+
+position                     if a[position] > a[j];
+                                   position = j;
+                       Outer loop control
+i = 0;                 variable i
+
+position = i;
+                                                      11 / 42
+   0       1   2   3   4    5     6    7     8
+
+  29 72 98 13 87 66 52 51 36
+
+
+
+               j
+position                   if a[position] > a[j];
+                                 position = j;
+
+
+
+
+                                                    12 / 42
+   0       1   2   3   4    5     6    7    8
+
+  29 72 98 13 87 66 52 51 36
+
+
+
+                   j
+position                   if a[position] > a[j];
+                                 position = j;
+
+
+
+
+                                                13 / 42
+0   1   2   3       4    5     6    7    8
+
+29 72 98 13 87 66 52 51 36
+
+
+
+                j
+        position        if a[position] > a[j];
+                              position = j;
+
+
+
+
+                                             14 / 42
+0   1   2   3      4    5     6    7    8
+
+29 72 98 13 87 66 52 51 36
+
+
+
+                   j
+        position       if a[position] > a[j];
+                             position = j;
+
+
+
+
+                                            15 / 42
+0   1   2   3      4    5      6    7     8
+
+29 72 98 13 87 66 52 51 36
+
+
+                         j
+
+        position       if a[position] > a[j];
+                             position = j;
+
+
+
+
+                                                16 / 42
+0   1   2   3      4    5     6    7    8
+
+29 72 98 13 87 66 52 51 36
+
+
+
+                              j
+        position       if a[position] > a[j];
+                             position = j;
+
+
+
+
+                                            17 / 42
+0   1   2   3      4    5     6    7       8
+
+29 72 98 13 87 66 52 51 36
+
+
+
+                                       j
+        position       if a[position] > a[j];
+                             position = j;
+
+
+
+
+                                               18 / 42
+0   1   2   3      4    5     6    7    8
+
+29 72 98 13 87 66 52 51 36
+
+
+
+                                         j
+        position       if a[position] > a[j];
+                             position = j;
+
+
+
+
+                                             19 / 42
+    0    1     2   3      4    5      6    7     8
+
+    29 72 98 13 87 66 52 51 36
+
+
+
+i                                                 j
+               position       if a[position] > a[j];
+                                    position = j;
+
+        swap
+
+                                                       20 / 42
+   0       1   2   3     4     5      6       7   8
+
+   13 72 98 29 87 66 52 51 36
+
+
+                         Inner loop control
+       i       j         variable j
+
+                             if a[position] > a[j];
+       position                    position = j;
+                       Outer loop control
+i = 1;                 variable i
+
+position = i;
+                                                      21 / 42
+Bubble Sort
+Bubble sort or the sinking sort: the smaller values gradually
+"bubble" their way upward to the top of the array like air
+bubbles rising in water, while the larger values sink to the
+bottom of the array.
+
+
+
+
+               https://www.coderarticles.com/bubble-sort-algorithm/
+                                                                      22 / 42
+Bubble Sort (2)
+
+
+
+
+                  swap
+
+
+
+
+                         23 / 42
+Animation of Bubble Sort
+
+https://www.cc.gatech.edu/~bleahy/cs1311/cs
+1311lecture16wdl.ppt Slides 24-96
+
+https://visualgo.net/en
+
+
+
+
+                                          24 / 42
+Overview
+• Sorting Algorithms
+• Searching Algorithms
+• Type Casting
+• Array of Pointers
+
+
+
+
+                         25 / 42
+     Linear Search
+     A sequential search, every item is checked until
+     the end of the data collection or the item is
+     found.
+
+
+
+
+Source: https://www.tutorialspoint.com/data_structures_algorithms/linear_search_algorithm.htm
+
+
+
+
+                                                                                                26 / 42
+Binary Search
+• The linear searching method works well for small or
+  unsorted arrays.
+
+• However, for large arrays linear searching is inefficient.
+
+• If the array is sorted, the high-speed binary search technique
+  can be used.
+
+• The binary search algorithm eliminates from consideration
+  one-half of the elements in a sorted array after each
+  comparison.
+
+
+                                                               27 / 42
+Binary Search (2)
+• An array of 1,048,576 (220) elements takes a maximum of
+  only 20 comparisons to find the search key.
+
+• This is a tremendous increase in performance over the linear
+  search that required comparing the search key to an average
+  of half of the array elements.
+
+• Binary search, focuses on “Divide and Conquer”, requires
+  sorted array.
+
+
+
+
+                                                             28 / 42
+Binary Search
+
+
+
+
+                Source: https://www.geeksforgeeks.org/binary-search/
+
+
+                                                                       29 / 42
+Source: https://www.geeksforgeeks.org/binary-search/
+
+
+                                                       30 / 42
+Animation of Binary Search:
+
+https://www.cc.gatech.edu/~bleahy/cs1311/cs
+1311lecture15wdl.ppt Slides 130-136
+
+https://algorithm-visualizer.org/branch-and-
+bound/binary-search
+
+
+
+
+                                               31 / 42
+Binary Search: code sample
+#include <stdio.h>                          while (first <= last) {
+int main(void)                               if (array[middle] < search)
+{                                              first = middle + 1;
+  int c, first, last, middle, n, search,     else if (array[middle] == search) {
+array[100];                                    printf("%d found at location %d.\n", search,
+                                           middle+1);
+ printf("Enter number of elements\n");         break;
+ scanf("%d", &n);                            }
+ printf("Enter %d integers\n", n);           else
+                                               last = middle - 1;
+ for (c = 0; c < n; c++)
+  scanf("%d", &array[c]);                       middle = (first + last)/2;
+                                            }
+ printf("Enter value to find\n");           if (first > last)
+ scanf("%d", &search);                        printf("Not found! %d isn't present in the list.\n",
+                                           search);
+ first = 0;
+ last = n - 1;                                 return 0;
+ middle = (first+last)/2;                  }
+
+
+                                                                                               32 / 42
+#include <stdio.h>
+int main(void)
+{
+  int c, first, last, middle, n, search, array[100];
+
+ printf("Enter number of elements\n");
+ scanf("%d", &n);
+ printf("Enter %d integers\n", n);
+
+ for (c = 0; c < n; c++)
+  scanf("%d", &array[c]);
+
+ printf("Enter value to find\n");
+ scanf("%d", &search);
+
+ first = 0;
+ last = n - 1;
+ middle = (first+last)/2;                              33 / 42
+    while (first <= last) {
+      if (array[middle] < search)
+            first = middle + 1;
+      else if (array[middle] == search) {
+            printf("%d found at location %d.\n", search, middle+1);
+            break;
+      }
+      else
+            last = middle - 1;
+      middle = (first + last)/2;
+    }
+
+    if (first > last)
+         printf("Not found! %d isn't present in the list.\n", search);
+
+    return 0;
+}
+                                                                     34 / 42
+Binary Search: new solution, what do you think?
+
+                                                      if (index == -1)
+#include <stdio.h>                                       printf("Not found! %d isn't present in the list.\n", search);
+int binarySearch(int a[], int s, int e, int f);         else
+                                                         printf("%d is present at location %d.\n", search, index +
+int main(void)                                        1);
+{
+  int c, first, last, n, search, array[100], index;       return 0;
+                                                      }
+ printf("Enter number of elements\n");
+ scanf("%d", &n);                                     int binarySearch(int a[], int s, int e, int f) {
+                                                       int m;
+ printf("Enter %d integers\n", n);
+                                                          if (s > e) // Not found
+ for (c = 0; c < n; c++)                                     return -1;
+  scanf("%d", &array[c]);
+                                                          m = (s + e)/2;
+ printf("Enter value to find\n");
+ scanf("%d", &search);                                    if (a[m] == f) // element found
+                                                            return m;
+ first = 0;                                               else if (f > a[m])
+ last = n - 1;                                              return binarySearch(a, m+1, e, f);
+                                                          else
+ index = binarySearch(array, first, last, search);          return binarySearch(a, s, m-1, f);
+                                                      }
+                                                                                                                35 / 42
+Overview
+• Sorting Algorithms
+• Searching Algorithms
+• Type Casting
+• Array of Pointers
+
+
+
+
+                         36 / 42
+Type Casting
+• Convert the type of an expression to another
+  type
+
+• (data_type) expression
+
+• float a, b, c = 2.34;
+  b = (int)(c+4.6)
+                           b is 6
+
+                                                 37 / 42
+Explicit Type Conversions
+• Implicit type conversion
+  float f;
+                             Same result, but for explicit
+  int i;                     type conversion the reader
+  i = f;                     knows for sure that it was
+                             intentional!!
+• Explicit type conversion
+  float f;
+  int i;
+  i = (int) f;
+
+                                                             38 / 42
+Initialisation
+
+
+
+
+                 39 / 42
+Overview
+• Sorting Algorithms
+• Search Algorithms
+• Type Casting
+• Array of Pointers
+
+
+
+
+                       40 / 42
+2D Array and Array of Pointers
+• Array of pointers can be helpful in handling
+  character array with varying length.
+
+
+
+
+                               Source: https://www.studytonight.com/c/pointers-with-array.php
+
+
+
+                                                                                 41 / 42
+Summary
+• Sorting Algorithms
+• Searching Algorithms
+• Type Casting
+• Array of Pointers
+
+
+
+
+                         42 / 42
+

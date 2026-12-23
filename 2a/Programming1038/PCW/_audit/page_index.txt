@@ -1,0 +1,620 @@
+======================================================================
+COMP1038.PGA.W6L1,2.Characters_and_Strings.txt pages: 39
+  p01: COMP1038.PGA | Dr. Pushpendu Kar
+  p02:    The Topics already covered in the previous weeks | ▪   Data (types + variables)
+  p03:  Character handling |  Introduction to strings
+  p04:      Character handling functions | are inside ctype.h header file.
+  p05: Source: Dola saha, C programming for engineer, 2017. | 2026.11.10   COMP1038.PGA: Characters   Slide: 5
+  p06:  The C language does not have a specific "String" | data type, the way some other languages such as
+  p07: Source: https://www.geeksforgeeks.org/ | 2026.11.10   COMP1038.PGA: Stings   Slide: 7
+  p08:  Declaring a string in C is as simple as declaring a | one-dimensional array.
+  p09:  String literal values are represented by sequences of characters between | double quotes (“”)
+  p10: A string in C can be initialized in different ways. Below are the examples to declare a string with | the name str and i
+  p11:    Memory presentation | Note: After declaration, if we want to assign some other text to the string, we have to assign
+  p12:  The C language does not provide an inbuilt data | type for strings, but it has an access specifier “%s”
+  p13: ▪ Reading a string character-by-character | Note that character strings read in %s format end with ‘\0’
+  p14:  String array                                    String pointer | char *p = “abcde”;
+  p15:  A string constant is treated | as a pointer to the string.
+  p16:  String-Conversion Functions | ▪ String conversation functions are inside the
+  p17:      strtod() | ▪     This function separates double value
+  p18:  atof() | ▪ Converts string to float.
+  p19:    Standard string input and output functions | ▪ String input and output functions belong to stdio.h header file. So,
+  p20: Returns an integer value |    scanf()
+  p21:    sscanf() | Returns the number of
+  p22:  gets() | ▪ Input a string from standard
+  p23:         fgets() | Number of characters
+  p24:  printf()                                                                          Format | specifier. %s for
+  p25:  fprintf()                                                                            Format | ▪ Print a string to a   
+  p26:  sprintf() | ▪ Writes a string to another
+  p27:     puts() | ▪ Print a string to a standard
+  p28:  Basic string operation functions: | ▪ These functions are inside string.h header file. When you
+  p29: size_t strlen(const char *str) | ▪ This function returns the
+  p30: char *strcpy(char *dest, const char *src) | ▪   strcpy() is a C standard library function that copies a string from one 
+  p31: char *strcat(char *dest, const char *src) | ▪     It will append a copy of the source string in the destination string p
+  p32: strcmp(const char *str1, const char *str2) | ▪   This function takes two strings (array of characters) as arguments, com
+  p33: char *strchr(const char *str, char c) | ▪   This function searches for the first occurrence of the character char (an un
+  p34: char *strstr(const char *A, const char *B) | ▪ This function finds the first occurrence of the substring “B” in the
+  p35:    In C programming, String is a 1-D array of characters and is defined as an | array of characters. But an array of st
+  p36:    In C, we can use an Array of pointers. Instead of having a 2- | Dimensional character array, we can have a single-
+  p37:  String is a 1-d array of type char. | o
+  p38: Thank you! | 2026.11.10   COMP1038.PGA: Stings   Slide: 38
+  p39: 
+======================================================================
+COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt pages: 18
+  p01: COMP1038.PGA | Dr. Pushpendu Kar
+  p02:  Memory layout of C program |  Dynamic Memory Allocation
+  p03: ▪ Typical layout of a running process | Global and Static data that are
+  p04:    Note the size of the uninitialized data (bss) | Word Size: Word size refers to the number of bits processed, stored,
+  p05:    Note the size of the initialised data (bss) | 2026.11.10        COMP1038.PGA: DMA            Slide: 5
+  p06:  Remember this! | ▪ The compiler allocates memory (i.e. stack)
+  p07: 2026.11.10   COMP1038.PGA: DMA   Slide: 7
+  p08:  Dynamic memory allocation usually takes | place in Heap section of memory.
+  p09: 2026.11.10   COMP1038.PGA: DMA   Slide: 9
+  p10:  malloc() | ▪ This function takes parameter as size of memory
+  p11:  Use of Dynamic Memory Allocation: | ▪ Create dynamic data structures that can
+  p12:    free(): | ▪ To deallocate the block of memory after you have finished using.
+  p13:  Reusable | Prompt: To print
+  p14:  realloc(): | ▪ To resize the
+  p15:  realloc() example | 2026.11.10   COMP1038.PGA: DMA   Slide: 15
+  p16:  Compiler allocated memories are | stored in stack segment.
+  p17: Thank you! | 2026.11.10   COMP1038.PGA: DMA   Slide: 17
+  p18: 
+======================================================================
+COMP1038.PGA.W7L1,2,3.Structures.txt pages: 45
+  p01: COMP1038.PGA | Dr. Pushpendu Kar
+  p02:  Introduction |  Structure Definitions
+  p03:  Variables of primitive data types can only hold | one value of a particular data type
+  p04:  Collections of related variables | (aggregates) under one name
+  p05: struct <structure tag> | {
+  p06:  Example | struct Student {
+  p07:    Structure information | ▪ A structure cannot contain an instance of itself
+  p08:    struct book                     struct book | {                               {
+  p09:  Valid Operations | ▪ Assigning a structure to a structure of the
+  p10:    Initialize structures | ▪   Example:
+  p11:  Example:                              Same type of structure variables can directly copy | struct Student S2 = S1;    
+  p12:  Accessing structure members | ▪ Dot operator (.) used with structure variables
+  p13: struct book | {
+  p14: Array of structure | Format: structure variable name [size]
+  p15: 1. Structure and Assignment operator |  The values of a structure variable can
+  p16: Structure and Assignment operator | Member-by-member copy
+  p17: 2. Nested structure: One structure can be nested within another structure. Using this facility | complex data types can 
+  p18: 3. Structures With Functions |    Passing structures to functions
+  p19: 3. Passing individual structure elements | Passing structure members
+  p20: 3. Passing entire structure variable at a time | Passing the entire structure
+  p21:  The way we can have a pointer pointing to an | int, or a pointer pointing to a char.
+  p22: Structure variable | Defining structure pointer
+  p23: 2025.11.17   COMP1038.PGA: Structures   Slide: 23
+  p24: Passing address of a structure variable | Passing structure pointer
+  p25: Passing pointer of structure array | Called function
+  p26: Called function | 2025.11.17   COMP1038.PGA: Structures   Slide: 26
+  p27:    Data base management |    Changing the size of the cursor
+  p28: Thank you! | 2025.11.17   COMP1038.PGA: Structures   Slide: 28
+  p29: COMP1038.PGA | Dr. Pushpendu Kar
+  p30: 2025.11.17   COMP1038.PGA: Structures   Slide: 30
+  p31: 2025.11.17   COMP1038.PGA: Structures   Slide: 31
+  p32: 1. At line 12, age will be e.age | 2. At line 13, age will be e.age
+  p33: 1. At line 5, structure name is | missing. It will be ‘struct
+  p34: 1. At line 12, array indexes of ‘v.signature’ and ‘v.status’ are | missing. They will be ‘v[i].signature’ and ‘v[i].stat
+  p35:  typedef | ▪ Creates aliases for previously defined data
+  p36: Put typedef at the start of your program. | line1 is now a structure of line type
+  p37: typedef struct | { char *first;
+  p38: struct employee | { char name[25];
+  p39:    Like structures, but every member occupies the same | region of memory!
+  p40:    Storage | ▪ size of union is the size of its
+  p41: union techno | { char nm;
+  p42: Size of a structure variable is the total | size of all the members.
+  p43:  Variable format input records | (coded records)
+  p44: Thank you! | 2025.11.17   COMP1038.PGA: Structures   Slide: 44
+  p45: 
+======================================================================
+L02-1_CProgram.txt pages: 25
+  p01: Write a C Program | Write a C Program
+  p02: Learning objectives | By the end of this lecture you will be able to:
+  p03: Every C program has a main function | 1    Functions              2   main starts it          3   Return type
+  p04: Anatomy of a C program | example.c                                       #include
+  p05: Return value: 0 means success | return 0;                                 return 1; or exit(1);
+  p06: A program can have many functions | functions.c                                 Terminal
+  p07: Libraries: declare what you need | Header                    What it gives you
+  p08: Variables: declare, then initialise | int number = 0;    // good
+  p09: Input with scanf | scanf("%d", &number);                           Reading the call
+  p10: Output with printf | Code   Type               Example
+  p11: Useful escape sequences | Sequence    Meaning
+  p12: Same data, different specifier | output
+  p13: Comments explain your intent | comments.c
+  p14: Compile: from source code to program | intro.c                           gcc             intro
+  p15: Run it: Windows vs Linux | Windows Command Prompt     Linux terminal
+  p16: Example 1: add two numbers | sum.c
+  p17: Example 2: right-angled triangle? | triangle.c (extract)
+  p18: Style: make your intent clear | unclear                                clear
+  p19: A typo: = versus == | bug                                 correct
+  p20: A silent error: int keeps no decimals | output
+  p21: A run-time error: out of bounds | int arr[2];
+  p22: Hygienic coding | Correct                  Safe                   Readable
+  p23: Your turn: predict the output | 1   printf("%d", 'A');
+  p24: Recap: you can now | Write a C program
+  p25: 
+======================================================================
+L02-2_Types.txt pages: 42
+  p01: Data Types, Variables and Operators | Data Types, Variables and
+  p02: Learning objectives | By the end of this lecture you will be able to:
+  p03: Where we are | 1   Variables and data types
+  p04: Declaring a variable | data_type     name_of_variable;
+  p05: Naming rules | Valid                       Invalid                      Why invalid
+  p06: Reserved keywords | auto           break           case            char           const        continue   default      d
+  p07: Style: one idea per line | avoid                               prefer
+  p08: Memory layout | Address          Content
+  p09: Name, value and address | output
+  p10: Assigning values | Declare, then assign              Declare and initialise
+  p11: Quiz: assignment order | two versions
+  p12: Data types and their sizes | Type         Size        Holds                         Typical range
+  p13: Overflow: values wrap around | overflow.c
+  p14: limits.h: the limits of each type | Macro                                   Value         Meaning
+  p15: Where we are | 1   Variables and data types
+  p16: printf: escape sequences | Sequence   Action
+  p17: printf: conversion specifiers | Specifier    Displays
+  p18: printf: precision and width | output
+  p19: Where we are | 1   Variables and data types
+  p20: Three ways to choose in C | 1   if / else           2   ?:                  3   switch
+  p21: if, else if, else | syntax               example
+  p22: Conditions: true or false | Operator   Meaning            Example
+  p23: Example: typhoon classifier (version 1) | typhoon.c (extract)
+  p24: Typhoon classifier (version 2): else if | typhoon2.c
+  p25: The conditional operator ?: | condition ? value_if_true : value_if_false
+  p26: Same task, two styles | if-else                                  conditional
+  p27: switch-case | syntax
+  p28: switch example: grades | grades.c
+  p29: Where we are | 1   Variables and data types
+  p30: Arithmetic operators | int A = 10, B = 20;
+  p31: Assignment operators | Operator   Example     Same as     Result
+  p32: Increment and decrement | Operator              Name                               Meaning
+  p33: Pre vs post: see the difference | pre                                  post
+  p34: Where we are | 1   Variables and data types
+  p35: Operator precedence | Level       Operators             Order
+  p36: Worked example: evaluating by steps | y = 2 * 5 * 5 + 3 * 5 + 7;
+  p37: Operator order: your turn | int p = 20, q = 9, r = 1, x = 2, y = 3, w = 4;
+  p38: Beware of side effects | side_effect.c
+  p39: math.h: watch the types | math.c
+  p40: Your turn: predict the output | 1   printf("%d", 7 / 2 + 7 % 2);    // ?
+  p41: Recap: you can now | Declare and initialise variables
+  p42: 
+======================================================================
+L02-3_Iteration.txt pages: 31
+  p01: Control Statements: Iteration | Control Statements: Iteration
+  p02: Learning objectives | By the end of this lecture you will be able to:
+  p03: Where we are | 1   Control structures in C
+  p04: Three control structures | 1   Sequence     2    Selection   3    Iteration
+  p05: Why loops? Do not repeat yourself | repeated code                                   loop
+  p06: The for loop | syntax
+  p07: for example: sum of inputs | for_sum.c                                      run
+  p08: for loop patterns | Goal                   Code
+  p09: Omitting expressions | Code                                            Behaviour
+  p10: while and do-while | while: test first     do-while: test last
+  p11: while example: counting loop | while_sum.c
+  p12: do-while example: stop on 0 or less | sentinel.c                                                run
+  p13: Two ways to control a loop | Counted loop                      Sentinel loop
+  p14: Classic bug: a stray semicolon | bug                                             correct
+  p15: Example: a menu with do-while | menu.c (outline)                              menu
+  p16: Where we are | 1   Control structures in C
+  p17: scanf returns a count | return value
+  p18: Example: date of birth | scanf format
+  p19: The input buffer | typing 1 2 3 at the first prompt               the second prompt did not wait
+  p20: Where we are | 1   Control structures in C
+  p21: break vs continue | break                       continue
+  p22: break or continue? | break                                            continue
+  p23: Using break: sentinel with average | average.c
+  p24: Avoid while (1) | avoid                                      prefer
+  p25: Named constants | const                                        #define
+  p26: #define pitfall | pitfall.c                         output
+  p27: Take-home exercise: compound interest | A person invests $1000.00 at 5% interest, leaving all interest on deposit. Print
+  p28: Take-home: check your answer | compound.c
+  p29: Your turn: predict the output | 1   for (i = 0; i < 3; i++) printf("%d ", i);
+  p30: Recap: you can now | Choose the right loop
+  p31: 
+======================================================================
+Lec01-1_Introduction_COMP1038_2026-27.txt pages: 47
+  p01: COMP1038 (formerly AE1PGA) | Programming and Algorithms
+  p02: What do all of these have in common? | Linux                   Python                         Git   SQLite     Your phon
+  p03: Today's plan | Part 1                                          Break               Part 2
+  p04: By the end of today you will be able to… | Explain what a program and a programming language are
+  p05: Meet your module conveners | GZ                                               PK                NA
+  p06: The module at a glance | Module code                               Moodle = main source
+  p07: This module is non-compensatable | If you fail this module, you cannot continue on your
+  p08: How you will be assessed | CW1 – programming assignment              30%
+  p09: How to do well in this module | Type the code                           Use the labs         Start early            Embr
+  p10: Our textbook | C How to Program, 8th Edition
+  p11: Getting help and feedback | Moodle forum                             Lab sessions          Practice tasks         Course
+  p12: Using AI coding assistants | Good uses                                                    Risky / not allowed
+  p13: Module goals | Programming language                                        Programming in C              Algorithms
+  p14: Your roadmap: weeks 1–12 | Week 1 5 Oct               Week 2 12 Oct             Week 3 19 Oct   Week 4 26 Oct   Week 5 2
+  p15: Skills you will build | The problem-solving cycle                                                       Professional too
+  p16: Part 1 · Big ideas | What is a program?
+  p17: A program is like a recipe | A program is an organised list of instructions that makes the computer behave in a
+  p18: Input → Process → Output | Input                                             Process                    Output
+  p19: How does a program get its data? | Command-line
+  p20: Quick check: which type is it? | A bank calculating
+  p21: What is a programming language? | A way of explaining to the computer what we want it to do, at a level
+  p22: High-level vs low-level languages | Python, Java                                                   gross = base + overti
+  p23: Concepts exist independently of languages | In human languages                                   In programming language
+  p24: Think – Pair – Share | Python is easier to write. So why should we learn C
+  p25: Part 1 recap | Moodle is the main source; post questions on the forum
+  p26: 10-minute break | Stretch, grab a drink and try this puzzle
+  p27: Part 2 | Meet C
+  p28: Break puzzle: the answer is B) 3 | printf("%d\n", 7 / 2);                                     int ÷ int = int
+  p29: Why C still matters in 2026 | Operating systems
+  p30: A short history of C | 1967                1970                1972                 1978         1989       1999        
+  p31: C in one sentence | C is a statically typed, structured, general-purpose, compiled language that
+  p32: C keywords: the language's reserved words | auto                    break                     case            char
+  p33: The edit → compile → run cycle | 1. Edit                             2. Compile          3. Run                         
+  p34: Behind the scenes: the six phases | 1                          2                           3         4                  
+  p35: Preview of Lab 1: your first program | 1. Create welcome.c                                       Terminal on csubuntu
+  p36: Your first C program | welcome.c                                          // comments
+  p37: Your turn: make it yours | Escape sequences you can use
+  p38: Live demo: let's break it! | Predict the error before we compile:
+  p39: How to read a compiler error | terminal
+  p40: Predict the output #1 | A)   Welcome to C!
+  p41: Predict the output #2 | Hint
+  p42: Top beginner mistakes | Missing ;                                       Save first                              Warnings
+  p43: Key takeaways | Machine → assembly → high-level; C is
+  p44: Coming up next: Lecture 1-2 | This week's to-do
+  p45: References & further reading | • Deitel, P. & Deitel, H. M. (2016). C How to Program, 8th ed. Pearson International. [Mo
+  p46: Questions? | Post on the Moodle forum anytime
+  p47: 
+======================================================================
+Lec01-2_COverview_COMP1038_2026-27.txt pages: 30
+  p01: Programming and Algorithms | Lecture 1-2: C Overview & Programming Examples
+  p02: When a number got too big… | 2014: a music video breaks a                          1996: a €-billion rocket
+  p03: Warm-up: what do you remember from 1-1? | Which phase finds a missing semicolon?
+  p04: Today you will be able to… | Name the main programming paradigms and abstractions
+  p05: Many ways to structure a program | Procedural                  Object-oriented                 Functional               
+  p06: What is a type? | A number
+  p07: Variables: labelled boxes for values | Can the value change?
+  p08: Four ways to control instructions | Sequencing                               Selection             Iteration            
+  p09: Dealing with the outside world | Input & output                                          Validation                     
+  p10: Organising source code | Where can a function come from?
+  p11: Every variable has 4 things | Memory is like a street of houses
+  p12: Naming variables: valid or not? | age                                 2nd             my score      The rules
+  p13: C's basic types | printf("%zu\n", sizeof(int));                                   // prints 4 on csubuntu
+  p14: Maths in C: mostly what you expect… | +                         -                           *      /                  % 
+  p15: Comparing values | >                               <                       >=            Truth in C
+  p16: Who goes first? Operator precedence | predict!
+  p17: Sequence, selection, repetition: a first look | Selection                                              Repetition
+  p18: Functions, blocks and scope | A function is like a machine                                                   blocks & sc
+  p19: Part C | Let's code!
+  p20: Example 1: define and print variables | vars.c                                                       Format specifiers
+  p21: Example 2: input with scanf | add.c     (Deitel Fig. 2.5)
+  p22: Example 3: compute 2¹⁶ | vote first!                                                      The maths library <math.h>
+  p23: Example 4: the hypotenuse | hyp.c
+  p24: Example 5: is it a right-angled triangle? | the key idea
+  p25: Example 6: how strong is the typhoon? | typhoon.c
+  p26: Key takeaways | C is procedural: programs are                   A variable has a name, type, value and
+  p27: Exit ticket for today | Before Week 2
+  p28: References & further reading | • Deitel, P. & Deitel, H. M. (2016). C How to Program, 8th ed. Pearson International. [Mo
+  p29: Questions? | Post on the Moodle forum anytime
+  p30: 
+======================================================================
+Lec03-1_arrays.txt pages: 30
+  p01: Week 3 - Lecture 1 | Arrays
+  p02: Overview | • One-dimensional array
+  p03: Memory Layout | Each cell = 1 byte
+  p04: Array Memory Layout | An array is a continuous block of memory to
+  p05: Declaring an Array | • data_type array_name[number_of_elements];
+  p06: Array Initialisation | • int arr[4] = {10, 20, 30, 40};
+  p07: Assigning Values | • int arr[4] = {0};         The values of arr[0], arr[1], arr[2] and
+  p08: char and int in C | 8 / 29
+  p09: char Type | • A character in the ASCII set is represented by an
+  p10: Array Out of Bound | #include<stdio.h>
+  p11: Array Out of Bound | #include<stdio.h>
+  p12: Overview | • One-dimensional array
+  p13: Two-Dimensional Array | • Stored as “flat” continuous
+  p14: arr | 0     1            2        3
+  p15: 15 / 29
+  p16: Two-Dimensional Array | • data_type array_name
+  p17: 2D Array Initialisation | • int arr[3][3] = {{10, 20, 30},{40, 50, 60},{70, 80,
+  p18: Overview | • One-dimensional array
+  p19: Array: Char to String | A string such as "hello" is really an array of individual characters
+  p20: String                                               ASCII code for ‘\0’ is 0 | ASCII code for 0 is 48!!
+  p21: Writing Strings: examples | char str[10];
+  p22: printf and '\0' | • printf prints until null character.
+  p23: Read Strings | • scanf() reads characters until it encounters a
+  p24: Read Strings (2) | #include <stdio.h>
+  p25: Read Strings(3) | fgets() function reads a line of string, puts()
+  p26: getchar() function | • … and we are back on input buffer again!!!
+  p27: getchar vs. scanf | • scanf is a formatted
+  p28: Example: calculate average | #include <stdio.h>
+  p29: Summary | • One-dimensional array
+  p30: 
+======================================================================
+Lec03-2_operators.txt pages: 33
+  p01: Week 3 - Lecture 2 | Operators
+  p02: Overview | • Operators
+  p03: Operator Precedence | • 7 + 5 * 3 – 1 = 21     * has higher precedence
+  p04: Operator Associativity | • Suggestion: ALWAYS use brackets and simplify
+  p05: Assignment and Arithmetic Operators | Watch out for types e.g.,
+  p06: Increment and Decrement Operators | • int a = 4;
+  p07: Increment and Decrement Operators | • int a = 4;
+  p08: Relational Operators | >, >=, <, <=, !=, ==
+  p09: Not Operator | • Every non-zero
+  p10: Avoid Implicit Statements | Try your best to avoid implicit statements.
+  p11: Compound Operators | • exp1 op= exp2
+  p12: Logical && Operators | • && is left associative, returns 1 if all operands
+  p13: Logical && Operators (2) | • a
+  p14: Logical II Operators | • || returns 1 if at least one of operands is
+  p15: Logical II Operators (2) | • a
+  p16: Suggestions: Sequence Statements | • Put only one statement per line
+  p17: Recommended coding style | blank lines, spaces and indentation
+  p18: Comma Operator | • Comma (,) is left associative
+  p19: Suggestions: Compound Statements | • Lists of statements enclosed in braces are
+  p20: Suggestions: Compound | Statements (cont.)
+  p21: Suggestion: Limit the Complexity | 21 / 32
+  p22: Overview | • Operators
+  p23: Meaningful Names | • Precise and consistent
+  p24: Examples - Commenting | 24 / 32
+  p25: Overview | • Operators
+  p26: Encapsulation and Information Hiding | • Grouping related elements into:
+  p27: Example | • a
+  p28: Code Refactoring | #include<stdio.h>
+  p29: Code Refactoring (2) | Function Declaration
+  p30: Nested If Statements | Do not use nested if statements when only if
+  p31: Style Guides | • NASA
+  p32: Summary | • Operators
+  p33: 
+======================================================================
+Lec03-3_simple_algorithms.txt pages: 43
+  p01: Week 3 - Lecture 3 | Simple Algorithms
+  p02: Overview | • Sorting Algorithms
+  p03: Example: Module Mark | • There are 3 students in the year. Each of
+  p04: Example: Module Mark | • There are 3 students in the year. Each of
+  p05: marks                 marks[s][m] | 0
+  p06: marks                marks[s][m] | 0
+  p07: Example: 2D shapes | • Create a program that holds an 80 x 25 array
+  p08: Overview | • Sorting Algorithms
+  p09: Selection Sort | • Repeatedly find the
+  p10: Selection Sort (2)                                      Outer Loop | for(i = 0; i < n - 1; i++)
+  p11: 0    1   2   3     4     5      6       7   8 | 29 72 98 13 87 66 52 51 36
+  p12: 0       1   2   3   4    5     6    7     8 | 29 72 98 13 87 66 52 51 36
+  p13: 0       1   2   3   4    5     6    7    8 | 29 72 98 13 87 66 52 51 36
+  p14: 0   1   2   3       4    5     6    7    8 | 29 72 98 13 87 66 52 51 36
+  p15: 0   1   2   3      4    5     6    7    8 | 29 72 98 13 87 66 52 51 36
+  p16: 0   1   2   3      4    5      6    7     8 | 29 72 98 13 87 66 52 51 36
+  p17: 0   1   2   3      4    5     6    7    8 | 29 72 98 13 87 66 52 51 36
+  p18: 0   1   2   3      4    5     6    7       8 | 29 72 98 13 87 66 52 51 36
+  p19: 0   1   2   3      4    5     6    7    8 | 29 72 98 13 87 66 52 51 36
+  p20: 0    1     2   3      4    5      6    7     8 | 29 72 98 13 87 66 52 51 36
+  p21: 0       1   2   3     4     5      6       7   8 | 13 72 98 29 87 66 52 51 36
+  p22: Bubble Sort | Bubble sort or the sinking sort: the smaller values gradually
+  p23: Bubble Sort (2) | swap
+  p24: Animation of Bubble Sort | https://www.cc.gatech.edu/~bleahy/cs1311/cs
+  p25: Overview | • Sorting Algorithms
+  p26: Linear Search | A sequential search, every item is checked until
+  p27: Binary Search | • The linear searching method works well for small or
+  p28: Binary Search (2) | • An array of 1,048,576 (220) elements takes a maximum of
+  p29: Binary Search | Source: https://www.geeksforgeeks.org/binary-search/
+  p30: Source: https://www.geeksforgeeks.org/binary-search/ | 30 / 42
+  p31: Animation of Binary Search: | https://www.cc.gatech.edu/~bleahy/cs1311/cs
+  p32: Binary Search: code sample | #include <stdio.h>                          while (first <= last) {
+  p33: #include <stdio.h> | int main(void)
+  p34: while (first <= last) { | if (array[middle] < search)
+  p35: Binary Search: new solution, what do you think? | if (index == -1)
+  p36: Overview | • Sorting Algorithms
+  p37: Type Casting | • Convert the type of an expression to another
+  p38: Explicit Type Conversions | • Implicit type conversion
+  p39: Initialisation | 39 / 42
+  p40: Overview | • Sorting Algorithms
+  p41: 2D Array and Array of Pointers | • Array of pointers can be helpful in handling
+  p42: Summary | • Sorting Algorithms
+  p43: 
+======================================================================
+Lec04-1_Pointers.txt pages: 40
+  p01: 5000    10 | COMP1038 · PROGRAMMING AND ALGORITHMS
+  p02: WARM-UP | The house and its address
+  p03: WARM-UP | Puzzle: what does this print?
+  p04: ROADMAP | Today: from addresses to pointers
+  p05: 1 · MEMORY AND ADDRESSES | Memory is a long row of numbered lockers
+  p06: 1 · MEMORY AND ADDRESSES | One int takes four lockers
+  p07: 1 · MEMORY AND ADDRESSES | Every variable: name, value, address
+  p08: 2 · WHAT A POINTER IS | A pointer is a variable that stores an address
+  p09: 2 · WHAT A POINTER IS | Declaring a pointer
+  p10: 2 · WHAT A POINTER IS | Initialising a pointer
+  p11: 2 · WHAT A POINTER IS | Picture it: px holds the address of x
+  p12: 2 · WHAT A POINTER IS | See it run: a simple pointer
+  p13: 3 · THE TWO OPERATORS | Two routes to the same value
+  p14: 3 · THE TWO OPERATORS | Two operators run everything
+  p15: 3 · THE TWO OPERATORS | Quick check: fill in the blanks
+  p16: 3 · THE TWO OPERATORS | Quick check: answers
+  p17: 3 · THE TWO OPERATORS | Dereferencing: read through a pointer
+  p18: 3 · THE TWO OPERATORS | Dereferencing: write through a pointer
+  p19: 3 · THE TWO OPERATORS | A pointer can point somewhere else
+  p20: AVOID THE CRASH | Four classic pointer mistakes
+  p21: REAL-WORLD STORY | Why this matters: Heartbleed (2014)
+  p22: AVOID THE CRASH | The sneaky one: spacing can break your code
+  p23: PRACTICE TIME | Seven questions. No compiler.
+  p24: YOUR TURN · PREDICT, VOTE, REVEAL | Q1: What is the output?
+  p25: YOUR TURN · PREDICT, VOTE, REVEAL | Q1: Answer
+  p26: YOUR TURN · PREDICT, VOTE, REVEAL | Q2: What is the output?
+  p27: YOUR TURN · PREDICT, VOTE, REVEAL | Q2: Answer
+  p28: YOUR TURN · PREDICT, VOTE, REVEAL | Q3: What is the output?
+  p29: YOUR TURN · PREDICT, VOTE, REVEAL | Q3: Answer
+  p30: YOUR TURN · PREDICT, VOTE, REVEAL | Q4: What is the output?
+  p31: YOUR TURN · PREDICT, VOTE, REVEAL | Q4: Answer
+  p32: YOUR TURN · PREDICT, VOTE, REVEAL | Q5: What is the output?
+  p33: YOUR TURN · PREDICT, VOTE, REVEAL | Q5: Answer
+  p34: YOUR TURN · PREDICT, VOTE, REVEAL | Q6: What is the output?
+  p35: YOUR TURN · PREDICT, VOTE, REVEAL | Q6: Answer
+  p36: YOUR TURN · PREDICT, VOTE, REVEAL | Q7: What is the output?
+  p37: YOUR TURN · PREDICT, VOTE, REVEAL | Q7: Answer
+  p38: WRAP-UP | Recap: five things to remember
+  p39: THINK ABOUT IT | How could a function change a variable that
+  p40: 
+======================================================================
+Lec04-2_Pointers.txt pages: 40
+  p01: arr | 5000   10
+  p02: WARM-UP | Last time in 60 seconds
+  p03: WARM-UP | Puzzle: is this even legal C?
+  p04: ROADMAP | Today: three ways pointers touch your data
+  p05: CONST POINTERS | Why const? A function that only needs to look
+  p06: CONST POINTERS | One rule: where const sits around the star
+  p07: CONST POINTERS | Pointer to const: it can move, but not write
+  p08: CONST POINTERS | See the errors: what the compiler says
+  p09: CONST POINTERS | const pointer: it can write, but not move
+  p10: CONST POINTERS | const pointer to const: the strictest
+  p11: CONST POINTERS | Four combinations, one grid
+  p12: CONST POINTERS | Which lines compile?
+  p13: CONST POINTERS | Which lines compile? Answers
+  p14: ARRAYS AND POINTERS | An array is a row of identical houses
+  p15: ARRAYS AND POINTERS | ptr + 1 means one element, not one byte
+  p16: ARRAYS AND POINTERS | See it run: walking an array with ptr++
+  p17: ARRAYS AND POINTERS | arr[i] is just a shorthand for *(arr + i)
+  p18: ARRAYS AND POINTERS | How many lines print the same address?
+  p19: ARRAYS AND POINTERS | Same address? Answers
+  p20: ARRAYS AND POINTERS | An array name is not quite a pointer variable
+  p21: STRINGS | A string is a char array that ends with \0
+  p22: STRINGS | A pointer to a string literal
+  p23: STRINGS | Literal or array? One crashes
+  p24: STRINGS | Build your own strlen
+  p25: STRINGS | The string library, and what to watch out for
+  p26: REAL-WORLD STORY | Why size matters: the 1988 Morris worm
+  p27: PRACTICE TIME | Five more questions. No compiler.
+  p28: YOUR TURN · PREDICT, VOTE, REVEAL | Q8: What is the output?
+  p29: YOUR TURN · PREDICT, VOTE, REVEAL | Q8: Answer
+  p30: YOUR TURN · PREDICT, VOTE, REVEAL | Q9: What is the output?
+  p31: YOUR TURN · PREDICT, VOTE, REVEAL | Q9: Answer
+  p32: YOUR TURN · PREDICT, VOTE, REVEAL | Q10: What is the output?
+  p33: YOUR TURN · PREDICT, VOTE, REVEAL | Q10: Answer
+  p34: YOUR TURN · PREDICT, VOTE, REVEAL | Q11: What is the output?
+  p35: YOUR TURN · PREDICT, VOTE, REVEAL | Q11: Answer
+  p36: YOUR TURN · PREDICT, VOTE, REVEAL | Q12: What is the output?
+  p37: YOUR TURN · PREDICT, VOTE, REVEAL | Q12: Answer
+  p38: WRAP-UP | Recap: five things to remember
+  p39: THINK ABOUT IT | How would you store a whole list of names? An
+  p40: 
+======================================================================
+Lec04-3_Pointers.txt pages: 37
+  p01: Hearts | COMP1038 · PROGRAMMING AND ALGORITHMS
+  p02: WARM-UP | Last time in 60 seconds
+  p03: WARM-UP | Puzzle: which one wastes memory?
+  p04: ROADMAP | Today: lists of strings and steps
+  p05: ARRAYS OF POINTERS | The problem: a 2D array reserves the worst case
+  p06: ARRAYS OF POINTERS | The fix: an array of pointers
+  p07: ARRAYS OF POINTERS | Reading the declaration
+  p08: ARRAYS OF POINTERS | See it run: walking an array of strings
+  p09: ARRAYS OF POINTERS | An array of pointers to ints
+  p10: ARRAYS OF POINTERS | Two ways to store four words
+  p11: ARRAYS OF POINTERS | Sorting is cheap: swap pointers, not strings
+  p12: POINTER ARITHMETIC | Pointer arithmetic: the step depends on the type
+  p13: POINTER ARITHMETIC | See it run: three pointers, three step sizes
+  p14: POINTER ARITHMETIC | Subtracting pointers
+  p15: POINTER ARITHMETIC | Subtracting pointers: answer
+  p16: POINTER ARITHMETIC | Comparing pointers
+  p17: POINTER ARITHMETIC | The idiom: loop until p reaches the end
+  p18: AVOID THE CRASH | Four pointer arithmetic traps
+  p19: PULLING IT TOGETHER | Week 4 on one page
+  p20: PRACTICE TIME | Seven questions. Two animated traces.
+  p21: YOUR TURN · PREDICT, VOTE, REVEAL | Q13: What is the output?
+  p22: YOUR TURN · PREDICT, VOTE, REVEAL | Q13: Answer
+  p23: YOUR TURN · PREDICT, VOTE, REVEAL | Q14: What is the output?
+  p24: YOUR TURN · PREDICT, VOTE, REVEAL | Q14: Answer
+  p25: YOUR TURN · PREDICT, VOTE, REVEAL | Q15: What is the output?
+  p26: YOUR TURN · PREDICT, VOTE, REVEAL | Q15: Answer
+  p27: YOUR TURN · PREDICT, VOTE, REVEAL | Q16: What is the output?
+  p28: YOUR TURN · PREDICT, VOTE, REVEAL | Q16: Answer
+  p29: YOUR TURN · PREDICT, VOTE, REVEAL | Q17: What is the output?
+  p30: YOUR TURN · PREDICT, VOTE, REVEAL | Q17: Answer
+  p31: YOUR TURN · PREDICT, VOTE, REVEAL | Q18: What is the output?
+  p32: YOUR TURN · STEP THROUGH THE TRACE | Q18: Answer
+  p33: YOUR TURN · PREDICT, VOTE, REVEAL | Q19: What is the output?
+  p34: YOUR TURN · STEP THROUGH THE TRACE | Q19: Answer
+  p35: WRAP-UP | Recap: five things to remember
+  p36: THINK ABOUT IT | You can now point at any variable. How could a
+  p37: 
+======================================================================
+Lec05-1_2_Functions_student_version.txt pages: 55
+  p01: INPUT | x = 3
+  p02: LEARNING OUTCOMES | By the end of today you can…
+  p03: RECAP · LECTURE 4 | Last time: pointers
+  p04: WARM-UP | A function is a machine
+  p05: WARM-UP | Puzzle: what does this print?
+  p06: ROADMAP | Part 1 today: from using functions to writing them
+  p07: 1 · WHAT A FUNCTION IS | You already use functions
+  p08: 1 · WHAT A FUNCTION IS | A function: one named job
+  p09: 1 · WHAT A FUNCTION IS | Why bother with functions?
+  p10: 1 · WHAT A FUNCTION IS | Anatomy of a function
+  p11: 2 · DECLARE, DEFINE, CALL | Three steps: declare, define, call
+  p12: 2 · DECLARE, DEFINE, CALL | Declaration: the function's "menu entry"
+  p13: 2 · DECLARE, DEFINE, CALL | Definition: the function's body
+  p14: 2 · DECLARE, DEFINE, CALL | return: stop and hand back a value
+  p15: 2 · DECLARE, DEFINE, CALL | Parameters vs arguments
+  p16: WORKED EXAMPLE 1 | No inputs, no result: void
+  p17: WORKED EXAMPLE 2 | Inputs and a result
+  p18: CHECK YOUR UNDERSTANDING | Which call is wrong?
+  p19: WORKED PROBLEM · I DO | I do: write max3, the largest of three
+  p20: WORKED PROBLEM · WE DO | We do: finish min3
+  p21: WORKED PROBLEM · YOU DO | You do: is_even
+  p22: AVOID THE CRASH | Four classic function mistakes
+  p23: YOUR TURN · PREDICT, VOTE, REVEAL | Practice 1: what is the output?
+  p24: 3 · THE CALL STACK | Calls stack up like trays
+  p25: 3 · THE CALL STACK | Follow the stack: main calls b, b calls c
+  p26: 3 · THE CALL STACK | Stack overflow: when the trays run out
+  p27: YOUR TURN · PREDICT, VOTE, REVEAL | Practice 2: what is the output?
+  p28: WRAP-UP · PART 1 | Part 1: five things to remember
+  p29: THINK ABOUT IT | BREAK                                                  Can a function change
+  p30: RECAP · PART 1 | Quick recall before Part 2
+  p31: WARM-UP · PART 2 | Puzzle: does swap swap?
+  p32: ROADMAP | Part 2 today: how data gets into a function
+  p33: 1 · PASS BY VALUE | Photocopy or original?
+  p34: 1 · PASS BY VALUE | Pass by value: each parameter is a copy
+  p35: 1 · PASS BY VALUE | Swap by value: the caller
+  p36: 1 · PASS BY VALUE | Swap by value: the function
+  p37: 1 · PASS BY VALUE | What happens in memory
+  p38: 2 · PASS BY ADDRESS | To change the original, hand over its address
+  p39: 2 · PASS BY ADDRESS | Fix it: the caller sends addresses
+  p40: 2 · PASS BY ADDRESS | Fix it: the function reaches through *
+  p41: 2 · PASS BY ADDRESS | What happens in memory
+  p42: 2 · PASS BY ADDRESS | Value vs address: same job, different result
+  p43: 2 · PASS BY ADDRESS | Which one should I use?
+  p44: WORKED PROBLEM · I DO | I do: minmax, two results from one function
+  p45: WORKED PROBLEM · WE DO | We do: finish order
+  p46: WORKED PROBLEM · YOU DO | You do: double_it
+  p47: 2 · PASS BY ADDRESS | Now you know why scanf needs &
+  p48: AVOID THE CRASH | Four classic pass-by-address mistakes
+  p49: PRACTICE TIME | Three questions. No compiler.
+  p50: YOUR TURN · PREDICT, VOTE, REVEAL | Practice 1: what is the output?
+  p51: YOUR TURN · PREDICT, VOTE, REVEAL | Practice 2: what is the output?
+  p52: YOUR TURN · PREDICT, VOTE, REVEAL | Practice 3: what is the output?
+  p53: WRAP-UP · PART 2 | Part 2: five things to remember
+  p54: WHAT NEXT | Before the next lecture
+  p55: 
+======================================================================
+Lec05-3_Scope_Recursion_student_version.txt pages: 33
+  p01: THE CALL STACK | fact(1)
+  p02: LEARNING OUTCOMES | By the end of today you can…
+  p03: RECAP · LECTURES 5-1 AND 5-2 | Last time: functions and data
+  p04: WARM-UP | Puzzle: what does this print?
+  p05: ROADMAP | Today: four ideas, then practice
+  p06: 1 · HEADER FILES | A header is a menu, a .c file is the kitchen
+  p07: 1 · HEADER FILES | Three files, one program
+  p08: 1 · HEADER FILES | The header: declarations plus an include guard
+  p09: 1 · HEADER FILES | Header + source + main: run it
+  p10: 1 · HEADER FILES | Why the include guard matters
+  p11: 2 · RECURSION | Recursion: Russian dolls
+  p12: 2 · RECURSION | Example: factorial
+  p13: 2 · RECURSION | Trace fact(4): down, then back up
+  p14: 2 · RECURSION | Same answer, two styles
+  p15: CHECK YOUR UNDERSTANDING | What if we forget the base case?
+  p16: 2 · RECURSION | Recursion or iteration?
+  p17: WORKED PROBLEM · I DO | I do: power(b, n), b to the power n
+  p18: WORKED PROBLEM · WE DO | We do: finish count_digits
+  p19: WORKED PROBLEM · YOU DO | You do: sum_digits
+  p20: 3 · SCOPE AND STORAGE | Scope: who can see this variable?
+  p21: 3 · SCOPE AND STORAGE | Local and global variables in code
+  p22: 3 · SCOPE AND STORAGE | Why globals are risky
+  p23: 3 · SCOPE AND STORAGE | Storage classes: how long does a variable live?
+  p24: 3 · SCOPE AND STORAGE | static: a local variable with a memory
+  p25: 3 · SCOPE AND STORAGE | Local, global, static: side by side
+  p26: 4 · ARRAYS AS ARGUMENTS | An array argument is an address
+  p27: 4 · ARRAYS AS ARGUMENTS | const: promise not to change it
+  p28: PRACTICE TIME | Two questions. No compiler.
+  p29: YOUR TURN · PREDICT, VOTE, REVEAL | Practice 1: what is the output?
+  p30: YOUR TURN · PREDICT, VOTE, REVEAL | Practice 2: what is the output?
+  p31: WRAP-UP | Five things to remember
+  p32: WHAT NEXT | Before the next lecture
+  p33: 

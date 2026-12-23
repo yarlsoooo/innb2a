@@ -1,0 +1,9 @@
+// StockFlow helper: SfMsb16
+// Extracts the most significant bit (bit 15) of a 16-bit bus.
+// Needed because an internal wire may not be sliced; a chip's IN pin may.
+CHIP SfMsb16 {
+    IN in[16];
+    OUT out;
+    PARTS:
+    And(a=in[15], b=true, out=out);
+}

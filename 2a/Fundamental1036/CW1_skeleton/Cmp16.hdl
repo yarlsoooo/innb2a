@@ -1,0 +1,10 @@
+CHIP Cmp16 {
+    IN a[16], b[16];
+    OUT less, eq;
+
+    PARTS:
+
+    ALU(x=b, y=a,zx=false,nx=false,zy=false,ny=true,f=true,no=true,zr=eq,ng=differenceNegative);
+    Xor(a=a[15], b=b[15],out=signsDiffer);
+    Mux(a=differenceNegative, b=a[15], sel=signsDiffer, out=less);
+}

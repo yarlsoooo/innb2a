@@ -1,0 +1,41 @@
+// StockFlow helper: SfPriEnc3
+// Priority encoder for the "lowest address" ID search.  At most one one-hot
+// term e<i> survives: e<i> is high only when match<i> is the lowest active
+// match bit.  The three output bits are then formed from the one-hot terms,
+// which is exact even when several records share the same itemID.
+CHIP SfPriEnc3 {
+    IN m0, m1, m2, m3, m4, m5, m6, m7;
+    OUT out[3];
+    PARTS:
+    // Prefix "nothing matched yet" signals.
+    Not(in=m0, out=n0);
+    Not(in=m1, out=n1);
+    Not(in=m2, out=n2);
+    Not(in=m3, out=n3);
+    Not(in=m4, out=n4);
+    Not(in=m5, out=n5);
+    Not(in=m6, out=n6);
+    // One-hot selection of the lowest matching address (address 0 needs no bit).
+    And(a=m1, b=n0, out=e1);
+    And(a=n0, b=n1, out=p2);
+    And(a=m2, b=p2, out=e2);
+    And(a=p2, b=n2, out=p3);
+    And(a=m3, b=p3, out=e3);
+    And(a=p3, b=n3, out=p4);
+    And(a=m4, b=p4, out=e4);
+    And(a=p4, b=n4, out=p5);
+    And(a=m5, b=p5, out=e5);
+    And(a=p5, b=n5, out=p6);
+    And(a=m6, b=p6, out=e6);
+    And(a=p6, b=n6, out=p7);
+    And(a=m7, b=p7, out=e7);
+    // Binary encode of the one-hot address (e0 contributes no bits).
+    Or(a=e1, b=e3, out=lowBits13);
+    Or(a=e5, b=e7, out=lowBits57);
+    Or(a=lowBits13, b=lowBits57, out=out[0]);
+    Or(a=e2, b=e3, out=midBits23);
+    Or(a=e6, b=e7, out=midBits67);
+    Or(a=midBits23, b=midBits67, out=out[1]);
+    Or(a=e4, b=e5, out=highBits45);
+    Or(a=highBits45, b=midBits67, out=out[2]);
+}

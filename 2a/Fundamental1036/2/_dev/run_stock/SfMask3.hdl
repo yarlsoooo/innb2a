@@ -1,0 +1,10 @@
+// StockFlow helper: SfMask3
+// out = in when m = 1, otherwise out = 0 (3-bit version, for outAddress).
+CHIP SfMask3 {
+    IN in[3], m;
+    OUT out[3];
+    PARTS:
+    And(a=in[0], b=m, out=out[0]);
+    And(a=in[1], b=m, out=out[1]);
+    And(a=in[2], b=m, out=out[2]);
+}

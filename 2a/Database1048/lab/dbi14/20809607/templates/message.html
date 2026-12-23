@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Message{% endblock %}
+
+{% block content %}
+    {%if name%}
+        <h1>Message</h1>
+        <p>{{ name }}</p>
+        <p>{{ email }}</p>
+        <p>{{ message }}</p>
+
+    {%else%}
+        <h1>Message</h1>    
+        <form action="/message/" method="POST">
+            <label for="input" >Name:</label>
+            <input type="text" placeholder="Input Name" name="username">
+            <label for="input" >Email:</label>
+            <input type="text" placeholder="Input Email" name="email">
+            <label for="input" >Message:</label>
+            <input type="text" placeholder="Input Message" name="message">
+            <input type="submit" value="submit">
+
+        </form>
+    {%endif%}    
+{% endblock %}

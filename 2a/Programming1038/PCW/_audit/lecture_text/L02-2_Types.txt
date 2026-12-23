@@ -1,0 +1,669 @@
+Data Types, Variables and Operators
+
+
+Data Types, Variables and
+Operators
+Lecture 2-2
+
+
+
+Nazia Anwar
+COMP1038 Programming and Algorithms | Autumn 2026
+
+
+                                                    1 / 41
+Learning objectives
+By the end of this lecture you will be able to:
+
+        Declare and initialise variables
+   1
+        choose a suitable data type and spot overflow
+
+        Format output with printf
+   2
+        escape sequences, specifiers and precision
+
+        Choose a path in code
+   3
+        if / else if, the ?: operator and switch
+
+        Evaluate expressions correctly
+   4
+        arithmetic, ++ / -- and operator precedence
+
+                                                        2 / 41
+Where we are
+
+ 1   Variables and data types
+
+ 2   printf()
+
+ 3   Selection statements
+
+ 4   Arithmetic operators
+
+ 5   Operator precedence
+
+                                3 / 41
+Declaring a variable
+
+ data_type     name_of_variable;
+
+ examples
+                          data_type
+int a;
+float b;                  What kind of value it holds
+int c, d, e;
+                          name
+                          How you refer to it
+
+
+                                                        4 / 41
+Naming rules
+
+Valid                       Invalid                      Why invalid
+
+total_score                 2nd_place                    starts with a digit
+
+_temp                       my-var                       hyphen is not allowed
+
+Var2                        int                          keyword is reserved
+
+var / Var                   my var                       no spaces
+
+
+ Start with a letter or _ . Then letters, digits or _ . Case matters.
+
+                                                                                 5 / 41
+Reserved keywords
+
+   auto           break           case            char           const        continue   default      do
+
+
+
+  double           else           enum           extern          float            for     goto        if
+
+
+
+    int            long        register          return          short          signed    sizeof    static
+
+
+
+  struct         switch         typedef          union         unsigned          void    volatile   while
+
+
+Tip: your editor colours keywords. If a variable name changes colour, it is reserved.
+                                                                                                    6 / 41
+Style: one idea per line
+ avoid                               prefer
+
+int x, y, z;       // unrelated      int x;   // width
+int year, month, day;                int y;   // height
+
+                                     int year;
+                                     int month;
+                                     int day;
+
+
+
+ Avoid                               Prefer
+ Cramming unrelated variables onto   One per line, with a short comment,
+ one line.                           grouped by meaning.
+
+                                                                     7 / 41
+Memory layout
+Address          Content
+                            int a = 10;
+          5000         10
+
+          5001         0
+                            What happens
+          5002         0
+                            • The compiler reserves 4 bytes
+                            • Each byte has its own address
+          5003         0
+                            • The value 10 is stored there
+          5004        ...
+
+
+                                                              8 / 41
+Name, value and address
+                                  output
+int ID = 2017233;
+                                  Value:   2017233
+                                  Address: 0060FF2C
+
+
+Expression   Meaning
+
+ID           the value: 2017233
+                                  Remember
+&ID          the address of ID
+                                  Change the value, and the address
+                                  stays the same.
+
+
+                                                              9 / 41
+Assigning values
+Declare, then assign              Declare and initialise
+
+ int a;                            int a = 100;
+ a = 100;
+
+
+
+Several at once                   Using earlier values
+ int a = 100, b = 200, c = 300;    int a = 100, b = a + 100, c = b + 100;
+
+
+
+
+                                                                    10 / 41
+Quiz: assignment order
+ two versions
+
+a = 100, b = a + 100, c = b + 100;                   First sum
+// sum of a + b + c ?
+                                                     100 + 200 + 300 = 600
+a = 0; b = 0; c = 0;
+c = b + 100, b = a + 100, a = 100;
+// sum of a + b + c ?
+                                                     Second sum
+                                                     100 + 100 + 100 = 300
+
+
+
+ Why? The comma operator runs left to right, so the order of statements matters.
+
+                                                                             11 / 41
+Data types and their sizes
+
+Type         Size        Holds                         Typical range
+
+char         1 byte      a character or tiny integer   -128 to 127
+
+short        2 bytes     small integer                 -32768 to 32767
+
+int          4 bytes     whole number                  about ±2.1 billion
+
+float        4 bytes     decimal (≈7 digits)           ±3.4e38
+
+double       8 bytes     decimal (≈15 digits)          ±1.7e308
+
+Check on your machine: printf("%zu", sizeof(int));
+                                                                            12 / 41
+Overflow: values wrap around
+ overflow.c
+
+ unsigned char a = 250;                                  Why it matters
+ for (i = 0; i < 8; i++)
+                                                         A ticket counter stored in a byte
+     a = a + 1;
+                                                         stops working after 255.
+
+
+
+Value of a after each step:
+
+ 250          251     252      253       254       255          0           1          2
+
+255 + 1 wraps to 0. Always check the range of your type.
+
+                                                                                    13 / 41
+limits.h: the limits of each type
+
+ Macro                                   Value         Meaning
+
+ CHAR_BIT                                8             bits in a byte
+
+ UCHAR_MAX                               255           largest unsigned char
+
+ SHRT_MAX                                32767         largest short
+
+ INT_MIN                                 -2147483648   smallest int
+
+ INT_MAX                                 2147483647    largest int
+
+ UINT_MAX                                4294967295    largest unsigned int
+Source: C standard library, <limits.h>
+
+                                                                               14 / 41
+Where we are
+
+ 1   Variables and data types
+
+ 2   printf()
+
+ 3   Selection statements
+
+ 4   Arithmetic operators
+
+ 5   Operator precedence
+
+                                15 / 41
+printf: escape sequences
+
+Sequence   Action
+\a         Make an audible beep
+\b         Delete the last character (backspace)
+\n         Move to the start of the next line
+\r         Move to the start of the current line
+\t         Move to the next tab stop
+\\         Display a single backslash
+\"         Display a double quote
+                                                   16 / 41
+printf: conversion specifiers
+Specifier    Displays
+%c           a single character
+%d   %i      signed integer
+%u           unsigned integer
+%f           decimal number (6 places by default)
+%e           scientific notation, e.g. 1.2e+03
+%s           a string of characters
+%p           a memory address
+%x           hexadecimal
+%%           the % character
+
+
+                                                    17 / 41
+printf: precision and width
+                                           output
+float a = 1.2365;
+printf("%f\n", a);                         1.236500
+printf("%.2f\n", a);
+                                           1.24
+
+
+Format             Output for 1.23456789
+%.4f               1.2346
+%.0f               1
+%11.4f                 1.2346 (width 11)
+
+
+                                                      18 / 41
+Where we are
+
+ 1   Variables and data types
+
+ 2   printf()
+
+ 3   Selection statements
+
+ 4   Arithmetic operators
+
+ 5   Operator precedence
+
+                                19 / 41
+Three ways to choose in C
+
+  1   if / else           2   ?:                  3   switch
+
+ Test conditions in      Choose a value in one   Match one exact value
+ order                   line
+
+
+ if (...) ... else ...   x = c ? a : b;          switch (v) { case 1: ... }
+
+
+
+
+                                                                    20 / 41
+if, else if, else
+ syntax               example
+
+ if (exp1)            a = 2;
+      statement1;     if (a > 3)
+ else if (exp2)           printf("more than 3\n");
+      statement2;     else if (a > 2)
+                          printf("more than 2\n");
+ else
+                      else
+      statement3;         printf("equals 2\n");
+
+
+ output when a = 2
+
+ equals 2            Trace: 2 > 3 is false, 2 > 2 is false, so the else
+                     branch runs.
+
+
+                                                              21 / 41
+Conditions: true or false
+
+Operator   Meaning            Example
+                                        0 is false
+==         equal to           x == y
+                                        Any non-zero value is true.
+!=         not equal to       x != y
+
+>          greater than       x>y
+
+<          less than          x<y
+                                        Careful!
+                                        = assigns, == compares.
+>=         greater or equal   x >= y
+
+<=         less or equal      x <= y
+
+                                                             22 / 41
+Example: typhoon classifier (version 1)
+ typhoon.c (extract)
+                                                Wind (km/h)        Class
+scanf("%d", &wind);
+                                                <0                 Invalid
+if (wind < 0) {
+    printf("Impossible\n"); exit(1);
+}                                               < 63               Depression
+if (wind < 63) {
+    printf("Tropical Depression\n"); exit(0);
+                                                < 119              Storm
+}
+if (wind < 119) {
+    printf("Tropical Storm\n"); exit(0);        < 241              Typhoon
+}
+if (wind < 241) {                               ≥ 241              Super
+    printf("Typhoon\n"); exit(0);
+}
+printf("Super Typhoon\n");                      exit(1) = error, exit(0) = OK
+
+
+                                                                                23 / 41
+Typhoon classifier (version 2): else if
+ typhoon2.c
+
+if (wind < 0)                            Why better?
+    printf("Impossible wind speed\n");
+else if (wind < 63)                      Each condition is tested only
+    printf("Tropical Depression\n");     if the previous one failed.
+else if (wind < 119)
+    printf("Tropical Storm\n");
+else if (wind < 241)
+    printf("Typhoon\n");
+else
+                                         Tip
+    printf("Super Typhoon\n");
+                                         Put the checks in a sensible
+                                         order.
+
+
+
+                                                                 24 / 41
+The conditional operator ?:
+
+ condition ? value_if_true : value_if_false
+
+ example                                       same as
+
+int pass = (grade >= 60) ? 1 : 0;              if (grade >= 60) pass = 1;
+                                               else             pass = 0;
+
+
+
+
+ 1st operand                   2nd operand                   3rd operand
+ the condition                 value if true                 value if false
+
+                                                                              25 / 41
+Same task, two styles
+ if-else                                  conditional
+
+if (A > B)                                C = (A > B)
+     C = A - B;                                 ? A - B
+else                                            : B - A;
+     C = B - A;
+
+
+
+
+ Clarity matters: choose the form a reader understands fastest.
+
+
+                                                                  26 / 41
+switch-case
+ syntax
+
+switch (expression) {   case
+    case constant1:
+        statement(s);   one possible exact value
+        break;
+    case constant2:
+        statement(s);   break
+        break;
+    default:            leave the switch
+        statement(s);
+}
+                        default
+                        when nothing matches
+
+                                                   27 / 41
+switch example: grades
+ grades.c
+                                         grade      Output
+switch (grade) {
+    case 'A':
+                                         'A'        Excellent!
+        printf("Excellent!\n"); break;
+    case 'B':
+    case 'C':                            'B', 'C'   Well done
+        printf("Well done\n"); break;
+    case 'D':                            'D'        You passed
+        printf("You passed\n"); break;
+    case 'F':
+        printf("Try again\n"); break;    'F'        Try again
+    default:
+        printf("Invalid\n");             other      Invalid
+}
+
+
+
+                                                              28 / 41
+Where we are
+
+ 1   Variables and data types
+
+ 2   printf()
+
+ 3   Selection statements
+
+ 4   Arithmetic operators
+
+ 5   Operator precedence
+
+                                29 / 41
+Arithmetic operators
+int A = 10, B = 20;
+
+ Operator              Description                        Example
+
+ +                     add                                A + B = 30
+
+ -                     subtract                           A - B = -10
+
+ *                     multiply                           A * B = 200
+
+ /                     divide                             B/A=2
+
+ %                     remainder                          B%A=0
+Source: tutorialspoint.com/cprogramming/c_operators.htm
+
+                                                                        30 / 41
+Assignment operators
+
+Operator   Example     Same as     Result
+
++=         c += 7      c = c + 7   c = 10
+
+-=         d -= 4      d = d - 4   d=1
+
+*=         e *= 5      e = e * 5   e = 20
+
+/=         f /= 3      f = f / 3   f=2
+
+%=         g %= 9      g = g % 9   g=3
+
+
+                                            31 / 41
+Increment and decrement
+
+ Operator              Name                               Meaning
+
+ ++a                   pre-increment                      add 1, then use the new value
+
+ a++                   post-increment                     use the current value, then add 1
+
+ --b                   pre-decrement                      subtract 1, then use the new value
+
+ b--                   post-decrement                     use the current value, then subtract 1
+
+Source: tutorialspoint.com/cprogramming/c_operators.htm
+
+
+
+                                                                                                   32 / 41
+Pre vs post: see the difference
+ pre                                  post
+
+int a = 5;                            int a = 5;
+int b = ++a;                          int b = a++;
+
+
+
+
+ a = 6, b = 6                         a = 6, b = 5
+ a changed first, then b copied it.   b copied the old a, then a changed.
+
+
+
+
+                                                                      33 / 41
+Where we are
+
+ 1   Variables and data types
+
+ 2   printf()
+
+ 3   Selection statements
+
+ 4   Arithmetic operators
+
+ 5   Operator precedence
+
+                                34 / 41
+Operator precedence
+Level       Operators             Order
+1 (first)   ( ) [ ] a++ a--       left to right
+2           ! ++a --a unary + -   right to left
+3           * / %                 left to right
+4           + -                   left to right
+5           < <= > >=             left to right
+6           == !=                 left to right
+7           &&                    left to right
+8           ||                    left to right
+9           ?:                    right to left
+10 (last)   = += -= *= /= %=      right to left
+
+
+                                                  35 / 41
+Worked example: evaluating by steps
+
+y = 2 * 5 * 5 + 3 * 5 + 7;
+
+ 1   2 * 5 = 10
+                                Result
+ 2   10 * 5 = 50
+                                y = 72
+ 3   3 * 5 = 15
+
+ 4   50 + 15 = 65
+
+ 5   65 + 7 = 72
+
+                                         36 / 41
+Operator order: your turn
+
+int p = 20, q = 9, r = 1, x = 2, y = 3, w = 4;
+z = p * r % q + w / x - y;
+
+
+Order of evaluation:
+
+ 1            2             3              4             5         6
+     p*r          %q            w/x            +             -y         =
+
+
+
+ Result: z = 1. Try computing a*x*x + b*x + c before running it.
+
+                                                                       37 / 41
+Beware of side effects
+ side_effect.c
+
+a = 10; b = 20;                                Left true
+c = (a >= 10) && (++b >= 15);
+// a=10 b=21 c=1                               Right side runs: b becomes 21.
+
+a = 10; b = 20;
+c = (a > 10) && (++b >= 15);
+// a=10 b=20 c=0                               Left false
+                                               Right side skipped: b stays 20.
+
+
+
+ Rule: never hide important changes inside a condition.
+
+                                                                                 38 / 41
+math.h: watch the types
+ math.c
+
+#include <math.h>                       Rounding errors
+double d = pow(3, 2);      // 9.0
+double r = sqrt(25);      // 5.0        Decimals are stored
+                                        approximately, so == can fail.
+if (fabs(a - b) < 1e-9)
+    // treat as equal
+
+
+
+
+ Use fabs(a - b) < epsilon to compare doubles.
+
+
+                                                                    39 / 41
+Your turn: predict the output
+
+  1   printf("%d", 7 / 2 + 7 % 2);    // ?
+
+
+
+  2   int x = 5; int y = x++ + 2;    // x, y ?
+
+
+
+  3   unsigned char c = 255; c = c + 1;      // c ?
+
+
+
+  4   int r = 10 - 2 * 3 + 12 / 4;   // r ?
+
+
+                                                      40 / 41
+Recap: you can now
+
+     Declare and initialise variables
+ ✓
+     choose a suitable data type and spot overflow
+
+     Format output with printf
+ ✓
+     escape sequences, specifiers and precision
+
+     Choose a path in code
+ ✓
+     if / else if, the ?: operator and switch
+
+     Evaluate expressions correctly
+ ✓
+     arithmetic, ++ / -- and operator precedence
+
+                                                     41 / 41
+

@@ -1,0 +1,66 @@
+=== definition.md: 161386 chars, 3478 lines ===
+  H1:
+    - COMP1048 DBI · Definition（定义速查）
+    - L2 Introduction to Databases and Networking · 数据库与网络基础
+    - L3 Relational Model · 关系模型
+    - L4 Relational Algebra · 关系代数
+    - L5 Entity Relationship Modelling · ER 建模
+    - L6 Draw ER Diagram · 画 ER 图
+    - L7 SQL 1: Create and Drop · 建表与删表
+    - L8 SQL 2: Insert and Select · 插入与查询
+    - L9 SQL 3: Alias, Subqueries, Aggregate Functions, Grouping · 别名/子查询/聚合/分组
+    - L10 SQL 4: Join, Update, Delete, Transactions · 连接/更新/删除/事务
+  H2 count=14  H3 count=225
+  tail: '**正文不含 Web 内容**：HTML、样式表、浏览器脚本、Web 框架等术语一律不在本文件（Web 题只在 [[exam]] 附录里就地解释）。'
+  marker '占位符' x4
+
+=== point.md: 115460 chars, 2110 lines ===
+  H1:
+    - L2–L10 知识点与套路
+    - L2 Introduction to Databases and Networking · 数据库与网络导论
+    - L3 Relational Model · 关系模型
+    - L4 Relational Algebra · 关系代数
+    - L5 Entity Relationship Modelling · 实体-联系建模
+    - L6 Draw ER Diagram · 从英文描述画 ER 图
+    - L7 SQL 1: CREATE and DROP · 建表与删表（DDL）
+    - L8 SQL 2: INSERT and SELECT · 插入与查询
+    - L9 SQL 3: Alias, Subqueries, Aggregate Functions, Grouping · 别名、子查询、聚合与分组
+    - L10 SQL 4: Join, Update, Delete, Transactions · 连接、更新、删除与事务
+  H2 count=33  H3 count=9
+  tail: '4. 考前 30 分钟：只看**附录 B**；进考场前 5 分钟：只看各讲"扣分点"汇总。'
+
+=== exam.md: 138261 chars, 3370 lines ===
+  H1:
+    - COMP1048 DBI · Past Paper 精讲（exam.md）
+    - 2024-25 · Section B ［15 marks］
+    - 2024-25 · Section C ［20 marks］
+    - 2023-24 · Question TWO ［15 marks］
+    - 2023-24 · Question THREE ［20 marks］
+    - 2022 · Question TWO ［15 marks］
+    - 2022 · Question THREE ［20 marks］
+    - 附录 · 三卷 Q1（Web Programming，讲义外）
+  H2 count=33  H3 count=24
+  tail: '> 三卷 Q1 的 45 分全在这个表里：HTML（14）+ 概念（10）+ Flask（21）。**HTML 结构题**背骨架 + 逐条打勾；**Flask 题**背「取表单 → 校验 → 精确文本'
+  marker '占位符' x3
+
+definition.md markers: 【定义】=32 【术语】=172 【补充】=22 page-refs=266
+definition.md contains footer self-check: True
+
+point.md: 知识点=9 套路=11 格式=11 自测=10 解答=28
+point.md appendix headings:
+   * 附录 A · 课件缺口汇总
+   * 附录 B · 考前 30 分钟速览
+   * 附录 C · 与 [[definition]] 的对照
+
+exam.md: 得分点=43 常见错误答案=39 SQLite验证行=22 来源行=39 Mermaid=3
+exam.md paper sections:
+   # COMP1048 DBI · Past Paper 精讲（exam.md）
+   # 2024-25 · Section B ［15 marks］
+   # 2024-25 · Section C ［20 marks］
+   # 2023-24 · Question TWO ［15 marks］
+   # 2023-24 · Question THREE ［20 marks］
+   # 2022 · Question TWO ［15 marks］
+   # 2022 · Question THREE ［20 marks］
+   # 附录 · 三卷 Q1（Web Programming，讲义外）
+
+wikilink problems: 0

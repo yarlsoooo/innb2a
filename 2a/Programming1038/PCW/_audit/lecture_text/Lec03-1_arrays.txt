@@ -1,0 +1,384 @@
+Week 3 - Lecture 1
+     Arrays
+ Edited by: Nazia Anwar
+      Autumn 2026
+                          1 / 29
+Overview
+• One-dimensional array
+• Two-dimensional array
+• String or char array
+
+
+
+
+                          2 / 29
+Memory Layout
+
+                       Each cell = 1 byte
+Unique number
+
+
+                int a = 10;
+
+                Compiler reserves 4
+                consecutive bytes and
+                store the value 10 in it
+
+
+
+
+                                      3 / 29
+Array Memory Layout
+An array is a continuous block of memory to
+store values of the same type.
+
+
+
+
+                                              4 / 29
+Declaring an Array
+• data_type array_name[number_of_elements];
+  int arr[1000];    The number of elements remains fixed after declaring it.
+
+  #define SIZE 10   Values are stored in consecutive memory locations. arr
+  int arr[SIZE];    takes 40 bytes (10 integer elements, 4 bytes each).
+
+
+• Avoid useless waste of memory, declare an
+  array with the length that is needed
+• Access an array element e.g., arr[0], …,
+  arr[9]                   Index starts from zero
+
+                                                                               5 / 29
+Array Initialisation
+• int arr[4] = {10, 20, 30, 40};
+                              The values of arr[0] and arr[1]
+• int arr[10] = {10, 20};     become 10 and 20, respectively, the
+                                          rest of the elements are set to zero.
+                                                         0 10
+• int arr[] = {10, 20, 30, 40};                          1 20
+       0 10                                              2 0
+       1 20                                              3 0
+                Creates an array with four items.        4 0
+       2 30
+       3 40                                              5 0
+                                                         6 0
+                                                         7 0
+                                                         8 0
+                                                         9 0 6 / 31               6 / 29
+Assigning Values
+• int arr[4] = {0};         The values of arr[0], arr[1], arr[2] and
+                            arr[3] are set to zero.
+  arr[0] = 1;
+
+                               ‘\0’ is null character and is used to
+• char arr[4] = {'\0'};        end a string
+
+  arr[4] = 'a';
+                  Array out of bound, but the compiler won’t tell you!!!
+
+
+
+
+                                                                           7 / 29
+char and int in C
+
+
+
+
+                    8 / 29
+char Type
+• A character in the ASCII set is represented by an
+  integer between 0 and 127
+• char ch;
+  ch = 'A'; Char = A and its ASCII code is 65
+  printf("Char = %c and its ASCII code is %d\n", ch,
+  ch);             First ch prints character A, the second
+  ch++;            ch prints ASCII value of A which is 65
+  printf("Char = %c and its ASCII code is %d\n", ch,
+  ch);             First ch prints character B, the second
+                     ch prints ASCII value of B which is 66
+                Char = B and its ASCII code is 66
+                                                              9 / 29
+Array Out of Bound
+                      #include<stdio.h>
+C does NOT check if   int main(void){
+                        int std[4];
+the array index you     int i;
+                        std[0] = 100; //valid
+try to access is        std[1] = 200; //valid
+valid!                  std[2] = 300; //valid
+                        std[3] = 400; //valid
+                        std[4] = 500; //invalid(out of bounds index)
+                        //printing all elements
+                        for( i=0; i<5; i++ )
+     Output:
+                          printf("std[%d]: %d\n",i,std[i]);
+     std[0]: 100
+                        return 0;
+     std[1]: 200
+                      }
+     std[2]: 300
+     std[3]: 400
+     std[4]: 2314
+
+                                                                 10 / 29
+Array Out of Bound
+                   #include<stdio.h>
+                   int main(void){
+                     int std[4];
+         0 100       int i;
+         1 200       std[0] = 100; //valid
+                     std[1] = 200; //valid
+         2 300
+                     std[2] = 300; //valid
+         3 400       std[3] = 400; //valid
+         4   X       std[4] = 500; //invalid(out of bounds index)
+                     //printing all elements
+                     for( i=0; i<5; i++ )
+                       printf("std[%d]: %d\n",i,std[i]);
+                     return 0;
+    Output:
+                   }
+    std[0]: 100
+    std[1]: 200
+    std[2]: 300
+    std[3]: 400
+    std[4]: 2314
+                                                              11 / 29
+Overview
+• One-dimensional array
+• Two-dimensional array
+• String or char array
+
+
+
+
+                          12 / 29
+Two-Dimensional Array
+• Stored as “flat” continuous
+  memory.
+
+
+
+
+                                13 / 29
+               arr
+    0     1            2        3
+
+0
+
+1                   arr[1, 2]
+2
+
+
+3       arr[3, 1]
+
+4
+
+5
+
+
+
+
+        int arr[6][4];
+                                    14 / 29
+15 / 29
+Two-Dimensional Array
+• data_type array_name
+  [number_of_rows][number_of_columns];
+  int a[3][4];
+
+
+
+
+• The elements are stored in row order with the
+  elements of row 0 first, followed by the elements
+  of row 1, and so on.
+
+                                                  16 / 29
+2D Array Initialisation
+• int arr[3][3] = {{10, 20, 30},{40, 50, 60},{70, 80,
+  90}};
+• int arr[3][3] = {10, 20, 30, 40, 50, 60, 70, 80,
+  90};
+• int arr[3][3] = {{10, 20},{40, 50},{70}};
+                          Remaining elements are set to zero.
+
+
+• int arr[][3] = {10, 20, 30, 40, 50, 60};
+                                   Same as arr[2][3];
+
+
+                                                                17 / 29
+Overview
+• One-dimensional array
+• Two-dimensional array
+• String or char array
+
+
+
+
+                          18 / 29
+Array: Char to String
+A string such as "hello" is really an array of individual characters
+in C.
+
+For example,
+                          char array1[] = "first";
+
+initializes the elements of array array1 to the individual
+characters in the string literal "first".
+
+The preceding definition is equivalent to
+             char array1[] = { 'f', 'i', 'r', 's', 't', '\0' };
+
+
+                                                                  19 / 29
+String                                               ASCII code for ‘\0’ is 0
+                                                     ASCII code for 0 is 48!!
+
+• A series of characters that end with a special
+  character, the null character, ‘\0’
+• e.g., “message” requires 8 bytes (7 character
+  + null character)
+• char str[8];                             Could get unpredicted
+                                           results if no space for ‘\0’
+
+• char str[8] = "message";
+• char str[] = "message";
+• char str[] = {'m', 'e', 's', 's', 'a', 'g', 'e', '\0'};
+                                                                            20 / 29
+Writing Strings: examples
+
+   char str[10];
+   str[0] = 'a';
+   printf("%s\n", str);
+
+   char str[10] = {0};
+   str[0] = 'a';
+   printf("%s\n", str);
+
+   char str[10];
+   str[0] = 'a';
+   str[1] = '\0';
+   printf("%s\n", str);
+
+
+
+
+                            21 / 29
+printf and '\0'
+• printf prints until null character.
+
+
+
+
+                                        22 / 29
+Read Strings
+• scanf() reads characters until it encounters a
+  space character i.e., space, tab or new line
+  character
+• Then appends a null character at the end of
+  the string
+
+
+
+
+                                                   23 / 29
+Read Strings (2)
+
+#include <stdio.h>
+int main(void)
+{
+  char name[20];
+  printf("Enter name: ");
+  scanf("%s", name);
+  printf("Your name is %s.", name);
+  return 0;
+}
+                  Output:
+                  Enter name: Dennis Ritchie
+                  Your name is Dennis.
+
+                                               24 / 29
+Read Strings(3)
+fgets() function reads a line of string, puts()
+displays the string.
+   #include <stdio.h>
+   int main(void)
+   {
+     char name[30];
+     printf("Enter name: ");
+     fgets(name, sizeof(name), stdin); // read string
+     printf("Name: ");
+     puts(name); // display string
+     return 0;
+   }                  Output:
+                     Enter name: Tom Hanks
+                     Name: Tom Hanks
+                                                        25 / 29
+getchar() function
+• … and we are back on input buffer again!!!
+       #include <stdio.h>
+
+       int main(void) {
+         char c;
+
+           printf("Enter character: ");
+           c = getchar();
+
+           printf("Character entered: ");
+           putchar(c);
+
+           return(0);
+       }
+                                               26 / 29
+getchar vs. scanf
+• scanf is a formatted
+  of reading input
+  from the keyboard.
+• getchar reads a
+  single character
+  from the keyboard.
+
+
+                         Source: https://pediaa.com/what-is-the-difference-between-scanf-and-getchar/
+
+
+                                                                                        27 / 29
+    Example: calculate average
+#include <stdio.h>
+int main(void)                                                       0 45
+{
+   int marks[10], i, n, sum = 0, average;                            1 35
+    printf("Enter number of elements: ");
+                                                                     2 38   Output:
+    scanf("%d", &n);                                                 3 31   Enter n: 5
+    for(i=0; i<n; i++)                                               4 49   Enter number1: 45
+    {                                                                       Enter number2: 35
+       printf("Enter number%d: ",i+1);                               5      Enter number3: 38
+       scanf("%d", &marks[i]);                                       6      Enter number4: 31
+        // adding integers entered by the user to the sum variable   7      Enter number5: 49
+        sum += marks[i];                                                    Average = 39
+    }                                                                8
+    average = sum/n;
+                                                                     9
+    printf("Average = %d", average);
+
+    return 0;
+}
+
+
+
+                                                                                        28 / 29
+Summary
+• One-dimensional array
+• Two-dimensional array
+• String or char array
+
+
+
+
+                          29 / 29
+

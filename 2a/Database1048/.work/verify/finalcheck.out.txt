@@ -1,0 +1,12 @@
+L7 referential-actions snippet -> OK, tables: [('P',), ('C_RESTRICT',), ('C_CASCADE',), ('C_SETNULL',)]
+   P = [(1,), (2,), (3,)]
+   C_RESTRICT = [(1, 1)]
+   C_CASCADE = [(1, 2)]
+   C_SETNULL = [(1, 3)]
+L7 SET DEFAULT snippet -> C = [(1, 7)]
+
+=== markdown lint ===
+L10.md: fences=36 OK headings: ##=2 ###=25 tableProblems=[]
+L7.md: fences=30 OK headings: ##=2 ###=28 tableProblems=[]
+L8.md: fences=32 OK headings: ##=2 ###=27 tableProblems=[]
+L9.md: fences=44 OK headings: ##=2 ###=28 tableProblems=[]

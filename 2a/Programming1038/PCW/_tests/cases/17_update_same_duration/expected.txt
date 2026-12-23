@@ -1,0 +1,12 @@
+ID Minutes Charge
+1001 10 1.50
+1002 30 1.50
+1003 60 3.00
+Total: CNY 6.00
+Updated: 1002 30 1.50
+ID Minutes Charge
+1001 10 1.50
+1002 30 1.50
+1003 60 3.00
+Total: CNY 6.00
+Goodbye.

@@ -1,0 +1,587 @@
+SQLite version: 3.53.1
+
+==============================================================================
+## L7-A1 CREATE TABLE Student (inline PK) + schema readback
+==============================================================================
+
+>>> [sqlite_master.sql]
+SQL: SELECT sql FROM sqlite_master WHERE name='Student'
+OUT (1 rows): [('CREATE TABLE Student (\n    sID INTEGER PRIMARY KEY,\n    sName VARCHAR(50) NOT NULL,\n    sAddress VARCHAR(255),\n    sYear INTEGER DEFAULT 1\n)',)]
+
+>>> [PRAGMA table_info(Student)]
+SQL: PRAGMA table_info(Student)
+OUT (4 rows): [(0, 'sID', 'INTEGER', 0, None, 1), (1, 'sName', 'VARCHAR(50)', 1, None, 0), (2, 'sAddress', 'VARCHAR(255)', 0, None, 0), (3, 'sYear', 'INTEGER', 0, '1', 0)]
+
+>>> [DEFAULT applied]
+SQL: SELECT * FROM Student
+OUT (1 rows): [(1, 'John S', None, 1)]
+
+==============================================================================
+## L7-A2 named table constraint pk_student
+==============================================================================
+
+>>> [sqlite_master.sql Student2]
+SQL: SELECT sql FROM sqlite_master WHERE name='Student2'
+OUT (1 rows): [('CREATE TABLE Student2 (\n    sID INTEGER,\n    sName VARCHAR(50) NOT NULL,\n    sAddress VARCHAR(255),\n    sYear INTEGER DEFAULT 1,\n    CONSTRAINT pk_student PRIMARY KEY (sID)\n)',)]
+
+==============================================================================
+## L7-A3 Module DEFAULT 10
+==============================================================================
+
+>>> [mCredits defaults to 10]
+SQL: SELECT * FROM Module
+OUT (1 rows): [('COMP1048', 'Databases', 10)]
+
+==============================================================================
+## L7-A4 UNIQUE / NOT NULL / CHECK violations + CHECK demo (check is supplementary)
+==============================================================================
+
+>>> [duplicate UNIQUE]
+SQL: INSERT INTO U VALUES (2, 'a@x.com', 'Bob', 1)
+ERROR: IntegrityError: UNIQUE constraint failed: U.email
+
+>>> [NULL into NOT NULL]
+SQL: INSERT INTO U VALUES (3, 'b@x.com', NULL, 1)
+ERROR: IntegrityError: NOT NULL constraint failed: U.name
+
+>>> [CHECK violation (year=9)]
+SQL: INSERT INTO U VALUES (4, 'c@x.com', 'Cid', 9)
+ERROR: IntegrityError: CHECK constraint failed: year BETWEEN 1 AND 4
+
+>>> [valid rows]
+SQL: SELECT * FROM U
+OUT (1 rows): [(1, 'a@x.com', 'Ann', 2)]
+UNIQUE column also accepts NULL -> insert succeeded: [(5, None, 'Dee', 1)]
+
+>>> [after NULL email insert]
+SQL: SELECT * FROM U
+OUT (2 rows): [(1, 'a@x.com', 'Ann', 2), (5, None, 'Dee', 1)]
+
+==============================================================================
+## L7-A5 PK NULL: SQLite quirk (TEXT PK allows NULL)
+==============================================================================
+TEXT PRIMARY KEY accepted NULL -> quirk confirmed
+
+>>> [T2 contents]
+SQL: SELECT k, v, k IS NULL AS k_is_null FROM T2
+OUT (1 rows): [(None, 1, 1)]
+
+>>> [INTEGER PRIMARY KEY + NULL -> auto value]
+SQL: SELECT * FROM T3
+OUT (1 rows): [(1, 1)]
+
+==============================================================================
+## L7-A6 Enrolment composite PK + FK + ON UPDATE/DELETE CASCADE
+==============================================================================
+
+>>> [enrolment]
+SQL: SELECT * FROM Enrolment
+OUT (1 rows): [(1, 'COMP1048')]
+
+>>> [FK violation insert]
+SQL: INSERT INTO Enrolment VALUES (99, 'COMP1048')
+ERROR: IntegrityError: FOREIGN KEY constraint failed
+
+>>> [after ON UPDATE CASCADE]
+SQL: SELECT * FROM Enrolment
+OUT (1 rows): [(10, 'COMP1048')]
+
+>>> [after ON DELETE CASCADE, enrolments left]
+SQL: SELECT * FROM Enrolment
+OUT (0 rows): []
+
+==============================================================================
+## L7-A7 FK ON vs OFF (the SQLite gotcha)
+==============================================================================
+default (PRAGMA off): insert child with missing parent -> accepted: [(1, 99)]
+
+>>> [same insert with PRAGMA ON]
+SQL: INSERT INTO C VALUES (2, 98)
+ERROR: IntegrityError: FOREIGN KEY constraint failed
+
+==============================================================================
+## L7-A8 DROP TABLE / IF EXISTS
+==============================================================================
+
+>>> [tables after DROP]
+SQL: SELECT name FROM sqlite_master WHERE type='table'
+OUT (0 rows): []
+
+>>> [DROP missing table -> error]
+SQL: DROP TABLE Tmp
+ERROR: OperationalError: no such table: Tmp
+DROP TABLE IF EXISTS missing table -> no error
+
+==============================================================================
+## L7-A9 referential actions RESTRICT / SET NULL / SET DEFAULT
+==============================================================================
+
+>>> [RESTRICT blocks DELETE]
+SQL: DELETE FROM P WHERE id = 1
+ERROR: IntegrityError: FOREIGN KEY constraint failed
+
+>>> [C_CASCADE after DELETE]
+SQL: SELECT * FROM C_CASCADE
+OUT (0 rows): []
+
+>>> [C_SETNULL after DELETE]
+SQL: SELECT * FROM C_SETNULL
+OUT (1 rows): [(1, None)]
+
+>>> [C_SETDEFAULT after DELETE]
+SQL: SELECT * FROM C_SETDEFAULT
+OUT (1 rows): [(1, 7)]
+
+>>> [P remaining]
+SQL: SELECT * FROM P
+OUT (2 rows): [(1, 'p1'), (7, 'p7')]
+
+==============================================================================
+## L7-A10 AUTO_INCREMENT is NOT SQLite syntax
+==============================================================================
+
+>>> [AUTO_INCREMENT keyword is parsed as part of the type name (no error!)]
+SQL: CREATE TABLE AI (id INTEGER AUTO_INCREMENT PRIMARY KEY, name TEXT)
+OUT: <no error>
+
+>>> [sqlite_master.sql AI]
+SQL: SELECT sql FROM sqlite_master WHERE name='AI'
+OUT (1 rows): [('CREATE TABLE AI (id INTEGER AUTO_INCREMENT PRIMARY KEY, name TEXT)',)]
+
+>>> [AUTO_INCREMENT does NOT auto-number (NULL inserted)]
+SQL: SELECT id, name FROM AI
+OUT (1 rows): [(None, 'a')]
+
+>>> [AUTOINCREMENT works]
+SQL: SELECT * FROM AI2
+OUT (2 rows): [(1, 'a'), (2, 'b')]
+
+==============================================================================
+## L7-A11 dynamic typing / type affinity
+==============================================================================
+
+>>> [string stored in INTEGER column (SQLite dynamic typing)]
+SQL: SELECT x, typeof(x) FROM DT
+OUT (1 rows): [('abc', 'text')]
+
+>>> [numeric-looking text coerced by affinity]
+SQL: SELECT x, typeof(x) FROM DT
+OUT (2 rows): [('abc', 'text'), (42, 'integer')]
+
+==============================================================================
+## L7-A12 comments
+==============================================================================
+
+>>> [table created despite comments]
+SQL: SELECT name FROM sqlite_master WHERE type='table'
+OUT (1 rows): [('Cmt',)]
+
+==============================================================================
+## L8 setup: Student with 5 rows
+==============================================================================
+
+>>> [Table 4 data]
+SQL: SELECT * FROM Student
+OUT (5 rows): [(1, 'John S', '1 Sun St', 1), (2, 'Joe B', '2 Bay St', 2), (3, 'Jane D', '3 Elm Rd', 3), (4, 'Jack T', '4 Bus Rd', 1), (5, 'Jess Y', '5 Oak St', 3)]
+
+==============================================================================
+## L8-B1 INSERT all columns required when column list omitted
+==============================================================================
+
+>>> [INSERT without column list but 3 values]
+SQL: INSERT INTO Student VALUES ('Jess Y', '5 Oak St', 3)
+ERROR: OperationalError: table Student has 4 columns but 3 values were supplied
+
+==============================================================================
+## L8-B2 SELECT forms
+==============================================================================
+
+>>> [SELECT *]
+SQL: SELECT * FROM Student
+OUT (5 rows): [(1, 'John S', '1 Sun St', 1), (2, 'Joe B', '2 Bay St', 2), (3, 'Jane D', '3 Elm Rd', 3), (4, 'Jack T', '4 Bus Rd', 1), (5, 'Jess Y', '5 Oak St', 3)]
+
+>>> [specific columns]
+SQL: SELECT sName, sAddress FROM Student
+OUT (5 rows): [('John S', '1 Sun St'), ('Joe B', '2 Bay St'), ('Jane D', '3 Elm Rd'), ('Jack T', '4 Bus Rd'), ('Jess Y', '5 Oak St')]
+
+>>> [WHERE sYear = 2]
+SQL: SELECT sName FROM Student WHERE sYear = 2
+OUT (1 rows): [('Joe B',)]
+
+>>> [AND (0 rows)]
+SQL: SELECT sID FROM Student WHERE sYear = 2 AND sName = 'John S'
+OUT (0 rows): []
+
+>>> [OR]
+SQL: SELECT sID FROM Student WHERE sYear = 2 OR sName = 'John S'
+OUT (2 rows): [(1,), (2,)]
+
+>>> [DISTINCT]
+SQL: SELECT DISTINCT sYear FROM Student
+OUT (3 rows): [(1,), (2,), (3,)]
+
+>>> [ORDER BY sYear]
+SQL: SELECT * FROM Student ORDER BY sYear
+OUT (5 rows): [(1, 'John S', '1 Sun St', 1), (4, 'Jack T', '4 Bus Rd', 1), (2, 'Joe B', '2 Bay St', 2), (3, 'Jane D', '3 Elm Rd', 3), (5, 'Jess Y', '5 Oak St', 3)]
+
+>>> [ORDER BY sYear DESC, sAddress ASC]
+SQL: SELECT * FROM Student ORDER BY sYear DESC, sAddress ASC
+OUT (5 rows): [(3, 'Jane D', '3 Elm Rd', 3), (5, 'Jess Y', '5 Oak St', 3), (2, 'Joe B', '2 Bay St', 2), (1, 'John S', '1 Sun St', 1), (4, 'Jack T', '4 Bus Rd', 1)]
+
+>>> [ORDER BY ... DESC]
+SQL: SELECT sName, sYear FROM Student ORDER BY sYear DESC
+OUT (5 rows): [('Jane D', 3), ('Jess Y', 3), ('Joe B', 2), ('John S', 1), ('Jack T', 1)]
+
+>>> [comparison <>]
+SQL: SELECT sName FROM Student WHERE sName <> 'John S'
+OUT (4 rows): [('Joe B',), ('Jane D',), ('Jack T',), ('Jess Y',)]
+
+==============================================================================
+## L9 setup: Student / Module / Grade from L9 p3-p4
+==============================================================================
+
+>>> [Student]
+SQL: SELECT * FROM Student
+OUT (4 rows): [(1, 'John', 'Smith'), (2, 'Jane', 'Doe'), (3, 'Mary', 'Jones'), (4, 'David', 'Smith')]
+
+>>> [Module]
+SQL: SELECT * FROM Module
+OUT (3 rows): [('COMP1036', 'Fundamentals', 20), ('COMP1048', 'Databases', 10), ('COMP1038', 'Programming', 20)]
+
+>>> [Grade]
+SQL: SELECT * FROM Grade
+OUT (6 rows): [(1, 'COMP1036', 35), (1, 'COMP1048', 50), (2, 'COMP1048', 65), (2, 'COMP1038', 70), (3, 'COMP1036', 35), (3, 'COMP1038', 65)]
+
+==============================================================================
+## L9-C1 aliases
+==============================================================================
+
+>>> [column aliases]
+SQL: SELECT sID AS 'ID', firstName AS 'First', lastName AS 'Last' FROM Student
+OUT (4 rows): [(1, 'John', 'Smith'), (2, 'Jane', 'Doe'), (3, 'Mary', 'Jones'), (4, 'David', 'Smith')]
+
+>>> [table alias + WHERE]
+SQL: SELECT s.sID AS 'ID', s.lastName AS 'Last' FROM Student AS s WHERE s.sID < 3
+OUT (2 rows): [(1, 'Smith'), (2, 'Doe')]
+
+>>> [alias in WHERE: standard SQL forbids it, SQLite accepts it (dialect)]
+SQL: SELECT sID AS 'ID' FROM Student WHERE ID < 3
+OUT (2 rows): [(1,), (2,)]
+
+>>> [alias not visible in WHERE for a computed column (standard-behaviour probe)]
+SQL: SELECT sID * 2 AS dbl FROM Student WHERE dbl > 3
+OUT: <no error>
+
+>>> [alias with space needs quoting]
+SQL: SELECT grade AS 'Original', grade - 5 AS 'G - 5' FROM Grade LIMIT 3
+OUT (3 rows): [(35, 30), (50, 45), (65, 60)]
+
+==============================================================================
+## L9-C2 subqueries
+==============================================================================
+
+>>> [IN subquery (grade >= 70)]
+SQL: SELECT firstName, lastName FROM Student WHERE sID IN (SELECT sID FROM Grade WHERE grade >= 70)
+OUT (1 rows): [('Jane', 'Doe')]
+
+>>> [scalar subquery (=)]
+SQL: SELECT grade FROM Grade WHERE mCode = (SELECT mCode FROM Module WHERE title = 'Databases')
+OUT (2 rows): [(50,), (65,)]
+
+>>> [IN subquery on Module]
+SQL: SELECT title AS 'Module Title' FROM Module WHERE mCode IN (SELECT mCode FROM Grade WHERE grade >= 70)
+OUT (1 rows): [('Programming',)]
+
+>>> [NOT IN list]
+SQL: SELECT firstName AS 'First', lastName AS 'Last' FROM Student WHERE sID NOT IN (1, 2)
+OUT (2 rows): [('Mary', 'Jones'), ('David', 'Smith')]
+
+>>> [EXISTS]
+SQL: SELECT firstName AS 'First', lastName AS 'Last' FROM Student s WHERE EXISTS (SELECT sID FROM Grade WHERE sID = s.sID)
+OUT (3 rows): [('John', 'Smith'), ('Jane', 'Doe'), ('Mary', 'Jones')]
+
+>>> [NOT EXISTS]
+SQL: SELECT title AS 'Module Title' FROM Module m WHERE NOT EXISTS (SELECT mCode FROM Grade WHERE grade >= 70 AND mCode = m.mCode)
+OUT (2 rows): [('Fundamentals',), ('Databases',)]
+
+>>> [nested subquery]
+SQL: SELECT firstName AS 'First', lastName AS 'Last' FROM Student WHERE sID IN ( SELECT sID FROM Grade WHERE mCode IN ( SELECT mCode FROM Module WHERE title IN ('Fundamentals','Programming')))
+OUT (3 rows): [('John', 'Smith'), ('Jane', 'Doe'), ('Mary', 'Jones')]
+
+==============================================================================
+## L9-C3 NULL semantics
+==============================================================================
+
+>>> [demo data]
+SQL: SELECT x FROM Demo
+OUT (3 rows): [(1,), (None,), (2,)]
+
+>>> [= NULL returns nothing]
+SQL: SELECT * FROM Demo WHERE x = NULL
+OUT (0 rows): []
+
+>>> [IS NULL]
+SQL: SELECT * FROM Demo WHERE x IS NULL
+OUT (1 rows): [(None,)]
+
+>>> [IS NOT NULL]
+SQL: SELECT * FROM Demo WHERE x IS NOT NULL
+OUT (2 rows): [(1,), (2,)]
+
+>>> [NOT IN containing NULL -> empty set]
+SQL: SELECT * FROM Demo WHERE x NOT IN (1, NULL)
+OUT (0 rows): []
+
+>>> [NULL = NULL evaluates to NULL]
+SQL: SELECT NULL = NULL AS cmp, NULL IS NULL AS is_null
+OUT (1 rows): [(None, 1)]
+
+>>> [IFNULL]
+SQL: SELECT IFNULL(x, 'Default Value') FROM Demo
+OUT (3 rows): [(1,), ('Default Value',), (2,)]
+
+>>> [grades shown as No Grade]
+SQL: SELECT IFNULL(NULL, 'No Grade') AS g
+OUT (1 rows): [('No Grade',)]
+
+==============================================================================
+## L9-C4 arithmetic / POWER / LIMIT
+==============================================================================
+
+>>> [POWER(2,3)]
+SQL: SELECT POWER(2, 3)
+OUT (1 rows): [(8.0,)]
+
+>>> [grade +/- 5 (LIMIT 5)]
+SQL: SELECT grade AS 'Original', grade - 5 AS 'G - 5', grade + 5 AS 'G + 5' FROM Grade LIMIT 5
+OUT (5 rows): [(35, 30, 40), (50, 45, 55), (65, 60, 70), (70, 65, 75), (35, 30, 40)]
+
+==============================================================================
+## L9-C5 aggregate functions
+==============================================================================
+
+>>> [SUM/AVG/ROUND/MIN/MAX]
+SQL: SELECT SUM(grade) AS 'Sum', AVG(grade) AS 'Average', ROUND(AVG(grade),2) AS 'Rounded Avg', MIN(grade) AS 'Low', MAX(grade) AS 'High' FROM Grade
+OUT (1 rows): [(320, 53.333333333333336, 53.33, 35, 70)]
+
+>>> [COUNT(*) students]
+SQL: SELECT COUNT(*) AS 'Number of Students' FROM Student
+OUT (1 rows): [(4,)]
+
+>>> [COUNT(DISTINCT) with <40]
+SQL: SELECT COUNT(DISTINCT mCode) AS 'Unique Modules with Grades' FROM Grade WHERE grade < 40
+OUT (1 rows): [(1,)]
+
+>>> [MAX-MIN / AVG-MIN]
+SQL: SELECT MAX(Grade) - MIN(Grade) AS 'Range of Marks', AVG(Grade) - MIN(Grade) AS 'Average - Lowest' FROM Grade
+OUT (1 rows): [(35, 18.333333333333336)]
+
+>>> [SUM + ROUND(AVG,0)]
+SQL: SELECT SUM(Grade) AS 'Total Grades', ROUND(AVG(Grade), 0) AS 'Average Grade' FROM Grade
+OUT (1 rows): [(320, 53.0)]
+
+>>> [COUNT(col) vs COUNT(*) vs COUNT(DISTINCT)]
+SQL: SELECT COUNT(*) AS star, COUNT(mCode) AS col, COUNT(DISTINCT mCode) AS dist FROM Grade
+OUT (1 rows): [(6, 6, 3)]
+
+==============================================================================
+## L9-C6 string functions
+==============================================================================
+
+>>> [concat/UPPER/LENGTH]
+SQL: SELECT firstName || ' ' || UPPER(lastName) AS 'Student Name', LENGTH(firstName) + LENGTH(lastName) + 1 AS 'Length' FROM Student
+OUT (4 rows): [('John SMITH', 10), ('Jane DOE', 8), ('Mary JONES', 10), ('David SMITH', 11)]
+
+>>> [basic string funcs]
+SQL: SELECT 'Hello' || ' ' || 'World' AS cat, LENGTH('Hello') AS len, LOWER('Hello') AS lo, UPPER('Hello') AS up
+OUT (1 rows): [('Hello World', 5, 'hello', 'HELLO')]
+
+==============================================================================
+## L9-C7 GROUP BY / HAVING
+==============================================================================
+
+>>> [AVG per module]
+SQL: SELECT mCode AS 'Module Code', AVG(grade) AS 'Average Grade' FROM Grade GROUP BY mCode
+OUT (3 rows): [('COMP1036', 35.0), ('COMP1038', 67.5), ('COMP1048', 57.5)]
+
+>>> [HAVING AVG >= 60]
+SQL: SELECT mCode AS 'Module Code', AVG(grade) AS 'Average Grade' FROM Grade GROUP BY mCode HAVING AVG(grade) >= 60
+OUT (1 rows): [('COMP1038', 67.5)]
+
+>>> [WHERE before grouping (avg of >=40 grades per module)]
+SQL: SELECT mCode, AVG(grade) FROM Grade WHERE grade >= 40 GROUP BY mCode
+OUT (2 rows): [('COMP1038', 67.5), ('COMP1048', 57.5)]
+
+>>> [non-aggregated SELECT column not in GROUP BY (SQLite allows but meaningless)]
+SQL: SELECT sID, mCode, AVG(grade) FROM Grade GROUP BY mCode
+OUT (3 rows): [(1, 'COMP1036', 35.0), (2, 'COMP1038', 67.5), (1, 'COMP1048', 57.5)]
+
+==============================================================================
+## L9-C8 UNION
+==============================================================================
+
+>>> [UNION max/min]
+SQL: SELECT MAX(grade) AS Grade FROM Grade UNION SELECT MIN(grade) AS Grade FROM Grade
+OUT (2 rows): [(35,), (70,)]
+
+>>> [module + overall report]
+SQL: SELECT mCode AS 'Module Code', ROUND(AVG(grade),2) AS 'Average Grade' FROM Grade GROUP BY mCode UNION SELECT 'Overall' AS 'Module Code', ROUND(AVG(grade),2) AS 'Average Grade' FROM Grade
+OUT (4 rows): [('COMP1036', 35.0), ('COMP1038', 67.5), ('COMP1048', 57.5), ('Overall', 53.33)]
+
+==============================================================================
+## L10 setup: Student / Module / Grade from L10 p3-p4
+==============================================================================
+
+>>> [Student]
+SQL: SELECT * FROM Student
+OUT (4 rows): [(1, 'John', 'Smith'), (2, 'Jane', 'Doe'), (3, 'Mary', 'Jones'), (4, 'Joe', 'Bloggs')]
+
+>>> [Grade]
+SQL: SELECT * FROM Grade
+OUT (8 rows): [(1, 'COMP1036', 35), (1, 'COMP1048', 50), (2, 'COMP1048', 65), (2, 'COMP1038', 70), (3, 'COMP1036', 35), (3, 'COMP1038', 65), (6, 'COMP1038', 55), (6, 'COMP1099', 68)]
+
+==============================================================================
+## L10-D1 CROSS JOIN
+==============================================================================
+
+>>> [CROSS JOIN limit 5]
+SQL: SELECT * FROM Student CROSS JOIN Module LIMIT 5
+OUT (5 rows): [(1, 'John', 'Smith', 'COMP1036', 'Fundamentals', 20), (1, 'John', 'Smith', 'COMP1048', 'Databases', 10), (1, 'John', 'Smith', 'COMP1038', 'Programming', 20), (2, 'Jane', 'Doe', 'COMP1036', 'Fundamentals', 20), (2, 'Jane', 'Doe', 'COMP1048', 'Databases', 10)]
+
+>>> [comma join limit 5]
+SQL: SELECT * FROM Student, Module LIMIT 5
+OUT (5 rows): [(1, 'John', 'Smith', 'COMP1036', 'Fundamentals', 20), (1, 'John', 'Smith', 'COMP1048', 'Databases', 10), (1, 'John', 'Smith', 'COMP1038', 'Programming', 20), (2, 'Jane', 'Doe', 'COMP1036', 'Fundamentals', 20), (2, 'Jane', 'Doe', 'COMP1048', 'Databases', 10)]
+
+>>> [count of cross product]
+SQL: SELECT COUNT(*) FROM Student CROSS JOIN Module
+OUT (1 rows): [(12,)]
+
+==============================================================================
+## L10-D2 ambiguous column + multi-table SELECT
+==============================================================================
+
+>>> [ambiguous sID]
+SQL: SELECT sID FROM Student, Grade
+ERROR: OperationalError: ambiguous column name: sID
+
+>>> [qualified multi-table select with WHERE]
+SQL: SELECT Student.sID, Module.mCode, grade FROM Student, Grade, Module WHERE Student.sID = Grade.sID AND Module.mCode = Grade.mCode
+OUT (6 rows): [(1, 'COMP1036', 35), (1, 'COMP1048', 50), (2, 'COMP1048', 65), (2, 'COMP1038', 70), (3, 'COMP1036', 35), (3, 'COMP1038', 65)]
+
+==============================================================================
+## L10-D3 INNER JOIN
+==============================================================================
+
+>>> [INNER JOIN]
+SQL: SELECT Student.lastName, Grade.grade FROM Student INNER JOIN Grade ON Student.sID = Grade.sID
+OUT (6 rows): [('Smith', 35), ('Smith', 50), ('Doe', 65), ('Doe', 70), ('Jones', 35), ('Jones', 65)]
+
+>>> [INNER JOIN 3 tables]
+SQL: SELECT Student.lastName, Grade.grade, Module.title FROM Student INNER JOIN Grade ON Student.sID = Grade.sID INNER JOIN Module ON Grade.mCode = Module.mCode
+OUT (6 rows): [('Smith', 35, 'Fundamentals'), ('Smith', 50, 'Databases'), ('Doe', 65, 'Databases'), ('Doe', 70, 'Programming'), ('Jones', 35, 'Fundamentals'), ('Jones', 65, 'Programming')]
+
+==============================================================================
+## L10-D4 LEFT / RIGHT JOIN
+==============================================================================
+
+>>> [LEFT JOIN]
+SQL: SELECT Student.sID, Student.lastName AS "Last", Grade.grade AS "Grade" FROM Student LEFT JOIN Grade ON Student.sID = Grade.sID
+OUT (7 rows): [(1, 'Smith', 35), (1, 'Smith', 50), (2, 'Doe', 70), (2, 'Doe', 65), (3, 'Jones', 35), (3, 'Jones', 65), (4, 'Bloggs', None)]
+
+>>> [LEFT JOIN 3 tables]
+SQL: SELECT Student.sID, Student.lastName AS "Last", Module.mCode AS "Module", Grade.grade AS "Grade" FROM Student LEFT JOIN Grade ON Student.sID = Grade.sID LEFT JOIN Module ON Grade.mCode = Module.mCode
+OUT (7 rows): [(1, 'Smith', 'COMP1036', 35), (1, 'Smith', 'COMP1048', 50), (2, 'Doe', 'COMP1038', 70), (2, 'Doe', 'COMP1048', 65), (3, 'Jones', 'COMP1036', 35), (3, 'Jones', 'COMP1038', 65), (4, 'Bloggs', None, None)]
+
+>>> [RIGHT JOIN (SQLite >= 3.39)]
+SQL: SELECT Student.sID, Student.lastName AS "Last", Grade.grade AS "Grade" FROM Student RIGHT JOIN Grade ON Student.sID = Grade.sID
+OUT (8 rows): [(1, 'Smith', 35), (1, 'Smith', 50), (2, 'Doe', 70), (2, 'Doe', 65), (3, 'Jones', 35), (3, 'Jones', 65), (None, None, 55), (None, None, 68)]
+
+>>> [RIGHT converted to LEFT by swapping]
+SQL: SELECT Student.sID, Student.lastName AS "Last", Grade.grade AS "Grade" FROM Grade LEFT JOIN Student ON Student.sID = Grade.sID
+OUT (8 rows): [(1, 'Smith', 35), (1, 'Smith', 50), (2, 'Doe', 65), (2, 'Doe', 70), (3, 'Jones', 35), (3, 'Jones', 65), (None, None, 55), (None, None, 68)]
+
+==============================================================================
+## L10-D5 NATURAL JOIN
+==============================================================================
+
+>>> [NATURAL JOIN Student/Grade]
+SQL: SELECT Student.sID, Student.lastName AS "Last", Grade.grade AS "Grade" FROM Student NATURAL JOIN Grade
+OUT (6 rows): [(1, 'Smith', 35), (1, 'Smith', 50), (2, 'Doe', 65), (2, 'Doe', 70), (3, 'Jones', 35), (3, 'Jones', 65)]
+
+>>> [NATURAL JOIN 3 tables]
+SQL: SELECT Student.sID, Student.lastName AS "Last", Module.mCode AS "Module", Grade.grade AS "Grade" FROM Student NATURAL JOIN Grade NATURAL JOIN Module
+OUT (6 rows): [(1, 'Smith', 'COMP1036', 35), (1, 'Smith', 'COMP1048', 50), (2, 'Doe', 'COMP1048', 65), (2, 'Doe', 'COMP1038', 70), (3, 'Jones', 'COMP1036', 35), (3, 'Jones', 'COMP1038', 65)]
+
+==============================================================================
+## L10-D6 FULL OUTER JOIN
+==============================================================================
+
+>>> [FULL OUTER JOIN]
+SQL: SELECT Student.sID, Student.lastName AS "Last", Module.mCode AS "Module", Grade.grade AS "Grade" FROM Student FULL OUTER JOIN Grade ON Student.sID = Grade.sID FULL OUTER JOIN Module ON Grade.mCode = Module.mCode
+OUT (9 rows): [(1, 'Smith', 'COMP1036', 35), (1, 'Smith', 'COMP1048', 50), (2, 'Doe', 'COMP1038', 70), (2, 'Doe', 'COMP1048', 65), (3, 'Jones', 'COMP1036', 35), (3, 'Jones', 'COMP1038', 65), (4, 'Bloggs', None, None), (None, None, 'COMP1038', 55), (None, None, None, 68)]
+
+==============================================================================
+## L10-D7 UPDATE / DELETE
+==============================================================================
+
+>>> [after UPDATE one row]
+SQL: SELECT * FROM Student
+OUT (4 rows): [(1, 'Johnathan', 'Creek'), (2, 'Jane', 'Doe'), (3, 'Mary', 'Jones'), (4, 'Joe', 'Bloggs')]
+
+>>> [after UPDATE all rows (+10), LIMIT 5]
+SQL: SELECT * FROM Grade LIMIT 5
+OUT (5 rows): [(1, 'COMP1036', 45), (1, 'COMP1048', 60), (2, 'COMP1048', 75), (2, 'COMP1038', 80), (3, 'COMP1036', 45)]
+
+>>> [after UPDATE grade = sID + grade, LIMIT 5]
+SQL: SELECT * FROM Grade LIMIT 5
+OUT (5 rows): [(1, 'COMP1036', 46), (1, 'COMP1048', 61), (2, 'COMP1048', 77), (2, 'COMP1038', 82), (3, 'COMP1036', 48)]
+
+>>> [after DELETE sID=3]
+SQL: SELECT * FROM Grade
+OUT (6 rows): [(1, 'COMP1036', 46), (1, 'COMP1048', 61), (2, 'COMP1048', 77), (2, 'COMP1038', 82), (6, 'COMP1038', 71), (6, 'COMP1099', 84)]
+
+==============================================================================
+## L10-D8 referential integrity + CASCADE walkthrough
+==============================================================================
+
+>>> [DELETE student 1 with NO ACTION default]
+SQL: DELETE FROM Student WHERE sID = 1
+ERROR: IntegrityError: FOREIGN KEY constraint failed
+
+>>> [Student after CASCADE delete]
+SQL: SELECT * FROM Student
+OUT (3 rows): [(2, 'Jane', 'Doe'), (3, 'Mary', 'Jones'), (4, 'Joe', 'Bloggs')]
+
+>>> [Grade after CASCADE delete]
+SQL: SELECT * FROM Grade
+OUT (6 rows): [(2, 'COMP1048', 65), (2, 'COMP1038', 70), (3, 'COMP1036', 35), (3, 'COMP1038', 65), (6, 'COMP1038', 55), (6, 'COMP1099', 68)]
+
+==============================================================================
+## L10-D9 transactions
+==============================================================================
+
+>>> [after COMMIT]
+SQL: SELECT * FROM Student
+OUT (4 rows): [(2, 'Jane', 'Doe'), (3, 'Mary', 'Jones'), (4, 'Joe', 'Bloggs'), (5, 'Jane', 'Smith')]
+
+>>> [after ROLLBACK]
+SQL: SELECT * FROM Student
+OUT (4 rows): [(2, 'Jane', 'Doe'), (3, 'Mary', 'Jones'), (4, 'Joe', 'Bloggs'), (5, 'Jane', 'Smith')]
+implicit transaction: every standalone INSERT/UPDATE/DELETE autocommits in SQLite (p38)
+
+==============================================================================
+## L10-D10 SQL injection: concatenation vs parameterised query (supplementary)
+==============================================================================
+[demo] table Users(username TEXT, password TEXT); login check by name
+(a) string concatenation with input  "' OR '1'='1" :
+SQL becomes: SELECT * FROM Users WHERE username = '' OR '1'='1'
+OUT: [('alice', 'secret'), ('bob', 'hunter2')]
+(b) parameterised query with the same input:
+OUT: []
+(c) parameterised with a real user:
+OUT: [('alice', 'secret')]
+
+==============================================================================
+## L10-D11 SQLite version-dependent join support
+==============================================================================
+SQLite version here: 3.53.1 -> RIGHT/FULL OUTER JOIN supported (>=3.39.0)

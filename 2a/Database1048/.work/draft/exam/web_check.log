@@ -1,0 +1,49 @@
+﻿== 1. py_compile (syntax) ==
+PASS  py_compile flask_2425_q1_4.py 
+PASS  py_compile flask_2324_q1_d.py 
+PASS  py_compile flask_2022_q1_d.py 
+
+== 2. handler logic (stub Flask, real branch execution) ==
+-- 2024-25 Q1.4 /enrolled
+PASS  enrolled -> "Student is enrolled." 'Student is enrolled.'
+PASS  not enrolled -> "Student not enrolled." 'Student not enrolled.'
+PASS  empty sid -> "Student ID and Module code must be provided." 'Student ID and Module code must be provided.'
+PASS  both empty -> validation message 'Student ID and Module code must be provided.'
+PASS  SQL-injection attempt returns "Student not enrolled." 'Student not enrolled.'
+PASS  parameterised query uses ? placeholders 
+PASS  no f-string / concatenation in the SQL 
+-- 2023-24 Q1 d) /process_form
+PASS  process_form {'user_name': 'Ann', 'user_age': '20'} -> 'Hello Ann' 'Hello Ann'
+PASS  process_form {'user_name': '', 'user_age': '20'} -> 'Hello there!' 'Hello there!'
+PASS  process_form {'user_name': 'Ann', 'user_age': '17'} -> 'You must be over 18!' 'You must be over 18!'
+PASS  process_form {'user_name': 'Ann', 'user_age': '18'} -> 'Hello Ann' 'Hello Ann'
+PASS  process_form {'user_name': '', 'user_age': ''} -> 'How old are you?' 'How old are you?'
+-- 2022 Q1 d) /add_new_team
+PASS  add_new_team {'team_name': 'Nottingham'} -> "Your team's name is: Nottingham" "Your team's name is: Nottingham"
+PASS  add_new_team {'team_name': ''} -> 'You must give a team name!' 'You must give a team name!'
+PASS  add_new_team {'team_name': '   '} -> 'You must give a team name!' 'You must give a team name!'
+
+== 3. HTML document structure (html.parser) ==
+-- 2024-25 Q1.3 html_2425_q1_3.html
+PASS  title == "Welcome to UNNC" ['Welcome to UNNC']
+PASS  exactly one <img> 
+PASS  img src == "unnc-clock-tower.jpg" {'src': 'unnc-clock-tower.jpg', 'alt': 'The UNNC clock tower'}
+PASS  img has non-empty alt 'The UNNC clock tower'
+PASS  img is wrapped in <a href="https://www.nottingham.edu.cn"> [{'href': 'https://www.nottingham.edu.cn'}]
+PASS  h1 absent (spec does not ask for a heading) 
+PASS  head/body both present 
+-- 2023-24 Q1 c) html_2324_q1_c.html
+PASS  title == "Computer Science Modules at UNNC" ['Computer Science Modules at UNNC']
+PASS  h1 text == "My CS Modules" ['My CS Modules']
+PASS  one <ul> 
+PASS  3 top-level <li> in the <ul> 3
+PASS  Qualifying Year: nested <ol> with ['DBI', 'PGA'] ('Qualifying Year', ['DBI', 'PGA'])
+PASS  Part-I: nested <ol> with ['HCI', 'GRP'] ('Part-I', ['HCI', 'GRP'])
+PASS  Part-II: nested <ol> with ['FYP'] ('Part-II', ['FYP'])
+-- 2022 Q1 c) html_2022_q1_c.html
+PASS  title == "My Favourite Sports" ['My Favourite Sports']
+PASS  h1 text == "My Favourite Sports" ['My Favourite Sports']
+PASS  ordered list with Football/Badminton/Formula 1 ['Football', 'Badminton', 'Formula 1']
+
+TOTAL checks passed: 35
+FAILED checks: 0 []

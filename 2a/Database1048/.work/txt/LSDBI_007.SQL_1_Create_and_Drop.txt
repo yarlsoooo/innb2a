@@ -1,0 +1,657 @@
+SQL 1: CREATE and DROP Tables
+COMP1048: Databases and Interfaces
+
+
+
+Matthew Pike and Yanwen Mao
+
+
+
+
+                                     1
+Overview
+This Lecture
+
+
+
+
+   In this lecture, we will cover:
+
+      • Review - What is a DBMS?
+      • Introduction to SQL - What can it do?
+      • Using SQL to:
+            • CREATE tables in a database
+            • Link tables with FOREIGN KEY constraints
+            • DROP (delete) a table from a database
+
+
+
+
+                                                         2
+DBMSs and SQL
+Database Management Systems (DBMS)
+
+
+   A DBMS is a collection of programs that allows users to create, manage, and interact with a
+   database.
+
+      • A structured way to organise, store, and retrieve data
+      • A query language (often SQL) to interact with the database
+      • An administrative interface (often CLI) to manage the system
+      • A programmatic interface (API) for applications to access the database
+      • Essential functions like security, concurrency control, transaction management, and crash
+        recovery to maintain data integrity
+      • Examples of DBMSs include:
+           • SQLite
+           • MariaDB
+           • MySQL
+
+                                                                                                    3
+SQL - Structured Query Language
+
+
+
+      • SQL is the standard language for managing data in a relational database, based on Edgar F.
+        Codd’s relational model (Codd, 1970).
+      • SQL is declarative, specifying what to do, not how to do it.
+      • Statements may not be executed in the order written, though there are rules about their
+        declaration.
+
+   Example:
+
+      • SELECT * FROM Student;
+           • Retrieves all data from the Student table.
+      • SELECT * FROM Student WHERE SID < 100;
+           • Retrieves data from Student where SID is less than 100.
+
+
+                                                                                                     4
+SQL and DBMS Interoperability
+
+
+
+
+      • Although SQL is a standard (ANSI in 1986, ISO in 1987), not all DBMSs implement it in the
+        same way. SQL queries may need adjustments for different systems.
+      • For example:
+
+       “PostgreSQL folds unquoted names to lower case, contrary to the SQL standard, which
+        specifies folding to upper case. Thus, Foo should match FOO not foo according to the
+        standard.” (Wikipedia, 2023)
+
+
+
+
+                                                                                                    5
+SQL Sublanguages
+
+
+
+
+   SQL consists of various operations for creating, selecting, updating, and removing data in a
+   database. It can be informally divided into three sublanguages:
+
+     1. Data Definition Language (DDL) - used for creating and modifying database objects like
+        tables and indices. DDL defines the structure and organisation of data.
+     2. Data Manipulation Language (DML) - used for inserting, retrieving, and modifying data.
+     3. Data Control Language (DCL) - used for managing security and concurrent access,
+        including granting/revoking privileges and handling transactions.
+
+
+
+
+                                                                                                  6
+Creating Tables with CREATE in SQL
+Terminology
+
+      • We have discussed relational and ER representations of data.
+      • Now, we will explore how to implement these designs in a relational database using SQL.
+      • Table 1 provides a terminology mapping between different representations.
+
+                       Relations      ER Diagrams (ERD)     Relational Databases
+
+                       Relation       Entity                Table
+                       Tuple          Instance              Row
+                       Attribute      Attribute             Column/Field
+                       Foreign Key    M:1 Relationship      Foreign Key
+                       Primary Key    Attribute             Primary Key
+
+              Table 1: Terminology mapping between Relational, ERD, and Relational Databases
+
+
+
+                                                                                                  7
+Going From ERD to Relational Databases using SQL
+
+
+
+
+    • Goal:
+         • Given an ERD (e.g. Figure 1), create a
+              relational database using SQL to
+              represent the data structure.
+    • Steps:
+        1. Translate entities into tables.
+        2. Translate attributes into columns.
+        3. Assign data types to columns to
+              approximate attribute domains.
+        4. Translate relationships into foreign keys.
+
+
+                                                        Figure 1: ERD for Student Module Enrolment
+                                                                                                     8
+Example: Student Table
+
+
+     Aim: Create a table in SQL to represent the Student entity in Figure 2
+
+        • Student IDs must be unique and cannot be NULL.
+        • Addresses are optional and can be NULL.
+        • If not specified, the Year of study defaults to 1.
+
+
+
+
+                                 Figure 2: ER Diagram for Student Table
+                                                                              9
+Step 1: Translate Entities to Tables
+
+
+
+
+                                       ¾ Remember to use semicolons!
+ CREATE TABLE Student(
+      ...                              A semicolon ; is used at the end of each
+ );                                    SQL statement to indicate the end of the
+                                       statement.
+
+
+
+
+                                                                                  10
+Step 2: Attributes of an Entity become Columns
+
+
+
+
+ CREATE TABLE Student (
+      sID ,                                      ¾ Caution with Commas
+      sName,
+                                                 In SQL, you must separate columns with
+      sAddress,
+                                                 commas. However, you should not put a
+      sYear
+                                                 comma after the last column in the list.
+ );
+
+
+
+
+                                                                                            11
+Step 3: Assign Types to Columns
+
+
+
+                                                   Ĺ Comments in SQL
+
+                                                   Just as with other programming
+ CREATE TABLE Student (
+                                                   languages, SQL supports com-
+      sID INTEGER,
+                                                   ments. Comments are ignored
+      sName VARCHAR(50),          -- Reasonable?
+                                                   by the DBMS and are used to doc-
+      sAddress VARCHAR(255),      -- Reasonable?
+                                                   ument your code.
+      sYear INTEGER
+                                                      • Single line comments start
+ );
+                                                        with --
+                                                      • Multi-line comments start
+                                                        with /* and end with */
+
+
+                                                                                      12
+Step 4: Add constraints
+
+ CREATE TABLE Student (
+      sID INTEGER PRIMARY KEY,
+      sName VARCHAR(50) NOT NULL,               Ĺ Inline vs Named Constraints
+      sAddress VARCHAR(255),
+                                                In SQL, constraints can be de-
+      sYear INTEGER DEFAULT 1
+                                                fined inline with columns or
+ );
+                                                as named constraints.      Both
+ CREATE TABLE Student (                         methods are functionally iden-
+      sID INTEGER,                              tical,   but named constraints
+      sName VARCHAR(50) NOT NULL,               (e.g. pk_student) can be refer-
+      sAddress VARCHAR(255),                    enced later, which is useful for
+      sYear INTEGER DEFAULT 1,                  managing multiple constraints.
+      CONSTRAINT pk_student PRIMARY KEY (sID)
+ );                                                                                13
+Constraints
+
+
+
+
+      • Constraints are a key part of database design, as they impose rules on the data stored in a
+        table. These rules help ensure that the data remains consistent, accurate, and reliable.
+      • For instance, constraints can enforce that a column cannot have NULL values or that all
+        entries must be UNIQUE.
+      • There are numerous types of constraints in SQL, including:
+              • PRIMARY KEY
+              • FOREIGN KEY
+              • UNIQUE
+              • NOT NULL
+
+
+
+
+                                                                                                      14
+Primary Key and Unique Constraints
+
+
+
+
+                                                  ¾ A Quirk with SQLite
+
+                                                  SQLite allows NULL in PRIMARY         KEY
+    • A PRIMARY KEY uniquely identifies each
+                                                  columns unless it’s an INTEGER PRIMARY
+      row and cannot contain NULL values.
+                                                  KEY, WITHOUT ROWID table, STRICT ta-
+    • A UNIQUE constraint ensures all values in
+                                                  ble, or the column is explicitly NOT NULL.
+      a column are distinct but can contain
+                                                  However, for simplicity, it’s best to think
+      NULL.
+                                                  of PRIMARY KEY as generally not allowing
+                                                  NULL values.
+                                                  More info
+
+
+
+                                                                                                15
+Types in SQL
+Data Types
+
+
+
+
+     ¾ Data Types are DBMS Dependent
+
+     Not all data types are supported by all DBMSs, and some may be implemented differently
+     across systems.
+
+
+      • SQL offers a variety of data types for representing data in a database, including:
+             • Numeric types: INTEGER, REAL, NUMERIC
+             • Character types: CHAR, VARCHAR(M), NCHAR, NVARCHAR(M)
+             • String types: VARCHAR, TEXT
+             • Date and time types: DATE, TIME, TIMESTAMP
+
+
+
+
+                                                                                              16
+Examples of Data Types in SQL
+
+   Data Type      Description                           Example
+
+   INTEGER        Whole numbers                         1, 2, 3
+   REAL           Floating point (decimal) numbers      1.0, 2.5, 3.1415
+   CHAR(n)        Fixed-length string of n              CHAR(2): 'ab'
+                  characters
+   VARCHAR(n)     Variable-length string up to n        VARCHAR(2): 'ab',
+                  characters                            VARCHAR(5): 'abcd'
+   NCHAR &        As above, but with Unicode            NCHAR(2): 中文
+   NVARCHAR       support
+   TEXT           Variable-length string with no set    'a short sentence',
+                  limit                                 'a longer sentence ......'
+   DATE           Date in YYYY-MM-DD format             '2018-10-01', '2020-05-15'
+
+                                Table 2: Examples of data types in SQL               17
+Types in SQLite
+
+
+      Ď SQLite Types
+
+      For more detailed information on SQLite types, visit the official documentation: https:
+      //www.sqlite.org/datatype3.html
+
+
+      • Most SQL DBMSs use a static, rigid typing system.
+           • With static typing, a value’s datatype is determined by the column in which the value is stored.
+           • e.g. You can’t store a string in a column defined as an integer.
+      • SQLite, on the other hand, uses a more general dynamic type system.
+           • In SQLite, the datatype of a value is associated with the value itself, rather than strictly with
+             the column’s datatype.
+           • e.g. You can store a string in a column defined as an integer, but SQLite will attempt to apply
+             type affinity rules, converting the value if possible or storing it as text.
+
+                                                                                                                 18
+SQLite 3 Affinity Types
+
+
+      Ĺ DATE and DATETIME
+
+      SQLite does not have dedicated DATE or DATETIME types. Dates and times are typically
+      stored as TEXT (ISO-8601 format), REAL (Julian day numbers), or INTEGER (Unix time).
+      https://www.sqlite.org/lang_datefunc.html
+
+
+    SQLite defines 5 affinity types that a column’s datatype can be assigned to:
+
+       • TEXT: For storing text strings.
+       • NUMERIC: For numbers stored as integers or floating-point values.
+       • INTEGER: For storing whole numbers.
+       • REAL: For storing floating-point numbers.
+       • BLOB: For binary data, stored exactly as it was input.
+
+                                                                                             19
+Example: Module Table (1/2)
+
+
+      Ĺ Module Table Definition
+
+      The Module table contains information about university modules. Each module is identi-
+      fied by a unique 8-character code, along with a title and its associated credit value.
+
+
+
+
+ CREATE TABLE Module (
+      ...
+ );
+
+
+
+                                                            Figure 3: ER Diagram for the Module Table
+
+
+                                                                                                        20
+Example: Module Table (2/2)
+
+
+
+
+                                             Ď The DEFAULT clause
+ CREATE TABLE Module (                       The DEFAULT clause allows you
+      mCode CHAR(8) PRIMARY KEY,             to define a default value for a
+      mTitle VARCHAR(100) NOT NULL,          column. If no value is provided
+      mCredits INTEGER NOT NULL DEFAULT 10   for that column when a new row
+ );                                          is inserted, the default value will
+                                             automatically be applied.
+
+
+
+
+                                                                                   21
+Relationships
+Example: Student-Module-Enrolment
+
+
+
+    • Currently, we have two tables:
+         • Student
+         • Module
+    • We need to add a table, Enrolment to
+     represent the relationship between
+     Student and Module.
+    • The Enrolment table will have two
+     columns:
+         • sID – a foreign key that references the
+           primary key in the Student table.
+         • mCode – a foreign key that references
+           the primary key in the Module table.      Figure 4: ERD for the Student, Module and
+                                                     Enrolment example
+                                                                                                 22
+Foreign Keys
+
+
+     Á Foreign Keys must reference a UNIQUE (typically PRIMARY KEY) column
+
+     A foreign key must reference a UNIQUE column in the referenced table, otherwise foreign
+     key constraints cannot be enforced.
+
+
+      • Foreign keys are used to create relationships between tables.
+      • M:1 (Many-to-One) relationship: Represented by a foreign key in the many table.
+      • M:M (Many-to-Many) relationship: Split into two 1:M (One-to-Many) relationships.
+           • A separate table, called a link or junction table, is used to represent the relationship between
+               the two tables.
+      • Why Foreign Keys are important:
+           • Relationship Building: They allow us to link data between tables.
+           • Data Integrity: Ensure that relationships between tables are accurate and consistent.
+           • Data Consistency: Ensure that data updates are propagated to all related tables.
+                                                                                                                23
+Example: Add Columns to Enrolment Table
+
+
+
+
+-- This code is incomplete, please see the
+-- next slide for the completed version.
+
+
+CREATE TABLE Enrolment (
+     sID INTEGER NOT NULL,
+     mCode CHAR(8) NOT NULL,
+     ...
+);
+
+
+
+
+                                             24
+Example: Adding Foreign Keys
+
+                                              • The FOREIGN KEY
+ CREATE TABLE Enrolment (
+                                               constraint ensures that
+      sID INTEGER NOT NULL,
+                                               values in the specified
+      mCode CHAR(8) NOT NULL,
+                                               column(s) must match
+      -- Composite Primary Key
+                                               values in the referenced
+      PRIMARY KEY (sID, mCode),
+                                               column(s).
+       -- Specify that sID is a foreign key
+                                              • The REFERENCES keyword
+      FOREIGN KEY (sID)
+                                               defines the table and
+          -- References the Student table
+                                               column(s) that the foreign
+          REFERENCES Student(sID),
+                                               key points to.
+      FOREIGN KEY (mCode)
+                                              • The referenced column(s)
+          REFERENCES Module(mCode)
+                                               must either be a PRIMARY
+ );
+                                               KEY or have a UNIQUE
+                                               constraint.                  25
+Visualising Foreign Key Relationships
+
+
+
+
+   Figure 5: Visualisation of the foreign key relationships between the Student, Module and Enrolment
+   tables.                                                                                              26
+Referential Integrity Constraints
+
+
+      Á A Common SQLite Gotcha: Foreign Key Constraints
+
+      By default, SQLite does not enforce foreign key constraints. To enable them, use the PRAGMA
+      statement:
+
+      PRAGMA foreign_keys = ON;
+
+      PRAGMA is an SQLite-specific SQL command used to modify operational parameters, query
+      the database’s internal properties, or control the execution environment. Without this,
+      foreign key constraints will not be applied, potentially leading to unexpected behavior.
+
+
+       • You can specify referential integrity constraints for each foreign key.
+       • These constraints are enforced during updates or deletions. Options include:
+            • RESTRICT: Prevents updates or deletions that break referential integrity.
+            • CASCADE: Automatically updates/deletes related rows.
+            • SET NULL: Sets the foreign key to NULL in related rows.                               27
+Example: Add Referential Integrity Constraints
+
+   CREATE TABLE Enrolment (
+        sID INTEGER NOT NULL,
+        mCode CHAR(8) NOT NULL,
+        PRIMARY KEY (sID, mCode),
+        CONSTRAINT en_fk1
+            FOREIGN KEY (sID) REFERENCES Student(sID)
+            -- If a student is deleted, delete their enrolments
+            ON UPDATE CASCADE
+            ON DELETE CASCADE,
+        CONSTRAINT en_fk2
+            FOREIGN KEY (mCode) REFERENCES Module(mCode)
+            -- If a module is deleted, delete all associated enrolments
+            ON UPDATE CASCADE
+            ON DELETE CASCADE
+   );
+                                                                          28
+Deleting Tables using DROP
+Deleting Tables
+
+
+      Á Practice Caution using DROP
+
+      Be very careful with this command. It will delete the table and all its data. There is no
+      undo.
+
+      • Use the DROP keyword to delete tables:
+              • DROP TABLE [IF EXISTS] table-name;
+      • Example:
+              • DROP TABLE Student;
+              • DROP TABLE IF EXISTS Student; (avoids errors if the table doesn’t exist)
+      • Foreign key constraints may block deletion if another table references it:
+              • Delete the referencing table first.
+              • To enforce foreign key constraints in SQLite, enable them with:
+                    • PRAGMA foreign_keys = ON;
+                                                                                                  29
+Reference Section
+CREATE Table Definition
+
+
+
+
+ CREATE TABLE table-name (
+      col-name-1 col-def-1,
+      col-name-2 col-def-2,
+      ...
+      col-name-n col-def-n,   • table-name is the name of the table to be created
+      constraint-1,           • col-name-n is the name of the n-th column
+      ...                     • col-def-n is the definition of the n-th column
+      constraint-k            • constraint-k is the k-th constraint on the table
+ );
+
+
+
+
+                                                                                    30
+CREATE Column Definition
+
+
+     Ď Non-Exhaustive List of Column Constraints
+
+     More information: https://www.sqlite.org/lang_createtable.html
+
+                                             • col-name is the name of the column
+ col-name col-def
+                                             • col-def is the definition of the column
+      [NULL | NOT NULL]
+                                             • NULL or NOT NULL: whether the column can
+      [DEFAULT default_value]
+                                              contain NULL values
+      [NOT NULL | NULL]
+                                             • DEFAULT default_value: specifies a default
+      [AUTO_INCREMENT]
+                                              value for the column
+      [UNIQUE]
+                                             • AUTO_INCREMENT: column is an auto-incrementing
+      [PRIMARY KEY]
+                                              integer
+                                             • UNIQUE: must contain unique values
+                                             • PRIMARY KEY: column is a primary key
+                                                                                                31
+Foreign Key Constraints
+
+
+
+                               • You need to provide:
+ CONSTRAINT name                    • A name for the constraint
+
+      FOREIGN KEY                   • The name of the column(s) in the referencing table
+                                    • The name of the table being referenced
+           (col1, col2, ...)
+                                    • The name of the column(s) in the referenced table
+      REFERENCES
+                                    • The action to take when the referenced row is
+           table-name                 updated
+           (col1, col2, ...)        • The action to take when the referenced row is
+      ON UPDATE ref_opt               deleted
+      ON DELETE ref_opt        • ref_opt can be : RESTRICT | CASCADE | SET
+                                NULL | SET DEFAULT
+
+
+
+                                                                                           32
+SQLite Dot Commands
+
+
+     Ď SQLite dot commands
+
+     More information: https://www.sqlite.org/cli.html
+
+
+     • The SQLite Command Line Interface (CLI) has special commands dot commands .
+     • . commands control the behaviour of the CLI
+     • The most useful commands are:
+          • .help - Display a list of commands
+          • .tables - Display a list of tables
+          • .import - Import data from a file into a table
+          • .read - Execute commands from a file
+          • .schema - Display the schema of a table
+          • .quit - Exit the command line tool
+
+                                                                                     33
+Extra-Study Exercise: Pilot Qualification Database
+
+
+
+
+    Ď Problem Description
+
+    A pilot can be qualified to fly
+    multiple aircraft, and an air-
+    craft can be flown by many
+    pilots. All pilots must have
+    a name and age. All pilots
+    begin with 1 year of expe-
+    rience (from training). All
+    aircraft must have all at-
+    tributes.
+
+                                             Figure 6: ERD for the Pilot Qualification example   34
+Reference Materials
+
+
+
+
+   Codd, E. F. (1970). A relational model of data for large shared data banks. Communications of the
+      ACM, 13(6), 377–387.
+   Wikipedia. (2023). SQL — Wikipedia, the free encyclopedia. https://en.wikipedia.org/wiki/SQL.
+
+
+
+
+                                                                                                       35
+

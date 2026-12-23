@@ -1,0 +1,16 @@
+// StockFlow helper: SfEq16
+// out = 1 when the two 16-bit inputs are identical (record search comparison).
+// Xor16 is not a built-in chip here, so the differing bits are formed from
+// (a & ~b) | (~a & b).
+CHIP SfEq16 {
+    IN a[16], b[16];
+    OUT out;
+    PARTS:
+    Not16(in=a, out=notA);
+    Not16(in=b, out=notB);
+    And16(a=notA, b=b, out=aZeroBOne);
+    And16(a=a, b=notB, out=aOneBZero);
+    Or16(a=aZeroBOne, b=aOneBZero, out=diffBits);
+    SfNeq0(in=diffBits, out=differ);
+    Not(in=differ, out=out);
+}

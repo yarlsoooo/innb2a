@@ -1,0 +1,11 @@
+// StockFlow helper: SfAdd32
+// Exact 32-bit addition of two (low16, high16) pairs. Used to accumulate the
+// full stock value, which needs more than 16 bits (worst case 133,691,400).
+CHIP SfAdd32 {
+    IN alo[16], ahi[16], blo[16], bhi[16];
+    OUT slo[16], shi[16];
+    PARTS:
+    SfAdd16C(a=alo, b=blo, s=slo, carry=carryLo);
+    Add16(a=ahi, b=bhi, out=sumHi);
+    Add16(a=sumHi, b[0]=carryLo, out=shi);
+}

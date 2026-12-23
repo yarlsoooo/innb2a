@@ -1,0 +1,125 @@
+SQLite version: 3.53.1
+
+==========================================================================
+## L7 appendix: ALTER TABLE
+==========================================================================
+
+>>> [after ADD COLUMN + RENAME COLUMN]
+SQL: SELECT * FROM Student
+OUT: []
+
+>>> [schema]
+SQL: SELECT sql FROM sqlite_master WHERE name='Student'
+OUT: [('CREATE TABLE Student (sID INTEGER PRIMARY KEY, name VARCHAR(50) NOT NULL, sAddress VARCHAR(255))',)]
+
+>>> [after DROP COLUMN]
+SQL: SELECT * FROM Student
+OUT: []
+
+>>> [schema]
+SQL: SELECT sql FROM sqlite_master WHERE name='Student'
+OUT: [('CREATE TABLE Student (sID INTEGER PRIMARY KEY, name VARCHAR(50) NOT NULL)',)]
+
+==========================================================================
+## L7 appendix: CHECK + DEFAULT + UNIQUE combined
+==========================================================================
+
+>>> [default + check]
+SQL: SELECT * FROM Module2
+OUT: [('COMP1048', 'Databases', 10)]
+
+>>> [CHECK rejects 0 credits]
+SQL: INSERT INTO Module2 VALUES ('X1', 'Bad', 0)
+ERROR: IntegrityError: CHECK constraint failed: mCredits > 0
+
+==========================================================================
+## L8 appendix: BETWEEN / IN / LIKE
+==========================================================================
+
+>>> [BETWEEN 2 AND 3]
+SQL: SELECT sName, sYear FROM Student WHERE sYear BETWEEN 2 AND 3
+OUT: [('Joe B', 2), ('Jane D', 3), ('Jess Y', 3)]
+
+>>> [IN (1,3)]
+SQL: SELECT sName, sYear FROM Student WHERE sYear IN (1, 3)
+OUT: [('John S', 1), ('Jane D', 3), ('Jack T', 1), ('Jess Y', 3)]
+
+>>> [LIKE 'J%']
+SQL: SELECT sName FROM Student WHERE sName LIKE 'J%'
+OUT: [('John S',), ('Joe B',), ('Jane D',), ('Jack T',), ('Jess Y',)]
+
+>>> [LIKE '_a%']
+SQL: SELECT sName FROM Student WHERE sName LIKE '_a%'
+OUT: [('Jane D',), ('Jack T',)]
+
+>>> [LIKE with NOT]
+SQL: SELECT sName FROM Student WHERE sName NOT LIKE 'J%'
+OUT: []
+
+>>> [negated comparison (<> vs NOT =)]
+SQL: SELECT sName FROM Student WHERE NOT sYear = 2
+OUT: [('John S',), ('Jane D',), ('Jack T',), ('Jess Y',)]
+
+==========================================================================
+## L10 appendix: JOIN ... USING
+==========================================================================
+
+>>> [JOIN USING (sID)]
+SQL: SELECT Student.sID, Grade.grade FROM Student JOIN Grade USING (sID)
+OUT: [(1, 35), (1, 50), (2, 65), (2, 70), (3, 35), (3, 65)]
+
+>>> [JOIN USING (sID) then USING (mCode)]
+SQL: SELECT Student.sID, Grade.grade, Module.title FROM Student JOIN Grade USING (sID) JOIN Module USING (mCode)
+OUT: [(1, 35, 'Fundamentals'), (1, 50, 'Databases'), (2, 65, 'Databases'), (2, 70, 'Programming'), (3, 35, 'Fundamentals'), (3, 65, 'Programming')]
+
+>>> [USING column appears once]
+SQL: SELECT * FROM Student JOIN Grade USING (sID) LIMIT 2
+OUT: [(1, 'John', 'Smith', 'COMP1036', 35), (1, 'John', 'Smith', 'COMP1048', 50)]
+
+==========================================================================
+## L7 appendix: DROP TABLE blocked by FK reference
+==========================================================================
+
+>>> [DROP referenced parent table with FK ON]
+SQL: DROP TABLE Student
+ERROR: IntegrityError: FOREIGN KEY constraint failed
+
+>>> [tables]
+SQL: SELECT name FROM sqlite_master WHERE type='table'
+OUT: [('Student',), ('Enrolment',)]
+
+==========================================================================
+## L9 appendix: correlated subquery
+==========================================================================
+
+>>> [correlated: each student's best grade]
+SQL: SELECT s.firstName, (SELECT MAX(grade) FROM Grade g WHERE g.sID = s.sID) AS best FROM Student s
+OUT: [('John', 50), ('Jane', 70), ('Mary', 65), ('David', None)]
+
+>>> [correlated EXISTS keeps David Smith out]
+SQL: SELECT firstName FROM Student s WHERE EXISTS (SELECT 1 FROM Grade g WHERE g.sID = s.sID)
+OUT: [('John',), ('Jane',), ('Mary',)]
+
+==========================================================================
+## L9 appendix: logical evaluation order demonstration
+==========================================================================
+
+>>> [HAVING cannot use SELECT alias in SQLite? (try)]
+SQL: SELECT mCode AS m, AVG(grade) AS a FROM G GROUP BY mCode HAVING a > 10
+OUT: [('A', 15.0), ('B', 30.0)]
+
+>>> [ORDER BY can use SELECT alias (standard)]
+SQL: SELECT mCode AS m, AVG(grade) AS a FROM G GROUP BY mCode ORDER BY a DESC
+OUT: [('B', 30.0), ('A', 15.0)]
+
+==========================================================================
+## L10 appendix: UPDATE/DELETE with subquery
+==========================================================================
+
+>>> [UPDATE with subquery]
+SQL: SELECT * FROM Grade
+OUT: [(1, 'A', 10), (2, 'A', 25), (3, 'B', 35)]
+
+>>> [DELETE with condition]
+SQL: SELECT * FROM Grade
+OUT: [(1, 'A', 10), (2, 'A', 25), (3, 'B', 35)]

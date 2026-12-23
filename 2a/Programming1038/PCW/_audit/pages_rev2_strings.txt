@@ -1,0 +1,185 @@
+
+================ Lec03-1_arrays.txt PAGE 21 ================
+Writing Strings: examples
+
+   char str[10];
+   str[0] = 'a';
+   printf("%s\n", str);
+
+   char str[10] = {0};
+   str[0] = 'a';
+   printf("%s\n", str);
+
+   char str[10];
+   str[0] = 'a';
+   str[1] = '\0';
+   printf("%s\n", str);
+
+
+
+
+                            21 / 29
+
+
+
+================ Lec03-1_arrays.txt PAGE 23 ================
+Read Strings
+• scanf() reads characters until it encounters a
+  space character i.e., space, tab or new line
+  character
+• Then appends a null character at the end of
+  the string
+
+
+
+
+                                                   23 / 29
+
+
+
+================ Lec03-1_arrays.txt PAGE 24 ================
+Read Strings (2)
+
+#include <stdio.h>
+int main(void)
+{
+  char name[20];
+  printf("Enter name: ");
+  scanf("%s", name);
+  printf("Your name is %s.", name);
+  return 0;
+}
+                  Output:
+                  Enter name: Dennis Ritchie
+                  Your name is Dennis.
+
+                                               24 / 29
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 8 ================
+    Declaring a string in C is as simple as declaring a
+     one-dimensional array.
+                    char string_name[size];
+    In the above syntax string_name is any name given
+     to the string variable and size is used to define the
+     length of the string, i.e the number of characters the
+     string will store.
+    There is an extra terminating character which is the
+     Null character (‘\0’) used to indicate the
+     termination of a string that differs strings from
+     normal character arrays.
+
+
+2026.11.10     COMP1038.PGA: Stings      Slide: 8
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 10 ================
+   A string in C can be initialized in different ways. Below are the examples to declare a string with
+   the name str and initialize it with “Nottingham”.
+   1. Assigning a string literal without size
+        ▪   String literals can be assigned without size. Here, the name of the string str acts as a pointer because
+            it is an array.
+            char str[ ] = “Nottingham”;
+   2.   Assigning a string literal with a predefined size
+        ▪   String literals can be assigned with a predefined size. But we should always account for one extra
+            space which will be assigned to the null character. If we want to store a string of size n then we
+            should always declare a string with a size equal to or greater than n+1.
+            char str[50] = “Nottingham”;
+   3.   Assigning character by character with size
+        ▪   We can also assign a string character by character. But we should remember to set the end character
+            as ‘\0’ which is a null character.
+            char str[11] = { 'N','o','t','t','i','n','g','h','a','m','\0'};
+   4. Assigning character by character without size
+        ▪   We can assign character by character without size with the NULL character at the end. The size of
+            the string is determined by the compiler automatically.
+            char str[ ] = { 'N','o','t','t','i','n','g','h','a','m','\0'};
+
+    Note: When a sequence of characters enclosed in the double quotation marks is encountered by
+    the compiler, a null character ‘\0’ is appended at the end of the string by default.
+
+
+
+2026.11.10                        COMP1038.PGA: Stings                        Slide: 10
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 12 ================
+    The C language does not provide an inbuilt data
+      type for strings, but it has an access specifier “%s”
+      which can be used to print and read strings directly.
+
+
+
+
+     %s reads a string into a character array given the array name or start address. It
+     ends the string with ‘\0’
+
+
+
+2026.11.10          COMP1038.PGA: Stings                  Slide: 12
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 13 ================
+   ▪ Reading a string character-by-character
+
+
+
+
+                         Note that character strings read in %s format end with ‘\0’
+
+        Read the string character-by-character
+
+
+
+
+2026.11.10          COMP1038.PGA: Stings                  Slide: 13
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 26 ================
+     sprintf()
+         ▪ Writes a string to another
+           string e.g. array, instead of
+           screen.
+         ▪ Syntax:       A pointer to a null-
+                                   terminated string that                                              String to be
+                                   contains the text to                                                written.
+                                   be written to the         Additional
+Returns the                        string str. This string   arguments
+number of          A pointer to    may contain format        that
+characters         an array of     specifiers that dictate   correspond                  Character array to
+written to the     characters      how subsequent            to the                      write the string.
+string str,        where the       arguments are             format
+excluding the      resulting       converted and             specifiers in
+null-terminating   string will     formatted into the        the format
+character.         be stored.      resulting string.         string.
+
+
+        int sprintf(char *str, const char *format, ...);
+
+
+
+2026.11.10                        COMP1038.PGA: Stings                       Slide: 26
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 35 ================
+      In C programming, String is a 1-D array of characters and is defined as an
+       array of characters. But an array of strings in C is a two-dimensional array
+       of character types. Each String is terminated with a null character (‘\0’). It
+       is an application of a 2d array.
+
+
+
+
+                                                                      Source: https://www.geeksforgeeks.org/
+
+
+
+
+2026.11.10          COMP1038.PGA: Stings                Slide: 35
+
+

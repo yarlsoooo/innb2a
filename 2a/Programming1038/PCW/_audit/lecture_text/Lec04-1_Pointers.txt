@@ -1,0 +1,818 @@
+                                                             5000    10
+COMP1038 · PROGRAMMING AND ALGORITHMS
+
+
+
+
+Pointers
+                                                             5004
+
+
+
+                                                             5008   5000
+Part 1: Addresses, pointers and the two operators that run
+them                                                         5012
+
+
+
+Created by Nazia Anwar                                       5016
+Lecture 4-1 · Autumn 2026
+WARM-UP
+
+The house and its address
+
+
+                                                          A sheet of paper with “42
+          The house                   Its address         University Rd” is not a house.
+
+      Alice lives inside           42 University Rd       But it lets you find the house,
+          = the VALUE               = the ADDRESS
+                                                          visit it, even repaint it.
+
+
+
+
+    In C, a pointer is that sheet of paper.
+    It does not hold the data. It holds where the data lives.
+
+
+                                                                                        2
+WARM-UP
+
+Puzzle: what does this print?
+
+                                                   VOTE NOW
+   int x = 5;
+   int *p = &x;                                     A 5
+   *p = 9;
+   printf("%d\n", x);                               B 9
+
+
+                                                    C compile error
+  x was never assigned 9. Or was it?
+  We will come back to this slide in 20 minutes.
+
+
+
+
+                                                                      3
+ROADMAP
+
+Today: from addresses to pointers
+
+
+      1                            2                          3                           4
+    Memory and                  What a pointer is           The two operators           Practice
+    addresses
+    Where do variables live?    Declare it, initialise it   & (where?) and * (what is   Seven predict-the-output
+                                                            there?)                     questions
+
+
+
+BY THE END YOU CAN
+
+■   Explain what an address and a pointer are in your own words
+■   Use & and * correctly, and trace code that uses them
+■   Spot the four classic pointer bugs before the compiler (or a crash) does
+
+
+
+                                                                                                                   4
+1 · MEMORY AND ADDRESSES
+
+Memory is a long row of numbered lockers
+
+ ADDRESS
+
+     5000            5001    5002        5003         5004         5005        5006   5007
+
+
+
+
+ one cell = 1 byte
+
+
+
+ ■ Every byte has a unique number: its address.
+
+ ■ The computer finds data by address, just like finding a locker by its number.
+
+ ■ Addresses are usually printed in hexadecimal (e.g. 0028FEC0).
+
+
+
+
+                                                                                             5
+1 · MEMORY AND ADDRESSES
+
+One int takes four lockers
+
+                                                      The compiler reserves 4 consecutive bytes and stores 10
+  int a = 10;                                         in them.
+                                                      The address of a is the address of its first byte: 5000.
+
+
+     4998              4999              5000              5001          5002      5003         5004         5005
+
+
+                                          10                0              0        0
+
+
+                                                            4 bytes = one int
+
+
+ Bytes 5001–5003 hold 0 because 10 is small (little-endian layout).
+
+
+
+
+                                                                                                                    6
+1 · MEMORY AND ADDRESSES
+
+Every variable: name, value, address
+
+                                            The & operator gives you the address of a
+  int ID = 2017233;
+                                            variable.
+  printf("%d\n", ID);
+  printf("%p\n", (void *)&ID);              On csubuntu a run prints something like
+                                            0x7ffd5c2e9a4c.
+
+
+  NAME                     VALUE                          ADDRESS
+
+
+  ID                       2017233                        &ID
+  what you type            what is stored                 where it is stored
+
+
+
+
+                                                                                        7
+2 · WHAT A POINTER IS
+
+A pointer is a variable that stores an address
+
+    POINTER = contact card                                            ORDINARY VARIABLE = the person
+
+
+    It does not contain the person.                                   It holds the real data.
+    It tells you where to find them.                                  (a number, a letter...)
+
+
+
+
+  WHAT POINTERS UNLOCK
+
+     Pass by reference                      Functions as data                        Dynamic structures
+     let a function change your variables   pass functions to other functions        linked lists, stacks, queues, trees
+
+
+
+
+                                                                                                                           8
+2 · WHAT A POINTER IS
+
+Declaring a pointer
+
+                                                                           WATCH OUT
+  int    *int_ptr;                  // points to an int
+  double *double_ptr;               // points to a double
+  char   *char_ptr;                 // points to a char                      int *a, b;
+
+                                                                           a is a pointer to int.
+ HOW TO READ IT                                                            b is a plain int!
+                                                                           Each pointer variable needs its own *.
+
+   int *p; → “p is a pointer to int”
+
+
+ The type matters: an int * should only point at ints, so the compiler     Pointer size: 4 bytes on 32-bit, 8 bytes on
+ knows how many bytes to read.                                           64-bit systems.
+
+
+
+
+                                                                                                                         9
+2 · WHAT A POINTER IS
+
+Initialising a pointer
+
+                                                                    THREE STATES OF A POINTER
+  int a = 0;
+  int *ptr = &a;                 // points at a                       Points at a variable
+  int *safe = NULL;              // points at nothing                 safe to use with *
+  int *bad;                      // garbage address!
+                                                                      NULL
+                                                                      points to nothing (preferred over 0)
+
+
+                                                                      Uninitialised
+   Rule of thumb
+                                                                      random address: never use it
+   Not sure where it should point yet? Start it at NULL.
+   Using an uninitialised pointer can cause a segmentation fault.
+
+
+
+
+                                                                                                             10
+2 · WHAT A POINTER IS
+
+Picture it: px holds the address of x
+
+     int x = 5;          // a normal int
+     int *px;             // a pointer to int
+     px = &x;             // px holds &x
+                                                                  px                                       x
+                                                                                    points to
+
+
+ ■   px is itself a variable, with its own address.
+                                                           0028FEC0                                       5
+ ■   Its value happens to be the address of x.              at 0039AED8                             at 0028FEC0
+
+ ■ We draw an arrow instead of the number to keep it
+ readable.
+                                                       Addresses will differ on your machine; the idea does not.
+
+
+
+
+                                                                                                                   11
+2 · WHAT A POINTER IS
+
+See it run: a simple pointer
+
+                                              OUTPUT
+  #include <stdio.h>
+                                                &a    = 0x7ffd5c2e9a4c
+  int main(void)                                aPtr = 0x7ffd5c2e9a4c
+  {                                             a     = 7
+      int a = 7;
+                                                *aPtr = 7
+      int *aPtr = &a;
+
+       printf("&a    = %p\n", (void *)&a);
+       printf("aPtr = %p\n", (void *)aPtr);     Notice
+       printf("a     = %d\n", a);
+       printf("*aPtr = %d\n", *aPtr);           &a and aPtr are the same address.
+       return 0;                                a and *aPtr are the same value.
+  }
+                                                & and * undo each other: &*aPtr == aPtr
+
+
+
+                                              On csubuntu: gcc -Wall demo.c -o demo && ./demo
+                                              (the address changes every run)
+
+        LIVE DEMO                                                                               12
+3 · THE TWO OPERATORS
+
+Two routes to the same value
+
+  int Y = 1;
+  int *Yptr;
+  Yptr = &Y;
+                                                         Yptr                          Y
+  printf("%d\n", Y);
+  printf("%d\n", *Yptr);
+                                                         100                           1
+                                                        pointer                 at address 100
+
+   Both printf lines print 1.
+   A name reaches a value directly; a pointer      indirect: via the pointer   direct: by name
+   reaches it indirectly. Following a pointer is
+   called indirection.
+
+
+
+
+                                                                                                 13
+3 · THE TWO OPERATORS
+
+Two operators run everything
+
+
+                    address-of                                             dereference
+   &                “Where do you live?”                      *            “Go there and look inside.”
+
+
+   &x is the address of x                                     *p is the value at the address in p
+   Use it to fill a pointer: p = &x;                          Read it or write it: *p = 7;
+   Works on variables only: &5 is not allowed.
+
+
+
+
+   One symbol, several jobs. In a declaration int *p it means “p is a pointer”. In an expression *p it means
+   “follow the pointer”. (And a * b is plain multiplication.)
+
+
+                                                                                                               14
+3 · THE TWO OPERATORS
+
+Quick check: fill in the blanks
+
+                                     EXPRESSION   VALUE
+  int num = 50;
+  int *ptr = &num;
+                                     num                  ?
+ Assume num lives at address 1002.
+                                     &num                 ?
+
+           Vote now                  ptr                  ?
+
+                                     *ptr                 ?
+
+
+
+                                                              15
+3 · THE TWO OPERATORS
+
+Quick check: answers
+
+                                      EXPRESSION   VALUE
+  int num = 50;
+  int *ptr = &num;
+                                      num                  50
+
+ Same colour, same value:             &num             1002
+ &num and ptr are both the address.
+ num and *ptr are both the data.      ptr              1002
+
+                                      *ptr                 50
+
+
+
+                                                                16
+3 · THE TWO OPERATORS
+
+Dereferencing: read through a pointer
+
+  int x = 5;
+  int *p = &x;
+                                                       p                                   x
+  printf("%d\n", *p);             // 5
+
+                                                 0028FEC0                                  5
+   *p   == 5
+                                                  at 0039AED8                         at 0028FEC0
+   p    == &x   (0028FEC0)
+   &p   == 0039AED8 (p has an address too)
+
+                                             *p reads the value stored at the address inside p.
+
+
+
+
+                                                                                                    17
+3 · THE TWO OPERATORS
+
+Dereferencing: write through a pointer
+
+  int x = 5;
+  int *p = &x;
+
+  *p = 7;     // write via p                   p              x
+  printf("x is %d\n", x);
+                                           0028FEC0           5
+                                                              7
+                                           at 0039AED8   at 0028FEC0
+
+   Back to the puzzle
+                                                         was 5, now 7
+   *p = 9; writes into x, so x prints 9.
+   Answer B.
+
+
+
+
+       LIVE DEMO                                                        18
+3 · THE TWO OPERATORS
+
+A pointer can point somewhere else
+
+  int a = 1, b = 2;                                        a
+  int *p = &a;    // p → a
+  p = &b;         // p → b
+                                                           1
+                                                      fixed address
+                                                                           p
+
+
+
+   A variable's address never changes.                                           a
+                                                                      address of b
+                                                           b
+   Values can.
+   For a pointer, changing its value means changing
+   where it points.                                        2
+                                                      fixed address
+
+
+                                                                                     19
+AVOID THE CRASH
+
+Four classic pointer mistakes
+
+   1 Uninitialised pointer                                 2 Dereferencing NULL
+
+   int *p;                                                 int *p = NULL;
+   *p = 5;         //                                      *p = 5;     //
+
+   p holds garbage: writes to a random address.            Guard first: if (p != NULL) { ... }
+
+
+
+
+   3 Forgetting the star                                   4 int *a, b;
+
+   int x = 3, *p = &x;                                     int *a, b;
+   printf("%d", p); //                                     // b is a plain int
+
+   Wrong format: %d expects an int, so this is undefined   Write one declaration per pointer: clearer.
+   behaviour. Use *p.
+
+
+
+        LIVE DEMO                                                                                        20
+REAL-WORLD STORY
+
+Why this matters: Heartbleed (2014)
+
+ A SERVER ECHOES BACK WHAT YOU SEND                                                 WHAT HAPPENED
+
+                                                                                    ■   OpenSSL, disclosed April 2014
+   You send: “BIRD” and claim its length is 500                                     ■   One missing bounds check
+                                                                                    ■ Up to ~64 KB of server memory leaked per
+ server copies 500 bytes, no length check
+                                                                                    request
+                                                                                    ■   Passwords, cookies, even private keys
+
+   B         I         R         D        pw        key      cook       ...
+
+        what you really sent                 the server’s other memory
+
+
+
+   A pointer reads wherever you aim it. C does not stop you, so you must check.
+   Tony Hoare called the null reference his “billion-dollar mistake” (QCon 2009).
+
+
+
+                                                                                                                                 21
+AVOID THE CRASH
+
+The sneaky one: spacing can break your code
+ GOOD SPACING
+
+
+  *average = *total / *count;                  /* compute the average */
+
+
+ POOR SPACING
+
+
+  *average=*total/*count;                      /* compute the average */
+
+
+
+
+   Compile error. The compiler sees /* in total/*count and thinks a comment has started.
+   Always put spaces around operators; it makes pointer code safe and readable.
+
+
+
+
+                                                                                           22
+PRACTICE TIME
+
+
+
+Seven questions. No compiler.
+
+   1     Predict                   2     Vote                     3      Reveal
+  Work it out alone. Draw boxes   Vote now and watch the class   We trace it together, step by step.
+  and arrows on paper.            results.
+
+
+
+
+                                                                                                       23
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q1: What is the output?
+
+                                               30 seconds
+  int *ptr, a;
+  a = 10;                           Predict the output on paper first.
+                                    30 seconds.
+  ptr = &a;                         Vote now, then we reveal.
+  printf("Val = %d\n", *ptr);
+
+
+
+
+                                                                  24
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q1: Answer
+
+                                    OUTPUT
+    int *ptr, a;                     Val = 10
+    a = 10;
+    ptr = &a;
+    printf("Val = %d\n", *ptr);
+
+WHY
+■   ptr = &a points ptr at a.
+■   *ptr is a, which holds 10.
+
+
+
+
+                                                25
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q2: What is the output?
+
+
+  int *pc, c;                                  30 seconds
+
+  c = 5;                            Predict the output on paper first.
+  pc = &c;                          30 seconds.
+                                    Vote now, then we reveal.
+  c = 1;
+  printf("%d\n", c);
+  printf("%d\n", *pc);
+
+
+
+
+                                                                  26
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q2: Answer
+
+                                                           OUTPUT
+    int *pc, c;                                             1
+    c = 5;                                                  1
+    pc = &c;
+    c = 1;
+    printf("%d\n", c);
+    printf("%d\n", *pc);
+
+
+WHY
+■   c = 1 overwrites the 5 in the same box pc points at.
+■   Same box, so both prints give 1.
+
+
+
+
+                                                                    27
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q3: What is the output?
+
+  int *pc, c, d;                               30 seconds
+
+  c = 5;                            Predict the output on paper first.
+  d = -15;                          30 seconds.
+  pc = &c;                          Vote now, then we reveal.
+
+  printf("%d\n", *pc);
+  pc = &d;
+  printf("%d\n", *pc);
+
+
+
+
+                                                                  28
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q3: Answer
+
+                                               OUTPUT
+    int *pc, c, d;
+                                                5
+    c = 5;                                      -15
+    d = -15;
+    pc = &c;
+    printf("%d\n", *pc);
+    pc = &d;
+    printf("%d\n", *pc);
+
+
+WHY
+■   pc first points at c: prints 5.
+■   pc = &d re-aims the pointer: prints -15.
+
+
+
+                                                        29
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q4: What is the output?
+
+  int *pc, c;                                            30 seconds
+  c = 22;
+  printf("Address of c: %p\n", (void *)&c);    Hint: do the addresses change?
+  printf("Value of c: %d\n\n", c);             Do the values?
+  pc = &c;
+                                               Vote now, then we reveal.
+  printf("Address in pc: %p\n", (void *)pc);
+  printf("Value at *pc: %d\n\n", *pc);
+  c = 11;
+  printf("Value at *pc: %d\n\n", *pc);
+  *pc = 2;
+  printf("Value of c: %d\n", c);
+
+
+
+
+                                                                           30
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q4: Answer
+
+                                                             OUTPUT
+    int *pc, c;
+    c = 22;                                                   Address of c: 0x7ffd6e93fa4c
+    printf("Address of c: %p\n", (void *)&c);                 Value of c: 22
+    printf("Value of c: %d\n\n", c);
+    pc = &c;
+                                                              Address in pc: 0x7ffd6e93fa4c
+    printf("Address in pc: %p\n", (void *)pc);
+    printf("Value at *pc: %d\n\n", *pc);                      Value at *pc: 22
+    c = 11;
+    printf("Value at *pc: %d\n\n", *pc);                      Value at *pc: 11
+    *pc = 2;
+    printf("Value of c: %d\n", c);
+                                                              Value of c: 2
+
+
+WHY
+■   A is the same address each time (e.g. 0x7ffd5c2e9a4c).
+■   c = 11: *pc follows and shows 11.
+■   *pc = 2: writes into c, so c is 2.
+                                                                                             31
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q5: What is the output?
+
+
+  int i = 0, *ptr = &i;                        30 seconds
+
+  printf("*ptr = %d\n", *ptr);      Hint: how does the ? : operator
+  *ptr = *ptr ? 10 : 20;            treat 0?
+                                    Vote now, then we reveal.
+  printf("*ptr = %d\n", *ptr);
+
+
+
+
+                                                                 32
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q5: Answer
+
+                                                        OUTPUT
+    int i = 0, *ptr = &i;                                *ptr = 0
+    printf("*ptr = %d\n", *ptr);                         *ptr = 20
+    *ptr = *ptr ? 10 : 20;
+    printf("*ptr = %d\n", *ptr);
+
+
+WHY
+■   *ptr is 0, which is false in C.
+■   So ? : picks 20 and stores it into i through ptr.
+
+
+
+
+                                                                     33
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q6: What is the output?
+
+  int *ptr1, *ptr2, *ptr3;                      30 seconds
+  int i = 10, j = 20, k = 30;
+                                    Hint: = evaluates right to left.
+  ptr1 = &i;
+                                    Vote now, then we reveal.
+  ptr2 = &j;
+  ptr3 = &k;
+  *ptr1 = *ptr2 = *ptr3;
+  k = i + j;
+  printf("%d\n", *ptr3);
+
+
+
+
+                                                                       34
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q6: Answer
+
+                                                                     OUTPUT
+    int *ptr1, *ptr2, *ptr3;
+                                                                      60
+    int i = 10, j = 20, k = 30;
+    ptr1 = &i;
+    ptr2 = &j;
+    ptr3 = &k;
+    *ptr1 = *ptr2 = *ptr3;
+    k = i + j;
+    printf("%d\n", *ptr3);
+
+
+WHY
+■ *ptr1   = *ptr2 = *ptr3 runs right to left: j = 30, then i = 30.
+
+■   k = i + j gives 60.
+■   *ptr3 is k, so it prints 60.
+
+                                                                              35
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q7: What is the output?
+
+  int *ptr1, *ptr2, *ptr3;                                    30 seconds
+  int i = 10, j = 20, k = 30;
+  ptr1 = &i;                                       Hint: update values in order, one
+  i = 100;                                         line at a time.
+  ptr2 = &j;                                       Vote now, then we reveal.
+  j = *ptr2 + *ptr1;
+  ptr3 = &k;
+  k = *ptr3 + *ptr2;
+  printf("%d\n %d\n %d\n", *ptr1, *ptr2, *ptr3);
+
+
+
+
+                                                                                 36
+YOUR TURN · PREDICT, VOTE, REVEAL
+
+Q7: Answer
+
+                                                           OUTPUT
+    int *ptr1, *ptr2, *ptr3;
+    int i = 10, j = 20, k = 30;                             100
+    ptr1 = &i;                                               120
+    i = 100;                                                 150
+    ptr2 = &j;
+    j = *ptr2 + *ptr1;
+    ptr3 = &k;
+    k = *ptr3 + *ptr2;
+    printf("%d\n %d\n %d\n", *ptr1, *ptr2, *ptr3);
+
+
+
+WHY
+■   i = 100, so *ptr1 is 100.
+■   j = 20 + 100 = 120
+■   k = 30 + 120 = 150
+■   Spaces in the format string give the leading spaces.
+                                                                    37
+WRAP-UP
+
+Recap: five things to remember
+
+   1      Memory has addresses           Every byte is numbered; a variable lives at one.
+
+
+
+   2      A pointer stores an address    It is a variable whose value is where something lives.
+
+
+
+   3      & asks “where?”                &x is the address of x.
+
+
+
+   4      * says “go there”              *p reads or writes the data at that address.
+
+
+
+   5      Initialise, then dereference   Use NULL when unsure; never use a garbage pointer.
+
+
+
+                                                                                                  38
+THINK ABOUT IT
+
+
+How could a function change a variable that
+belongs to its caller?
+
+NEXT LECTURE
+
+const pointers · pointers and arrays · strings · pointer arithmetic
+
+
+
+
+                                                                      39
+

@@ -1,0 +1,23 @@
+// StockFlow helper: SfAdd16C
+// 16-bit adder that also reports the carry-out of bit 15.
+//
+// Built-in first: the sum and its sign bit come from the built-in ALU (ng is
+// exactly bit 15 of out), and the carry itself follows from the classic
+// carry-out identity
+//     carry = (a15 & b15) | ((a15 ^ b15) & ~sum15)
+// which needs no extra adder.
+CHIP SfAdd16C {
+    IN a[16], b[16];
+    OUT s[16], carry;
+
+    PARTS:
+    // out = a + b, ng = bit 15 of the sum
+    ALU(x=a, y=b, zx=false, nx=false, zy=false, ny=false, f=true, no=false,
+        out=s, ng=sumMsb);
+
+    And(a=a[15], b=b[15], out=bothOne);
+    Xor(a=a[15], b=b[15], out=differ);
+    Not(in=sumMsb, out=notSumMsb);
+    And(a=differ, b=notSumMsb, out=carryIfDiffer);
+    Or(a=bothOne, b=carryIfDiffer, out=carry);
+}

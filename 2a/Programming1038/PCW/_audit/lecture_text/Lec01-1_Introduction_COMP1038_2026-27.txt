@@ -1,0 +1,768 @@
+COMP1038 (formerly AE1PGA)
+
+
+Programming and Algorithms
+Lecture 1: Module Introduction & C Overview
+
+Prof. George Zhou · Dr. Pushpendu Kar · Dr. Nazia Anwar
+Academic Year 2026–2027
+
+
+
+                                                          1
+What do all of these have in common?
+
+
+
+         Linux                   Python                         Git   SQLite     Your phone's   Car engine
+                                (CPython)                                          OS kernel    controllers
+
+
+
+
+                                       Answer: they are all built (mostly) in C
+                                   Learn C and you can see how everything underneath works
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                 2
+Today's plan
+
+                    Part 1                                          Break               Part 2
+                    50 min                                          10 min              50 min
+
+   Welcome, module                                       Stretch, coffee,    Meet C: history, tools,
+   essentials,                                           and a C puzzle      your first program,
+   what is a program?                                                        live debugging
+   what is a language?
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                          3
+By the end of today you will be able to…
+
+             Explain what a program and a programming language are
+
+
+             Compare machine, assembly and high-level languages
+
+
+             Describe the six phases from source code to a running program
+
+
+             Write, compile & run your first C program
+
+
+             Read a compiler error and fix it
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                4
+Meet your module conveners
+
+
+                    GZ                                               PK                NA
+
+       Prof. George Zhou                                    Dr. Pushpendu Kar     Dr. Nazia Anwar
+                 Convener                                          Convener           Convener
+         Office: PMB 341-D                                      Office: PMB 448    Office: PMB 436
+
+
+Office hours & contact details: see the module Moodle page
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                        5
+The module at a glance
+
+                      Module code                               Moodle = main source
+                      COMP1038 in Campus Solutions              Slides, lab sheets, coursework,
+                      (you will also see the old code           deadlines and announcements
+                      AE1PGA)
+
+
+
+                      Module specification                      Forum first
+                      Official aims, outcomes and               Questions go on the Moodle forum
+                      assessment (link in the notes)            so everyone benefits
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                      6
+This module is non-compensatable
+
+
+                               If you fail this module, you cannot continue on your
+                               Honours degree, whatever your results in other modules.
+                               A strong mark elsewhere cannot make up for a fail here.
+
+
+So, from week 1:
+
+                                                                                         Read the CS
+                Attend every                            Code a little   Ask early on
+                lab                                                                      handbook
+                                                        every day       the forum
+                                                                                         rules
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                          7
+How you will be assessed
+
+                                                                     CW1 – programming assignment              30%
+               25%
+                                              30%
+                                                                     CW2 – programming assignment              45%
+                            75%
+                          coursework                                 Exam                                      25%
+
+                                                                CW1: weeks 6–8 CW2: weeks 8–11
+                           45%
+                                                                      Don't panic: the labs build the skills you
+                                                                      need
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                        8
+How to do well in this module
+
+
+
+   Type the code                           Use the labs         Start early            Embrace errors
+   Run every example                       Labs are where you   Small daily steps on   Every error
+   yourself. Change it.                    practise and get     coursework beat        message is a clue,
+   Break it. Fix it.                       help one-to-one.     one all-nighter.       not a failure.
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                               9
+Our textbook
+
+                                                       C How to Program, 8th Edition
+
+         C                                             Paul Deitel & Harvey M. Deitel · Pearson International, 2016
+
+                                                         • Lectures follow this book: look for the Deitel 8e § tag on
+         How to Program
+                                                           each slide
+                                                         • Chapters 1–14 are relevant (Ch. 15+ is C++)
+         8th Edition                                     • Newest edition: 9th ed. (2022), also fine to use
+         Paul Deitel                                     • We won't cover everything in lectures, so read alongside
+         Harvey M. Deitel
+                                                                Reading technical documentation is a skill you will build
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                               10
+Getting help and feedback
+
+
+
+      Moodle forum                             Lab sessions          Practice tasks         Coursework
+  Ask & answer questions                     Help from staff and   Unassessed exercises   Written feedback on
+     (emails get reposted                    TAs while you code      to check yourself      CW1 and CW2
+             here)
+
+
+
+                    Before you ask: check your notes, the textbook and the forum.
+                    When you ask: say what you tried + the exact error + a small code sample.
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                   11
+Using AI coding assistants
+
+   Good uses                                                    Risky / not allowed
+     • Explain an error message                                 • Generating your coursework answers
+     • Explain a concept another way                            • Submitting code you can't explain
+     • Generate extra practice questions                        • Skipping the practice the exam needs
+     • Review code you wrote yourself                           • Breaking the rules in the coursework
+                                                                  brief
+
+
+
+
+            Rule of thumb: if you couldn't rewrite it without the AI, you haven't learned it yet
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                            12
+Module goals
+
+
+
+
+    Programming language                                        Programming in C              Algorithms
+          concepts
+        The ideas that every                                 Write, compile, test and   How a good algorithm turns
+       language shares: data,                               debug real C programs on    a problem into an efficient
+     control, functions, memory                                       Linux                     program
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                         13
+Your roadmap: weeks 1–12
+ Week 1 5 Oct               Week 2 12 Oct             Week 3 19 Oct   Week 4 26 Oct   Week 5 2 Nov      Week 6 9 Nov
+ Intro & C                  Selection &               Arrays          Pointers        Functions         Strings
+ overview                   iteration
+ Ch. 1, 2                   Ch. 3, 4                  Ch. 6           Ch. 7           Ch. 5             Ch. 8, 9
+
+                                                                                                            CW1 starts
+
+
+
+ Week 7 16 Nov              Week 8 23 Nov             Week 9 30 Nov   Week 10 7 Dec   Week 11 14 Dec    Week 12 21 Dec
+ Structures                 Data structures           Files           Extended        Adv. pointers &   Self-study
+                                                                      example         review            week
+ Ch. 10                     Ch. 12                    Ch. 9, 11                       Ch. 14
+                                 CW1 ends
+                                                                                          CW2 ends
+                                 CW2 starts
+
+
+
+       You are here: Week 1. Chapters = Deitel 8e pre-reading. Exact schedule may vary: see Moodle
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                            14
+Skills you will build
+The problem-solving cycle                                                       Professional tools
+                                                                                     X2Go Client remote Linux desktop
+
+                                                                                     csubuntu the School's Linux server
+   Analyse               Design                 Test              Debug
+ the problem            a solution          it is correct       what is wrong        WinSCP copy files to / from your PC
+
+                                                                                     Sublime Text programmer's text editor
+Repeat until it works: real programmers go round this
+loop many times a day.                                                               Linux command line ls, cd, ./program
+
+                                                                                     gcc the C compiler
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                                15
+   Part 1 · Big ideas
+
+
+   What is a program?
+   Code, data, input and output
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027   16
+A program is like a recipe
+A program is an organised list of instructions that makes the computer behave in a
+predetermined way.
+
+                  Ingredients                                       Directions
+                  = data (variables)                                = code (statements)
+
+
+
+         slices         8                                       1. cut the pizza into slices
+         price          9.99                                    2. share them between 2 people
+         size           large                                   3. say how many each gets
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                 Deitel 8e §1.2, §2.2   17
+Input → Process → Output
+
+                Input                                             Process                    Output
+
+
+                 Keyboard                                                                         Screen
+
+
+                 Mouse                                                                            Printer
+                                                                  CPU runs
+                 Files / disk                                   your program                      Files / disk
+
+
+I/O = any operation or device that moves data into or out of a computer
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                  Deitel 8e §1.2.2                  18
+How does a program get its data?
+
+                                                                                                    Command-line
+                  Interactive                                       Batch
+                                                                                                    args
+   User types data while                                 All data comes from files,   Extra data given when the
+   the program runs                                      the network, etc.            program starts
+
+
+
+
+       Enter your age: 19                                   $ ./grades < marks          $ gcc welcome.c -o welcome
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                          Deitel 8e §1.9.7              19
+Quick check: which type is it?
+
+                                                                    A bank calculating
+                               An ATM asking for your
+       1                       PIN
+                                                                2   everyone's interest
+                                                                    overnight
+
+
+
+                               zip -r backup.zip
+       3                       photos
+                                                                4   A video game
+
+
+
+
+           Discuss with your neighbour for 60 seconds
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                             20
+What is a programming language?
+
+                    A way of explaining to the computer what we want it to do, at a level
+                    humans can understand
+
+Different languages make different things easy:
+
+
+                C                                      Python          JavaScript                    SQL
+
+   Operating systems,                     Data science,         Web pages                   Querying
+   embedded devices                       AI, scripting         and web apps                databases
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                       Deitel 8e §1.4         21
+High-level vs low-level languages
+   Python, Java                                                   gross = base + overtime
+   high-level
+
+
+       C                                                          grossPay = basePay + overTimePay;
+       high-level, close to hardware
+
+
+           Assembly                                               load basepay       add overpay         store grosspay
+           English-like abbreviations
+
+
+                Machine language                                  +1300042774       +1400593419        +1200274027
+                numbers (1s and 0s)
+
+                                                                Same task in every row: gross pay = base pay + overtime
+  Translators: compiler, assembler, interpreter
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                    Deitel 8e §1.4           22
+Concepts exist independently of languages
+
+
+                   In human languages                                   In programming languages
+
+   Concept: a verb ("to run")                                   Concept: show a message
+
+
+
+         English run                                              C      printf("Hi\n");
+         Spanish correr                                           Python print("Hi")
+                                                                  Java   System.out.println("Hi");
+         Mandarin 跑 (pǎo)
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                        23
+Think – Pair – Share
+
+
+                            Python is easier to write. So why should we learn C
+                            in 2026?
+
+
+                    Think                                       Pair           Share
+                    1 min on your                               1 min with a   A few answers to
+                    own                                         neighbour      the room
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                     24
+Part 1 recap
+
+             Moodle is the main source; post questions on the forum
+
+
+             COMP1038 is non-compensatable: keep up from week 1
+
+
+             75% coursework (CW1 30% + CW2 45%), 25% exam
+
+
+             Program = data (variables) + code (statements)
+
+
+             C: high-level, but the closest to the hardware
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027         25
+                                    10-minute break
+                                    Stretch, grab a drink and try this puzzle
+
+                                        What does this print?
+
+                                        printf("%d\n", 7 / 2);
+                                        A) 3.5                  B) 3   C) 4   D) error
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                            26
+   Part 2
+
+
+   Meet C
+   History, tools and your first program
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027   27
+Break puzzle: the answer is B) 3
+
+     printf("%d\n", 7 / 2);                                     int ÷ int = int
+     // prints 3
+                                                                The fractional part is thrown away: C
+                                                                truncates.
+     printf("%.1f\n", 7.0 / 2);
+     // prints 3.5
+
+
+
+                       Big idea: in C, the type of your data changes the result. We'll see why in
+                       Lecture 1-2 later today.
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                 Deitel 8e §2.5            28
+Why C still matters in 2026
+                                                                Operating systems
+                                                                Linux, Windows & macOS kernels
+
+
+
+                   #2
+         most popular language
+                                                                Embedded & IoT
+                                                                Cars, medical devices, smart homes
+
+                                                                Aerospace & robotics
+                                                                Where speed and control matter
+        TIOBE Index, Sept 2026 (10.28%)
+                                                                Other languages
+                                                                Python's interpreter is written in C
+             only Python ranks higher
+                                                                Understanding
+                                                                Memory & hardware: it helps in every language
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                Deitel 8e §1.5, Fig. 1.4   29
+A short history of C
+
+    1967                1970                1972                 1978         1989       1999                 2011         2024
+
+
+
+     BCPL                   B                   C               K&R book       C89        C99                   C11          C23
+     Martin              Ken                Dennis          'Traditional C'     First    Updated            Covered by    Current ISO
+    Richards          Thompson,             Ritchie,                          standard   standard          the textbook    standard
+                      early UNIX           Bell Labs
+
+
+
+
+Over 50 years old and still evolving: GCC 15 uses C23 by default
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                       Deitel 8e §1.5                      30
+C in one sentence
+
+   C is a statically typed, structured, general-purpose, compiled language that
+   formed the basis for many others.
+
+
+
+
+   Statically typed                       Structured             General-purpose                   Compiled
+   Every variable has a                   Built from blocks,     Not tied to one kind of           Translated to machine
+   fixed type, checked by                 functions, loops and   problem                           code before it runs
+   the compiler                           decisions
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                              Deitel 8e §1.5                  31
+C keywords: the language's reserved words
+        auto                    break                     case            char
+                                                                                   New in C23
+       const                 continue                   default            do                 bool
+
+      double                     else                     enum            extern              true
+
+       float                      for                     goto             if                false
+
+                                                                                           nullptr
+         int                     long                  register           return
+                                                                                         constexpr
+       short                   signed                    sizeof           static
+                                                                                            typeof
+      struct                   switch                   typedef           union
+                                                                                      static_assert
+    unsigned                     void                  volatile           while    …and a few more
+    data types                        control flow                other
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                           Deitel 8e §2.6, Fig. 2.15   32
+The edit → compile → run cycle
+
+
+
+           1. Edit                             2. Compile          3. Run                           4. Test
+    Write source code                         gcc turns it into   ./welcome                       Is the output
+         welcome.c                             an executable                                        correct?
+
+
+
+
+                                                                      Logic / runtime error
+                Compile-time error
+                                                                      Runs, but gives the wrong result: go
+                Compiler refuses: go back to Edit
+                                                                      back to Edit
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §1.9                   33
+Behind the scenes: the six phases
+          1                          2                           3         4                   5                     6
+        Edit                  Preprocess                  Compile        Link                Load             Execute
+       editor                    #include                  → object    + libraries            into                CPU runs
+   → welcome.c                   handled                        code   → welcome            memory                   it
+
+
+
+                                            gcc welcome.c -o welcome                                  ./welcome
+
+
+
+                Syntax error (phase 3)                                          Execution-time error (phase 6)
+                breaks the rules of C: compile-time error                       e.g. dividing by zero while running
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                               Deitel 8e §1.9                   34
+Preview of Lab 1: your first program
+            1. Create welcome.c                                       Terminal on csubuntu
+            right-click → Create Document
+                                                                ~/pga$ ls
+            2. Type it in Sublime Text                          welcome.c
+            Fig. 2.1, p.72, then save                           ~/pga$ gcc welcome.c -o welcome
+                                                                ~/pga$ ./welcome
+            3. Open Terminal Here                               Welcome to C!
+            right-click inside the folder
+
+            4. Compile
+            gcc welcome.c -o welcome
+
+            5. Run                                                   Never type -o welcome.c
+            ./welcome                                                gcc would overwrite your source code!
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                      Deitel 8e §1.10.2, §2.2   35
+Your first C program
+                 welcome.c                                          // comments
+                                                                1
+                                                                    ignored by the compiler
+     // Fig. 2.1: fig02_01.c
+     // A first program in C.                                       #include <stdio.h>
+                                                                2
+                                                                    header that declares printf
+     #include <stdio.h>
+                                                                    int main( void )
+                                                                3
+     // function main begins program execution                      every program starts here
+     int main( void )                                               { … }
+     {                                                          4
+                                                                    the function body (a block)
+        printf( "Welcome to C!\n" );
+                                                                    printf( … );
+     } // end function main                                     5
+                                                                    a statement: ends with ;
+                                                                    \n
+                                                                6
+                                                                    escape sequence = newline
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027            Deitel 8e §2.2, Fig. 2.1   36
+Your turn: make it yours
+                                                                Escape sequences you can use
+                   Task (3 min, in pairs)
+                                                                   \n      new line
+   1. Change welcome.c to print your name
+   2. On the next line, print your favourite                       \t      tab
+   food
+   3. Use only one printf                                          \\      a backslash \
+   Stretch: print a "quote"
+                                                                   \"      a double quote "
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §2.2, Fig. 2.2   37
+Live demo: let's break it!
+Predict the error before we compile:
+
+
+      1      Remove a semicolon                                 2   Misspell a function
+
+     printf("Hi\n")                                             print("Hi\n");
+
+
+
+      3      Forget the header                                  4   Rename main
+
+     // #include <stdio.h>                                      int Main(void)
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §2.2   38
+How to read a compiler error
+                 terminal
+
+     welcome.c:8:31: error: expected ';' before '}' token
+         8 |    printf( "Welcome to C!\n" )
+           |                               ^
+           |                               ;
+
+
+
+     welcome.c                               8                   31        error                expected ';'…
+
+        which file                         line                 column   how serious                what's wrong
+
+
+
+   Strategy: fix the first error → check that line and the one before → recompile → repeat
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §1.9.2                  39
+Predict the output #1
+
+                                                                 A)   Welcome to C!
+     #include <stdio.h>
+                                                                 B)   Welcometo C!
+     int main(void) {
+         printf("Welcome");                                      C)   Welcome / to C!
+         printf("to C!\n");
+         return 0; }                                             D)   Error
+
+
+
+                  30 seconds: decide, then vote with your fingers (1–4)
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027             Deitel 8e §2.2, Fig. 2.3   40
+Predict the output #2
+
+                                                                 Hint
+     printf( "C\tis\n" );
+                                                                 \t tab
+     printf( "\"fun\"\n" );
+                                                                 \" double quote
+                                                                 \n new line
+
+
+
+
+                        Write the exact output, then compare with a neighbour
+                        Bonus: how do you print a single \ ?
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027          Deitel 8e §2.2, Fig. 2.2   41
+Top beginner mistakes
+
+
+                  Missing ;                                       Save first                              Warnings
+
+   Every statement ends with ;                           Not saving before compiling         Treat them as errors to fix
+
+
+
+
+                                             Newlines                                  Small steps
+
+                              printf won't add one for you                Compile little and often
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                  Deitel 8e §2.2–2.6          42
+Key takeaways
+
+                                                                Machine → assembly → high-level; C is
+                A program = data (variables) + code
+                                                                the high-level language closest to the
+                (statements) + I/O
+                                                                hardware
+
+
+                Six phases: edit, preprocess, compile,          Every C program starts in main;
+                link, load, execute                             statements end with ;
+
+
+
+                Read the first compiler error carefully;        Non-compensatable: practise every
+                it's a clue                                     week and attend the labs
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                            43
+Coming up next: Lecture 1-2
+                                                                This week's to-do
+                   Lecture 1-2: C Overview
+                                                                     Read Deitel 8e §1.1–1.10, §2.1–2.2
+
+   › Types & variables
+                                                                     Lab 1: check csubuntu access
+   › Maths & relational operators
+   › Selection & loops
+                                                                     Compile & run welcome.c yourself
+   › Functions, blocks & scope
+   › Worked examples: scanf, printf, maths                           Self-Review Exercises 1.1 & 1.2
+
+                                                                     Pre-read Ch. 3–4 for week 2
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                             44
+References & further reading
+ • Deitel, P. & Deitel, H. M. (2016). C How to Program, 8th ed. Pearson International. [Module textbook: followed in
+   lectures]
+ • Deitel, P. & Deitel, H. M. (2022). C How to Program, 9th ed. Pearson. (latest edition)
+ • Gustedt, J. (2025). Modern C, 3rd ed. (covers C23). Manning.
+ • Seacord, R. C. (2024). Effective C, 2nd ed. (covers C23). No Starch Press.
+ • Kernighan, B. W. & Ritchie, D. M. (1988). The C Programming Language, 2nd ed. Prentice Hall. (the classic)
+ • ISO/IEC 9899:2024 Programming languages: C (the C23 standard).
+ • cppreference.com: C language & standard library reference: en.cppreference.com/w/c
+ • GCC 15 manual: gcc.gnu.org/onlinedocs
+ • TIOBE Programming Community Index, September 2026: tiobe.com/tiobe-index
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                                          45
+                                Questions?
+                                Post on the Moodle forum anytime
+                                See you at Lecture 1-2!
+
+                                Next: Lecture 1-2 · C Overview (later today)
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                  46
+

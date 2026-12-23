@@ -1,0 +1,246 @@
+
+================ L02-2_Types.txt PAGE 17 ================
+printf: conversion specifiers
+Specifier    Displays
+%c           a single character
+%d   %i      signed integer
+%u           unsigned integer
+%f           decimal number (6 places by default)
+%e           scientific notation, e.g. 1.2e+03
+%s           a string of characters
+%p           a memory address
+%x           hexadecimal
+%%           the % character
+
+
+                                                    17 / 41
+
+
+
+================ L02-1_CProgram.txt PAGE 10 ================
+Output with printf
+
+Code   Type               Example
+                                     Why it matters
+%d     int                42         printf formats data for the
+                                     screen. The specifier must
+%f     float / double     3.140000   match the variable type.
+
+%.2f   2 decimal places   3.14
+
+%c     one character      A
+
+%s     string             Hello
+
+
+                                                           10 / 24
+
+
+
+================ L02-3_Iteration.txt PAGE 19 ================
+The input buffer
+ typing 1 2 3 at the first prompt               the second prompt did not wait
+
+scanf("%d", &input);   // reads 1               Enter an input: 1 2 3
+scanf("%d", &input);   // reads 2               Enter an input: sum is 3
+// " 3" is left in the buffer
+
+
+
+
+ Key idea
+ scanf takes from the buffer first. It waits for the keyboard only when the
+ buffer is empty.
+
+                                                                                 19 / 30
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 19 ================
+      Standard string input and output functions
+       ▪ String input and output functions belong to stdio.h header file. So,
+         when you will use these functions in your program, you need to include
+         this header file.
+       ▪ String input functions
+          ▪ scanf(): Input a string from a standard keyboard
+          ▪ sscanf(): Input a string from another string
+          ▪ gets(): Input a string from standard keyboard with blank spaces
+          ▪ fgets(): Input a string from standard keyboard/file line-by-line
+       ▪ String output functions
+         ▪ printf(): Print a string to a standard display
+         ▪ fprintf(): Print a string to a standard display/file
+         ▪ sprintf(): Write a string to another string
+         ▪ puts(): Print a string to a standard display and add ‘\n’ at the end of the string
+
+
+
+2026.11.10           COMP1038.PGA: Stings                   Slide: 19
+
+
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 24 ================
+ printf()                                                                          Format
+                                                                                    specifier. %s for
+
+      ▪ Print a string including                                                    string.
+
+
+        blank space to a
+        standard display.
+      ▪ Syntax:
+Returns the number     A string that        A variable number                Character array.
+of characters          may contain          of arguments to be
+printed (excluding
+                       format specifiers    formatted and
+the null byte used
+to end the output to   like %d, %s, etc.,   printed according
+strings) if            which control        to the format
+successful. On         the formatting       string.
+error, it returns a    of subsequent
+negative value.
+                       arguments.
+
+     int printf(const char *format, ...)
+
+
+
+2026.11.10                         COMP1038.PGA: Stings          Slide: 24
+
+
+
+================ Lec03-2_operators.txt PAGE 9 ================
+Not Operator
+• Every non-zero
+  number is true.
+• Not operator (!) acts
+  on a single operand
+  int a = 4;
+  printf("%d\n", !a);
+                        Display zero
+
+    if(!a) is equivalent to if(a == 0)
+
+    if(a) is equivalent to if (a != 0)
+                                         9 / 32
+
+
+
+================ Lec03-2_operators.txt PAGE 11 ================
+Compound Operators
+• exp1 op= exp2
+• exp1 = exp1 op (exp2)
+
+  Now … let’s suppose that a = 4 and b = 2
+               a=a+6                        = 10
+  a += 6;
+  a *= b + 3; a = a * (b + 3) = 4 * (2 + 3) = 20
+  a -= b + 8; a = a – (b + 8) = 4 – (2 + 8) = -6
+  a /= b;      a=a/b=4/2                    =2
+
+  a %= b + 1; a = a % (b + 1) = 4 % (2 + 1) = 1
+                                                   11 / 32
+
+
+
+================ Lec03-2_operators.txt PAGE 12 ================
+Logical && Operators
+• && is left associative, returns 1 if all operands
+  are true
+
+• int a = 10, b = 20, c;
+  c = (a > 15) && (++b > 15);
+
+                                Since the first operand (a > 15)
+• printf("%d %d\n", c, b);      is false, the second operand is
+                                not evaluated, the program
+                                displays 0 and 20;
+
+
+
+                                                              12 / 32
+
+
+
+================ Lec03-2_operators.txt PAGE 14 ================
+Logical II Operators
+• || returns 1 if at least one of operands is
+  true
+
+• int a = 10, b = 20, c;
+  c = (a > 5) || (++b > 15);
+
+                                Since the first operand (a > 5)
+• printf("%d %d\n", c, b);      is true, the second operand is
+                                not evaluated, the program
+                                displays 1 and 20;
+
+
+                                                                  14 / 32
+
+
+
+================ Lec03-2_operators.txt PAGE 30 ================
+Nested If Statements
+Do not use nested if statements when only if
+clause contains actions
+
+
+
+
+                                            Without the braces, else will
+                                            be paired with the nearest If.
+
+                          Source: http://homepages.inf.ed.ac.uk/dts/pm/Papers/nasa-c-style.pdf
+
+
+
+                                                                                         30 / 32
+
+
+
+================ Lec03-1_arrays.txt PAGE 5 ================
+Declaring an Array
+• data_type array_name[number_of_elements];
+  int arr[1000];    The number of elements remains fixed after declaring it.
+
+  #define SIZE 10   Values are stored in consecutive memory locations. arr
+  int arr[SIZE];    takes 40 bytes (10 integer elements, 4 bytes each).
+
+
+• Avoid useless waste of memory, declare an
+  array with the length that is needed
+• Access an array element e.g., arr[0], …,
+  arr[9]                   Index starts from zero
+
+                                                                               5 / 29
+
+
+
+================ Lec03-1_arrays.txt PAGE 8 ================
+char and int in C
+
+
+
+
+                    8 / 29
+
+
+
+================ Lec03-1_arrays.txt PAGE 19 ================
+Array: Char to String
+A string such as "hello" is really an array of individual characters
+in C.
+
+For example,
+                          char array1[] = "first";
+
+initializes the elements of array array1 to the individual
+characters in the string literal "first".
+
+The preceding definition is equivalent to
+             char array1[] = { 'f', 'i', 'r', 's', 't', '\0' };
+
+
+                                                                  19 / 29
+
+

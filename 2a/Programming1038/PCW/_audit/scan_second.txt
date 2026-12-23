@@ -1,0 +1,2110 @@
+
+######################################################################
+## pct_c => %c
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p9: 1 hit(s)
+      > printf(“%c”, “hello”[1]);
+  L02-1_CProgram.txt p10: 1 hit(s)
+      > %c     one character      A
+  L02-1_CProgram.txt p12: 2 hit(s)
+      > printf("%c", 'A');
+      > %c shows A, while %d shows 65.
+  L02-2_Types.txt p17: 1 hit(s)
+      > %c           a single character
+  Lec03-1_arrays.txt p9: 2 hit(s)
+      > printf("Char = %c and its ASCII code is %d\n", ch,
+      > printf("Char = %c and its ASCII code is %d\n", ch,
+  Lec04-2_Pointers.txt p22: 1 hit(s)
+      > printf("%c %c\n", ptr[5], *(ptr + 5));   // i i                  A literal is already an address.
+  Lec04-2_Pointers.txt p32: 1 hit(s)
+      > printf("%s %c\n", p, *p);
+  Lec04-2_Pointers.txt p33: 1 hit(s)
+      > printf("%s %c\n", p, *p);
+  Lec04-3_Pointers.txt p8: 1 hit(s)
+      > printf("%s starts with %c\n", suit[i], *suit[i]);    Spades starts with S
+  Lec04-3_Pointers.txt p23: 2 hit(s)
+      > Hint: %s takes a pointer, %c
+      > printf("%s: %c\n", arr[i], *arr[i]);
+  Lec04-3_Pointers.txt p24: 1 hit(s)
+      > printf("%s: %c\n", arr[i], *arr[i]);
+  Lec04-3_Pointers.txt p25: 1 hit(s)
+      > printf("%c %s\n", names[1][0], names[2] + 1);
+  Lec04-3_Pointers.txt p26: 1 hit(s)
+      > printf("%c %s\n", names[1][0], names[2] + 1);
+  TOTAL lines with match: 16
+
+######################################################################
+## pct_02d => %0\d*d
+  TOTAL lines with match: 0
+
+######################################################################
+## pct_width => %[-+ 0#]*\d+(?:\.\d+)?[dfcs]
+  L02-2_Types.txt p18: 1 hit(s)
+      > %11.4f                 1.2346 (width 11)
+  L02-3_Iteration.txt p28: 2 hit(s)
+      > printf("%4s%21s\n", "Year", "Amount");
+      > printf("%4u%21.2f\n", year, amount);          5      1276.28
+  TOTAL lines with match: 3
+
+######################################################################
+## pct_d => %[-+ 0#]*\d*(?:\.\d+)?d
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p24: 1 hit(s)
+      > to end the output to   like %d, %s, etc.,   printed according
+  COMP1038.PGA.W7L1,2,3.Structures.txt p33: 1 hit(s)
+      > instead of %d
+  L02-1_CProgram.txt p4: 3 hit(s)
+      > printf("Current: %d\n", number);       3
+      > scanf("%d", &number);                      int number = 0;
+      > printf("You entered: %d\n", number);   4
+  L02-1_CProgram.txt p6: 1 hit(s)
+      > printf("Number: %d\n", number);
+  L02-1_CProgram.txt p8: 2 hit(s)
+      > printf("%d", a);
+      > printf("%d", b);   // ???
+  L02-1_CProgram.txt p9: 2 hit(s)
+      > scanf("%d", &number);                           Reading the call
+      > "%d" expect an int
+  L02-1_CProgram.txt p10: 1 hit(s)
+      > %d     int                42         printf formats data for the
+  L02-1_CProgram.txt p12: 2 hit(s)
+      > printf("%d", 'A');                             A
+      > %c shows A, while %d shows 65.
+  L02-1_CProgram.txt p16: 3 hit(s)
+      > scanf("%d", &integer1);             add them
+      > scanf("%d", &integer2);
+      > printf("Sum is %d\n", sum);
+  L02-1_CProgram.txt p17: 1 hit(s)
+      > scanf("%d", &x);
+  L02-1_CProgram.txt p21: 1 hit(s)
+      > printf("%d\n", arr[i]);
+  L02-1_CProgram.txt p23: 1 hit(s)
+      > 1   printf("%d", 'A');
+  L02-2_Types.txt p17: 1 hit(s)
+      > %d   %i      signed integer
+  L02-2_Types.txt p23: 1 hit(s)
+      > scanf("%d", &wind);
+  L02-2_Types.txt p40: 1 hit(s)
+      > 1   printf("%d", 7 / 2 + 7 % 2);    // ?
+  L02-3_Iteration.txt p5: 3 hit(s)
+      > scanf("%d", &input);                            {
+      > scanf("%d", &input);
+      > scanf("%d", &input);
+  L02-3_Iteration.txt p7: 2 hit(s)
+      > scanf("%d", &input);
+      > printf("Sum is %d\n", sum);                 pass 1: sum = 4; pass 2: sum
+  L02-3_Iteration.txt p11: 1 hit(s)
+      > scanf("%d", &input);                                        inside.
+  L02-3_Iteration.txt p12: 1 hit(s)
+      > scanf("%d", &input);
+  L02-3_Iteration.txt p14: 1 hit(s)
+      > scanf("%d", &input);                             scanf("%d", &input);
+  L02-3_Iteration.txt p15: 1 hit(s)
+      > scanf("%d", &option);
+  L02-3_Iteration.txt p17: 1 hit(s)
+      > count = scanf("%d %d", &myInt1, &myInt2);   • count = 2: good input
+  L02-3_Iteration.txt p18: 1 hit(s)
+      > count = scanf("%d/%d/%d", &day, &month, &year);   The format must match
+  L02-3_Iteration.txt p19: 2 hit(s)
+      > scanf("%d", &input);   // reads 1               Enter an input: 1 2 3
+      > scanf("%d", &input);   // reads 2               Enter an input: sum is 3
+  L02-3_Iteration.txt p21: 1 hit(s)
+      > printf("%d ", i);            printf("%d ", i);
+  L02-3_Iteration.txt p23: 1 hit(s)
+      > scanf("%d", &input);
+  L02-3_Iteration.txt p24: 1 hit(s)
+      > scanf("%d", &input);                        scanf("%d", &input);
+  L02-3_Iteration.txt p26: 2 hit(s)
+      > printf("%d", SIZE);
+      > printf("%d", SIZE * SIZE);         120
+  L02-3_Iteration.txt p29: 2 hit(s)
+      > 1   for (i = 0; i < 3; i++) printf("%d ", i);
+      > 2   for (i = 3; i < 6; i++) printf("%d ", i);
+  Lec01-1_Introduction_COMP1038_2026-27.txt p26: 1 hit(s)
+      > printf("%d\n", 7 / 2);
+  Lec01-1_Introduction_COMP1038_2026-27.txt p28: 1 hit(s)
+      > printf("%d\n", 7 / 2);                                     int ÷ int = int
+  Lec01-2_COverview_COMP1038_2026-27.txt p17: 1 hit(s)
+      > printf("Pass\n");                                          printf("%d ", i);
+  Lec01-2_COverview_COMP1038_2026-27.txt p18: 2 hit(s)
+      > printf("%d %d", x, y);
+      > printf("%d", y);
+  Lec01-2_COverview_COMP1038_2026-27.txt p20: 2 hit(s)
+      > %d           7
+      > printf( "%d %f\n", count, price );                                                     2 decimals
+  Lec01-2_COverview_COMP1038_2026-27.txt p21: 3 hit(s)
+      > scanf( "%d", &integer1 );
+      > scanf( "%d", &integer2 );
+      > printf( "Sum is %d\n", sum );
+  Lec01-2_COverview_COMP1038_2026-27.txt p22: 1 hit(s)
+      > printf("%d\n", 2 ^ 16);                                                       ceil(2.3)                3.0                 round up
+  Lec01-2_COverview_COMP1038_2026-27.txt p23: 1 hit(s)
+      > c = √(a² + b²)                                 scanf( "%d %d", &a, &b );
+  Lec01-2_COverview_COMP1038_2026-27.txt p25: 1 hit(s)
+      > scanf( "%d", &speed );
+  Lec03-1_arrays.txt p9: 2 hit(s)
+      > printf("Char = %c and its ASCII code is %d\n", ch,
+      > printf("Char = %c and its ASCII code is %d\n", ch,
+  Lec03-1_arrays.txt p10: 1 hit(s)
+      > printf("std[%d]: %d\n",i,std[i]);
+  Lec03-1_arrays.txt p11: 1 hit(s)
+      > printf("std[%d]: %d\n",i,std[i]);
+  Lec03-1_arrays.txt p28: 4 hit(s)
+      > scanf("%d", &n);                                                 3 31   Enter n: 5
+      > printf("Enter number%d: ",i+1);                               5      Enter number3: 38
+      > scanf("%d", &marks[i]);                                       6      Enter number4: 31
+  Lec03-2_operators.txt p9: 1 hit(s)
+      > printf("%d\n", !a);
+  Lec03-2_operators.txt p12: 1 hit(s)
+      > • printf("%d %d\n", c, b);      is false, the second operand is
+  Lec03-2_operators.txt p14: 1 hit(s)
+      > • printf("%d %d\n", c, b);      is true, the second operand is
+  Lec03-2_operators.txt p18: 1 hit(s)
+      > b = 20, b = b + 30, printf("Num = %d\n", b);
+  Lec03-2_operators.txt p28: 3 hit(s)
+      > scanf("%d %d",&a,&b);                              scanf("%d %d",&a,&b);
+      > printf("\nThe sum is %d",result);                  return 0;
+      > printf("\nThe sum is %d",a+b);
+  Lec03-3_simple_algorithms.txt p10: 1 hit(s)
+      > printf("%d\n", a[i]);
+  Lec03-3_simple_algorithms.txt p32: 5 hit(s)
+      > array[100];                                    printf("%d found at location %d.\n", search,
+      > scanf("%d", &n);                            }
+      > printf("Enter %d integers\n", n);           else
+  Lec03-3_simple_algorithms.txt p33: 4 hit(s)
+      > scanf("%d", &n);
+      > printf("Enter %d integers\n", n);
+      > scanf("%d", &array[c]);
+  Lec03-3_simple_algorithms.txt p34: 2 hit(s)
+      > printf("%d found at location %d.\n", search, middle+1);
+      > printf("Not found! %d isn't present in the list.\n", search);
+  Lec03-3_simple_algorithms.txt p35: 6 hit(s)
+      > #include <stdio.h>                                       printf("Not found! %d isn't present in the list.\n", search);
+      > printf("%d is present at location %d.\n", search, index +
+      > scanf("%d", &n);                                     int binarySearch(int a[], int s, int e, int f) {
+  Lec04-1_Pointers.txt p3: 1 hit(s)
+      > printf("%d\n", x);                               B 9
+  Lec04-1_Pointers.txt p7: 1 hit(s)
+      > printf("%d\n", ID);
+  Lec04-1_Pointers.txt p12: 2 hit(s)
+      > printf("a     = %d\n", a);
+      > printf("*aPtr = %d\n", *aPtr);           &a and aPtr are the same address.
+  Lec04-1_Pointers.txt p13: 2 hit(s)
+      > printf("%d\n", Y);
+      > printf("%d\n", *Yptr);
+  Lec04-1_Pointers.txt p17: 1 hit(s)
+      > printf("%d\n", *p);             // 5
+  Lec04-1_Pointers.txt p18: 1 hit(s)
+      > printf("x is %d\n", x);
+  Lec04-1_Pointers.txt p20: 2 hit(s)
+      > printf("%d", p); //                                     // b is a plain int
+      > Wrong format: %d expects an int, so this is undefined   Write one declaration per pointer: clearer.
+  Lec04-1_Pointers.txt p24: 1 hit(s)
+      > printf("Val = %d\n", *ptr);
+  Lec04-1_Pointers.txt p25: 1 hit(s)
+      > printf("Val = %d\n", *ptr);
+  Lec04-1_Pointers.txt p26: 2 hit(s)
+      > printf("%d\n", c);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p27: 2 hit(s)
+      > printf("%d\n", c);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p28: 2 hit(s)
+      > printf("%d\n", *pc);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p29: 2 hit(s)
+      > printf("%d\n", *pc);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p30: 4 hit(s)
+      > printf("Value of c: %d\n\n", c);             Do the values?
+      > printf("Value at *pc: %d\n\n", *pc);
+      > printf("Value at *pc: %d\n\n", *pc);
+  Lec04-1_Pointers.txt p31: 4 hit(s)
+      > printf("Value of c: %d\n\n", c);
+      > printf("Value at *pc: %d\n\n", *pc);                      Value at *pc: 22
+      > printf("Value at *pc: %d\n\n", *pc);                      Value at *pc: 11
+  Lec04-1_Pointers.txt p32: 2 hit(s)
+      > printf("*ptr = %d\n", *ptr);      Hint: how does the ? : operator
+      > printf("*ptr = %d\n", *ptr);
+  Lec04-1_Pointers.txt p33: 2 hit(s)
+      > printf("*ptr = %d\n", *ptr);                         *ptr = 20
+      > printf("*ptr = %d\n", *ptr);
+  Lec04-1_Pointers.txt p34: 1 hit(s)
+      > printf("%d\n", *ptr3);
+  Lec04-1_Pointers.txt p35: 1 hit(s)
+      > printf("%d\n", *ptr3);
+  Lec04-1_Pointers.txt p36: 1 hit(s)
+      > printf("%d\n %d\n %d\n", *ptr1, *ptr2, *ptr3);
+  Lec04-1_Pointers.txt p37: 1 hit(s)
+      > printf("%d\n %d\n %d\n", *ptr1, *ptr2, *ptr3);
+  Lec04-2_Pointers.txt p3: 1 hit(s)
+      > printf("%d\n", 2[arr]);                             A 20
+  Lec04-2_Pointers.txt p5: 1 hit(s)
+      > printf("%d ", a[i]);    // reading is fine
+  Lec04-2_Pointers.txt p16: 1 hit(s)
+      > printf("Addr = %p Val = %d\n", (void *)ptr, *ptr);    Addr = 0x7ffd5c2e9a3c      Val = 40
+  Lec04-2_Pointers.txt p28: 2 hit(s)
+      > printf("Val1 = %d, ", *ptr + 2);
+      > printf("Val2 = %d\n", *(ptr + 2));
+  Lec04-2_Pointers.txt p29: 2 hit(s)
+      > printf("Val1 = %d, ", *ptr + 2);
+      > printf("Val2 = %d\n", *(ptr + 2));
+  Lec04-2_Pointers.txt p30: 1 hit(s)
+      > printf("Val = %d\n", arr[0] + arr[2]);
+  Lec04-2_Pointers.txt p31: 1 hit(s)
+      > printf("Val = %d\n", arr[0] + arr[2]);
+  Lec04-2_Pointers.txt p34: 1 hit(s)
+      > printf("%d\n", strcmp("apple", "apply") < 0);   Hint: compare letter by letter.
+  Lec04-2_Pointers.txt p35: 1 hit(s)
+      > printf("%d\n", strcmp("apple", "apply") < 0);
+  Lec04-2_Pointers.txt p36: 1 hit(s)
+      > printf("%d\n", a);
+  Lec04-2_Pointers.txt p37: 1 hit(s)
+      > printf("%d\n", a);
+  Lec04-3_Pointers.txt p21: 1 hit(s)
+      > printf("%d ", *arr[i]);
+  Lec04-3_Pointers.txt p22: 1 hit(s)
+      > printf("%d ", *arr[i]);
+  Lec04-3_Pointers.txt p27: 1 hit(s)
+      > printf("%d %d\n", (int)(q - p), *q - *p);
+  Lec04-3_Pointers.txt p28: 1 hit(s)
+      > printf("%d %d\n", (int)(q - p), *q - *p);
+  Lec04-3_Pointers.txt p29: 1 hit(s)
+      > printf("%d\n", (int)((char *)start - (char *)ptr));   Vote now, then we reveal.
+  Lec04-3_Pointers.txt p30: 1 hit(s)
+      > printf("%d\n", (int)((char *)start - (char *)ptr));
+  Lec04-3_Pointers.txt p31: 1 hit(s)
+      > printf("i = %d j = %d k = %d\n", i, j, k);
+  Lec04-3_Pointers.txt p32: 1 hit(s)
+      > printf("i = %d j = %d k = %d\n", i, j, k);
+  Lec04-3_Pointers.txt p33: 1 hit(s)
+      > printf("Val = %d\n", j);
+  Lec04-3_Pointers.txt p34: 1 hit(s)
+      > printf("Val = %d\n", j);
+  Lec05-1_2_Functions_student_version.txt p5: 1 hit(s)
+      > printf("%d\n", square(2) + square(3));
+  Lec05-1_2_Functions_student_version.txt p17: 2 hit(s)
+      > scanf("%d %d", &a, &b);
+      > printf("Output: %d\n", res);
+  Lec05-1_2_Functions_student_version.txt p23: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-1_2_Functions_student_version.txt p26: 1 hit(s)
+      > printf("depth %d\n", n);
+  Lec05-1_2_Functions_student_version.txt p31: 1 hit(s)
+      > printf("%d %d\n", x, y);
+  Lec05-1_2_Functions_student_version.txt p35: 2 hit(s)
+      > printf("Before swap in main: a = %d, b = %d\n", a, b);
+      > printf("After swap in main: a = %d, b = %d\n", a, b);
+  Lec05-1_2_Functions_student_version.txt p36: 1 hit(s)
+      > printf("Inside swap:                          a = %d, b = %d\n", a, b);
+  Lec05-1_2_Functions_student_version.txt p39: 2 hit(s)
+      > printf("Before swap in main: a = %d, b = %d\n", a, b);
+      > printf("After swap in main: a = %d, b = %d\n", a, b);
+  Lec05-1_2_Functions_student_version.txt p40: 1 hit(s)
+      > printf("Inside swap:                          a = %d, b = %d\n", *a, *b);
+  Lec05-1_2_Functions_student_version.txt p47: 2 hit(s)
+      > printf("%d", age);                                                       scanf("%d", &age);
+      > scanf("%d", age) passes the VALUE of age as if it were an address: undefined behaviour.
+  Lec05-1_2_Functions_student_version.txt p50: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-1_2_Functions_student_version.txt p51: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-1_2_Functions_student_version.txt p52: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-3_Scope_Recursion_student_version.txt p4: 1 hit(s)
+      > printf("%d ", n);
+  Lec05-3_Scope_Recursion_student_version.txt p9: 2 hit(s)
+      > }                                                                         printf("%d\n", add(2, 1));
+      > printf("%d\n", subtract(2, 1));
+  Lec05-3_Scope_Recursion_student_version.txt p15: 1 hit(s)
+      > printf("%d\n", sum(3));
+  Lec05-3_Scope_Recursion_student_version.txt p24: 1 hit(s)
+      > printf("i = %d, j = %d\n", i, j);
+  Lec05-3_Scope_Recursion_student_version.txt p27: 1 hit(s)
+      > printf("%d ", a[i]);
+  Lec05-3_Scope_Recursion_student_version.txt p29: 1 hit(s)
+      > printf("%d %d %d\n", v[0], v[1], v[2]);                 C 023
+  Lec05-3_Scope_Recursion_student_version.txt p30: 2 hit(s)
+      > printf("%d ", x);
+      > printf("%d\n", x);
+  TOTAL lines with match: 173
+
+######################################################################
+## modulus => [^%/]\s*%\s*[^%\s]|remainder|modulus|modulo
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p9: 1 hit(s)
+      > printf(“%c”, “hello”[1]);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p12: 2 hit(s)
+      > type for strings, but it has an access specifier “%s”
+      > %s reads a string into a character array given the array name or start address. It
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p13: 1 hit(s)
+      > Note that character strings read in %s format end with ‘\0’
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p15: 1 hit(s)
+      > printf (“%s %s\n”,p,p+1);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p20: 2 hit(s)
+      > stream is reached before            composed of conversion specifications starting with a % character.             to a variable where the
+      > %s for sting input.
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p24: 2 hit(s)
+      > specifier. %s for
+      > to end the output to   like %d, %s, etc.,   printed according
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p25: 1 hit(s)
+      > ▪ Print a string to a                                                              specifier. %s
+  COMP1038.PGA.W7L1,2,3.Structures.txt p12: 2 hit(s)
+      > printf( "%s", S1.name );
+      > printf( "%s", SPtr->name );
+  COMP1038.PGA.W7L1,2,3.Structures.txt p33: 2 hit(s)
+      > printf statement will be %s
+      > instead of %d
+  L02-1_CProgram.txt p4: 3 hit(s)
+      > printf("Current: %d\n", number);       3
+      > scanf("%d", &number);                      int number = 0;
+      > printf("You entered: %d\n", number);   4
+  L02-1_CProgram.txt p6: 1 hit(s)
+      > printf("Number: %d\n", number);
+  L02-1_CProgram.txt p8: 2 hit(s)
+      > printf("%d", a);
+      > printf("%d", b);   // ???
+  L02-1_CProgram.txt p9: 2 hit(s)
+      > scanf("%d", &number);                           Reading the call
+      > "%d" expect an int
+  L02-1_CProgram.txt p12: 3 hit(s)
+      > printf("%c", 'A');
+      > printf("%d", 'A');                             A
+      > %c shows A, while %d shows 65.
+  L02-1_CProgram.txt p13: 1 hit(s)
+      > int i = 10 % 3;   // remainder is 1
+  L02-1_CProgram.txt p16: 3 hit(s)
+      > scanf("%d", &integer1);             add them
+      > scanf("%d", &integer2);
+      > printf("Sum is %d\n", sum);
+  L02-1_CProgram.txt p17: 1 hit(s)
+      > scanf("%d", &x);
+  L02-1_CProgram.txt p20: 1 hit(s)
+      > printf("%.2f", c + b);
+  L02-1_CProgram.txt p21: 1 hit(s)
+      > printf("%d\n", arr[i]);
+  L02-1_CProgram.txt p23: 1 hit(s)
+      > 1   printf("%d", 'A');
+  L02-2_Types.txt p12: 1 hit(s)
+      > Check on your machine: printf("%zu", sizeof(int));
+  L02-2_Types.txt p17: 2 hit(s)
+      > %d   %i      signed integer
+      > %%           the % character
+  L02-2_Types.txt p18: 2 hit(s)
+      > printf("%f\n", a);                         1.236500
+      > printf("%.2f\n", a);
+  L02-2_Types.txt p23: 1 hit(s)
+      > scanf("%d", &wind);
+  L02-2_Types.txt p30: 1 hit(s)
+      > %                     remainder                          B%A=0
+  L02-2_Types.txt p31: 1 hit(s)
+      > %=         g %= 9      g = g % 9   g=3
+  L02-2_Types.txt p35: 2 hit(s)
+      > 3           * / %                 left to right
+      > 10 (last)   = += -= *= /= %=      right to left
+  L02-2_Types.txt p37: 2 hit(s)
+      > z = p * r % q + w / x - y;
+      > p*r          %q            w/x            +             -y         =
+  L02-2_Types.txt p40: 1 hit(s)
+      > 1   printf("%d", 7 / 2 + 7 % 2);    // ?
+  L02-3_Iteration.txt p5: 3 hit(s)
+      > scanf("%d", &input);                            {
+      > scanf("%d", &input);
+      > scanf("%d", &input);
+  L02-3_Iteration.txt p7: 2 hit(s)
+      > scanf("%d", &input);
+      > printf("Sum is %d\n", sum);                 pass 1: sum = 4; pass 2: sum
+  L02-3_Iteration.txt p11: 1 hit(s)
+      > scanf("%d", &input);                                        inside.
+  L02-3_Iteration.txt p12: 1 hit(s)
+      > scanf("%d", &input);
+  L02-3_Iteration.txt p14: 1 hit(s)
+      > scanf("%d", &input);                             scanf("%d", &input);
+  L02-3_Iteration.txt p15: 1 hit(s)
+      > scanf("%d", &option);
+  L02-3_Iteration.txt p17: 1 hit(s)
+      > count = scanf("%d %d", &myInt1, &myInt2);   • count = 2: good input
+  L02-3_Iteration.txt p18: 1 hit(s)
+      > count = scanf("%d/%d/%d", &day, &month, &year);   The format must match
+  L02-3_Iteration.txt p19: 2 hit(s)
+      > scanf("%d", &input);   // reads 1               Enter an input: 1 2 3
+      > scanf("%d", &input);   // reads 2               Enter an input: sum is 3
+  L02-3_Iteration.txt p21: 1 hit(s)
+      > printf("%d ", i);            printf("%d ", i);
+  L02-3_Iteration.txt p23: 1 hit(s)
+      > scanf("%d", &input);
+  L02-3_Iteration.txt p24: 1 hit(s)
+      > scanf("%d", &input);                        scanf("%d", &input);
+  L02-3_Iteration.txt p26: 2 hit(s)
+      > printf("%d", SIZE);
+      > printf("%d", SIZE * SIZE);         120
+  L02-3_Iteration.txt p27: 1 hit(s)
+      > A person invests $1000.00 at 5% interest, leaving all interest on deposit. Print the
+  L02-3_Iteration.txt p28: 2 hit(s)
+      > printf("%4s%21s\n", "Year", "Amount");
+      > printf("%4u%21.2f\n", year, amount);          5      1276.28
+  L02-3_Iteration.txt p29: 3 hit(s)
+      > 1   for (i = 0; i < 3; i++) printf("%d ", i);
+      > 2   for (i = 3; i < 6; i++) printf("%d ", i);
+      > 3   for (i = 1; i < 9; i++) { if (i % 3 == 0) break; }   // i ?
+  Lec01-1_Introduction_COMP1038_2026-27.txt p25: 1 hit(s)
+      > 75% coursework (CW1 30% + CW2 45%), 25% exam
+  Lec01-1_Introduction_COMP1038_2026-27.txt p26: 1 hit(s)
+      > printf("%d\n", 7 / 2);
+  Lec01-1_Introduction_COMP1038_2026-27.txt p28: 2 hit(s)
+      > printf("%d\n", 7 / 2);                                     int ÷ int = int
+      > printf("%.1f\n", 7.0 / 2);
+  Lec01-1_Introduction_COMP1038_2026-27.txt p29: 1 hit(s)
+      > TIOBE Index, Sept 2026 (10.28%)
+  Lec01-2_COverview_COMP1038_2026-27.txt p13: 1 hit(s)
+      > printf("%zu\n", sizeof(int));                                   // prints 4 on csubuntu
+  Lec01-2_COverview_COMP1038_2026-27.txt p14: 3 hit(s)
+      > +                         -                           *      /                  %                 =
+      > add                     subtract                  multiply   divide           remainder           assign
+      > 7 % 2                 // 1             the remainder
+  Lec01-2_COverview_COMP1038_2026-27.txt p16: 2 hit(s)
+      > (2 + 3) * 4                              // ?                 2nd      *     /       %          left to right
+      > 7 % 3 * 2                                // ?
+  Lec01-2_COverview_COMP1038_2026-27.txt p17: 1 hit(s)
+      > printf("Pass\n");                                          printf("%d ", i);
+  Lec01-2_COverview_COMP1038_2026-27.txt p18: 2 hit(s)
+      > printf("%d %d", x, y);
+      > printf("%d", y);
+  Lec01-2_COverview_COMP1038_2026-27.txt p20: 5 hit(s)
+      > %d           7
+      > int count = 7;                                                            %f           9.990000
+      > printf( "%d %f\n", count, price );                                                     2 decimals
+  Lec01-2_COverview_COMP1038_2026-27.txt p21: 3 hit(s)
+      > scanf( "%d", &integer1 );
+      > scanf( "%d", &integer2 );
+      > printf( "Sum is %d\n", sum );
+  Lec01-2_COverview_COMP1038_2026-27.txt p22: 2 hit(s)
+      > printf("%d\n", 2 ^ 16);                                                       ceil(2.3)                3.0                 round up
+      > printf("%.0f\n", pow(2, 16));                                                 pow(2, 16)               65536.0             power
+  Lec01-2_COverview_COMP1038_2026-27.txt p23: 2 hit(s)
+      > c = √(a² + b²)                                 scanf( "%d %d", &a, &b );
+      > a = 3, b = 4                                  printf( "Hypotenuse = %.2f\n", c );
+  Lec01-2_COverview_COMP1038_2026-27.txt p25: 1 hit(s)
+      > scanf( "%d", &speed );
+  Lec01-2_COverview_COMP1038_2026-27.txt p26: 1 hit(s)
+      > int ÷ int = int; % is the remainder; ^ is       == compares, = assigns; 0 is false, non-
+  Lec03-1_arrays.txt p9: 2 hit(s)
+      > printf("Char = %c and its ASCII code is %d\n", ch,
+      > printf("Char = %c and its ASCII code is %d\n", ch,
+  Lec03-1_arrays.txt p10: 1 hit(s)
+      > printf("std[%d]: %d\n",i,std[i]);
+  Lec03-1_arrays.txt p11: 1 hit(s)
+      > printf("std[%d]: %d\n",i,std[i]);
+  Lec03-1_arrays.txt p21: 3 hit(s)
+      > printf("%s\n", str);
+      > printf("%s\n", str);
+      > printf("%s\n", str);
+  Lec03-1_arrays.txt p24: 2 hit(s)
+      > scanf("%s", name);
+      > printf("Your name is %s.", name);
+  Lec03-1_arrays.txt p28: 4 hit(s)
+      > scanf("%d", &n);                                                 3 31   Enter n: 5
+      > printf("Enter number%d: ",i+1);                               5      Enter number3: 38
+      > scanf("%d", &marks[i]);                                       6      Enter number4: 31
+  Lec03-2_operators.txt p5: 1 hit(s)
+      > MUST be int % int
+  Lec03-2_operators.txt p9: 1 hit(s)
+      > printf("%d\n", !a);
+  Lec03-2_operators.txt p11: 1 hit(s)
+      > a %= b + 1; a = a % (b + 1) = 4 % (2 + 1) = 1
+  Lec03-2_operators.txt p12: 1 hit(s)
+      > • printf("%d %d\n", c, b);      is false, the second operand is
+  Lec03-2_operators.txt p14: 1 hit(s)
+      > • printf("%d %d\n", c, b);      is true, the second operand is
+  Lec03-2_operators.txt p18: 1 hit(s)
+      > b = 20, b = b + 30, printf("Num = %d\n", b);
+  Lec03-2_operators.txt p28: 3 hit(s)
+      > scanf("%d %d",&a,&b);                              scanf("%d %d",&a,&b);
+      > printf("\nThe sum is %d",result);                  return 0;
+      > printf("\nThe sum is %d",a+b);
+  Lec03-3_simple_algorithms.txt p10: 1 hit(s)
+      > printf("%d\n", a[i]);
+  Lec03-3_simple_algorithms.txt p32: 5 hit(s)
+      > array[100];                                    printf("%d found at location %d.\n", search,
+      > scanf("%d", &n);                            }
+      > printf("Enter %d integers\n", n);           else
+  Lec03-3_simple_algorithms.txt p33: 4 hit(s)
+      > scanf("%d", &n);
+      > printf("Enter %d integers\n", n);
+      > scanf("%d", &array[c]);
+  Lec03-3_simple_algorithms.txt p34: 2 hit(s)
+      > printf("%d found at location %d.\n", search, middle+1);
+      > printf("Not found! %d isn't present in the list.\n", search);
+  Lec03-3_simple_algorithms.txt p35: 6 hit(s)
+      > #include <stdio.h>                                       printf("Not found! %d isn't present in the list.\n", search);
+      > printf("%d is present at location %d.\n", search, index +
+      > scanf("%d", &n);                                     int binarySearch(int a[], int s, int e, int f) {
+  Lec04-1_Pointers.txt p3: 1 hit(s)
+      > printf("%d\n", x);                               B 9
+  Lec04-1_Pointers.txt p7: 2 hit(s)
+      > printf("%d\n", ID);
+      > printf("%p\n", (void *)&ID);              On csubuntu a run prints something like
+  Lec04-1_Pointers.txt p12: 4 hit(s)
+      > printf("&a    = %p\n", (void *)&a);
+      > printf("aPtr = %p\n", (void *)aPtr);     Notice
+      > printf("a     = %d\n", a);
+  Lec04-1_Pointers.txt p13: 2 hit(s)
+      > printf("%d\n", Y);
+      > printf("%d\n", *Yptr);
+  Lec04-1_Pointers.txt p17: 1 hit(s)
+      > printf("%d\n", *p);             // 5
+  Lec04-1_Pointers.txt p18: 1 hit(s)
+      > printf("x is %d\n", x);
+  Lec04-1_Pointers.txt p20: 2 hit(s)
+      > printf("%d", p); //                                     // b is a plain int
+      > Wrong format: %d expects an int, so this is undefined   Write one declaration per pointer: clearer.
+  Lec04-1_Pointers.txt p24: 1 hit(s)
+      > printf("Val = %d\n", *ptr);
+  Lec04-1_Pointers.txt p25: 1 hit(s)
+      > printf("Val = %d\n", *ptr);
+  Lec04-1_Pointers.txt p26: 2 hit(s)
+      > printf("%d\n", c);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p27: 2 hit(s)
+      > printf("%d\n", c);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p28: 2 hit(s)
+      > printf("%d\n", *pc);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p29: 2 hit(s)
+      > printf("%d\n", *pc);
+      > printf("%d\n", *pc);
+  Lec04-1_Pointers.txt p30: 6 hit(s)
+      > printf("Address of c: %p\n", (void *)&c);    Hint: do the addresses change?
+      > printf("Value of c: %d\n\n", c);             Do the values?
+      > printf("Address in pc: %p\n", (void *)pc);
+  Lec04-1_Pointers.txt p31: 6 hit(s)
+      > printf("Address of c: %p\n", (void *)&c);                 Value of c: 22
+      > printf("Value of c: %d\n\n", c);
+      > printf("Address in pc: %p\n", (void *)pc);
+  Lec04-1_Pointers.txt p32: 2 hit(s)
+      > printf("*ptr = %d\n", *ptr);      Hint: how does the ? : operator
+      > printf("*ptr = %d\n", *ptr);
+  Lec04-1_Pointers.txt p33: 2 hit(s)
+      > printf("*ptr = %d\n", *ptr);                         *ptr = 20
+      > printf("*ptr = %d\n", *ptr);
+  Lec04-1_Pointers.txt p34: 1 hit(s)
+      > printf("%d\n", *ptr3);
+  Lec04-1_Pointers.txt p35: 1 hit(s)
+      > printf("%d\n", *ptr3);
+  Lec04-1_Pointers.txt p36: 1 hit(s)
+      > printf("%d\n %d\n %d\n", *ptr1, *ptr2, *ptr3);
+  Lec04-1_Pointers.txt p37: 1 hit(s)
+      > printf("%d\n %d\n %d\n", *ptr1, *ptr2, *ptr3);
+  Lec04-2_Pointers.txt p3: 1 hit(s)
+      > printf("%d\n", 2[arr]);                             A 20
+  Lec04-2_Pointers.txt p5: 1 hit(s)
+      > printf("%d ", a[i]);    // reading is fine
+  Lec04-2_Pointers.txt p16: 1 hit(s)
+      > printf("Addr = %p Val = %d\n", (void *)ptr, *ptr);    Addr = 0x7ffd5c2e9a3c      Val = 40
+  Lec04-2_Pointers.txt p18: 4 hit(s)
+      > printf("%p\n", (void *)x);
+      > printf("%p\n", (void *)&x[0]);
+      > printf("%p\n", (void *)p);
+  Lec04-2_Pointers.txt p19: 4 hit(s)
+      > printf("%p\n", (void *)x);
+      > printf("%p\n", (void *)&x[0]);   &x[0]        →      5000
+      > printf("%p\n", (void *)p);
+  Lec04-2_Pointers.txt p21: 1 hit(s)
+      > ■   printf("%s", s) reads from s until it hits the \0.
+  Lec04-2_Pointers.txt p22: 2 hit(s)
+      > printf("%c %c\n", ptr[5], *(ptr + 5));   // i i                  A literal is already an address.
+      > printf("%s\n", ptr + 5);               // is text
+  Lec04-2_Pointers.txt p28: 2 hit(s)
+      > printf("Val1 = %d, ", *ptr + 2);
+      > printf("Val2 = %d\n", *(ptr + 2));
+  Lec04-2_Pointers.txt p29: 2 hit(s)
+      > printf("Val1 = %d, ", *ptr + 2);
+      > printf("Val2 = %d\n", *(ptr + 2));
+  Lec04-2_Pointers.txt p30: 1 hit(s)
+      > printf("Val = %d\n", arr[0] + arr[2]);
+  Lec04-2_Pointers.txt p31: 1 hit(s)
+      > printf("Val = %d\n", arr[0] + arr[2]);
+  Lec04-2_Pointers.txt p32: 1 hit(s)
+      > printf("%s %c\n", p, *p);
+  Lec04-2_Pointers.txt p33: 2 hit(s)
+      > printf("%s %c\n", p, *p);
+      > ■   %s prints from there to the end: nter.
+  Lec04-2_Pointers.txt p34: 1 hit(s)
+      > printf("%d\n", strcmp("apple", "apply") < 0);   Hint: compare letter by letter.
+  Lec04-2_Pointers.txt p35: 1 hit(s)
+      > printf("%d\n", strcmp("apple", "apply") < 0);
+  Lec04-2_Pointers.txt p36: 1 hit(s)
+      > printf("%d\n", a);
+  Lec04-2_Pointers.txt p37: 1 hit(s)
+      > printf("%d\n", a);
+  Lec04-3_Pointers.txt p8: 2 hit(s)
+      > printf("%s starts with %c\n", suit[i], *suit[i]);    Spades starts with S
+      > suit[i] is a pointer: a whole string with %s.
+  Lec04-3_Pointers.txt p13: 1 hit(s)
+      > printf("%td %td %td\n",
+  Lec04-3_Pointers.txt p14: 1 hit(s)
+      > printf("%td\n", p2 - p1);
+  Lec04-3_Pointers.txt p15: 2 hit(s)
+      > printf("%td\n", p2 - p1);                                                              (1040 − 1000) / 4
+      > Only valid when both point into the same array, and the result is a ptrdiff_t (print it with %td).
+  Lec04-3_Pointers.txt p21: 1 hit(s)
+      > printf("%d ", *arr[i]);
+  Lec04-3_Pointers.txt p22: 1 hit(s)
+      > printf("%d ", *arr[i]);
+  Lec04-3_Pointers.txt p23: 2 hit(s)
+      > Hint: %s takes a pointer, %c
+      > printf("%s: %c\n", arr[i], *arr[i]);
+  Lec04-3_Pointers.txt p24: 2 hit(s)
+      > printf("%s: %c\n", arr[i], *arr[i]);
+      > ■   arr[i] is a pointer: %s prints the whole string.
+  Lec04-3_Pointers.txt p25: 1 hit(s)
+      > printf("%c %s\n", names[1][0], names[2] + 1);
+  Lec04-3_Pointers.txt p26: 1 hit(s)
+      > printf("%c %s\n", names[1][0], names[2] + 1);
+  Lec04-3_Pointers.txt p27: 1 hit(s)
+      > printf("%d %d\n", (int)(q - p), *q - *p);
+  Lec04-3_Pointers.txt p28: 1 hit(s)
+      > printf("%d %d\n", (int)(q - p), *q - *p);
+  Lec04-3_Pointers.txt p29: 1 hit(s)
+      > printf("%d\n", (int)((char *)start - (char *)ptr));   Vote now, then we reveal.
+  Lec04-3_Pointers.txt p30: 1 hit(s)
+      > printf("%d\n", (int)((char *)start - (char *)ptr));
+  Lec04-3_Pointers.txt p31: 1 hit(s)
+      > printf("i = %d j = %d k = %d\n", i, j, k);
+  Lec04-3_Pointers.txt p32: 1 hit(s)
+      > printf("i = %d j = %d k = %d\n", i, j, k);
+  Lec04-3_Pointers.txt p33: 1 hit(s)
+      > printf("Val = %d\n", j);
+  Lec04-3_Pointers.txt p34: 1 hit(s)
+      > printf("Val = %d\n", j);
+  Lec05-1_2_Functions_student_version.txt p5: 1 hit(s)
+      > printf("%d\n", square(2) + square(3));
+  Lec05-1_2_Functions_student_version.txt p17: 2 hit(s)
+      > scanf("%d %d", &a, &b);
+      > printf("Output: %d\n", res);
+  Lec05-1_2_Functions_student_version.txt p21: 1 hit(s)
+      > ■   Which operator gives the remainder after
+  Lec05-1_2_Functions_student_version.txt p23: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-1_2_Functions_student_version.txt p26: 1 hit(s)
+      > printf("depth %d\n", n);
+  Lec05-1_2_Functions_student_version.txt p31: 1 hit(s)
+      > printf("%d %d\n", x, y);
+  Lec05-1_2_Functions_student_version.txt p35: 2 hit(s)
+      > printf("Before swap in main: a = %d, b = %d\n", a, b);
+      > printf("After swap in main: a = %d, b = %d\n", a, b);
+  Lec05-1_2_Functions_student_version.txt p36: 1 hit(s)
+      > printf("Inside swap:                          a = %d, b = %d\n", a, b);
+  Lec05-1_2_Functions_student_version.txt p39: 2 hit(s)
+      > printf("Before swap in main: a = %d, b = %d\n", a, b);
+      > printf("After swap in main: a = %d, b = %d\n", a, b);
+  Lec05-1_2_Functions_student_version.txt p40: 1 hit(s)
+      > printf("Inside swap:                          a = %d, b = %d\n", *a, *b);
+  Lec05-1_2_Functions_student_version.txt p47: 2 hit(s)
+      > printf("%d", age);                                                       scanf("%d", &age);
+      > scanf("%d", age) passes the VALUE of age as if it were an address: undefined behaviour.
+  Lec05-1_2_Functions_student_version.txt p50: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-1_2_Functions_student_version.txt p51: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-1_2_Functions_student_version.txt p52: 1 hit(s)
+      > printf("%d\n", x);
+  Lec05-3_Scope_Recursion_student_version.txt p4: 1 hit(s)
+      > printf("%d ", n);
+  Lec05-3_Scope_Recursion_student_version.txt p9: 2 hit(s)
+      > }                                                                         printf("%d\n", add(2, 1));
+      > printf("%d\n", subtract(2, 1));
+  Lec05-3_Scope_Recursion_student_version.txt p15: 1 hit(s)
+      > printf("%d\n", sum(3));
+  Lec05-3_Scope_Recursion_student_version.txt p18: 1 hit(s)
+      > D 1 and n % 10
+  Lec05-3_Scope_Recursion_student_version.txt p19: 1 hit(s)
+      > ■   The last digit is n % 10.
+  Lec05-3_Scope_Recursion_student_version.txt p24: 1 hit(s)
+      > printf("i = %d, j = %d\n", i, j);
+  Lec05-3_Scope_Recursion_student_version.txt p27: 1 hit(s)
+      > printf("%d ", a[i]);
+  Lec05-3_Scope_Recursion_student_version.txt p29: 1 hit(s)
+      > printf("%d %d %d\n", v[0], v[1], v[2]);                 C 023
+  Lec05-3_Scope_Recursion_student_version.txt p30: 2 hit(s)
+      > printf("%d ", x);
+      > printf("%d\n", x);
+  TOTAL lines with match: 259
+
+######################################################################
+## sizeof => \bsizeof\b
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p10: 2 hit(s)
+      > int *p = malloc(sizeof(int));
+      > char *q = malloc(sizeof(char));
+  COMP1038.PGA.W7L1,2,3.Structures.txt p9: 1 hit(s)
+      > ▪ Using the sizeof operator to determine the
+  L02-2_Types.txt p6: 1 hit(s)
+      > int            long        register          return          short          signed    sizeof    static
+  L02-2_Types.txt p12: 1 hit(s)
+      > Check on your machine: printf("%zu", sizeof(int));
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > short                   signed                    sizeof           static
+  Lec01-2_COverview_COMP1038_2026-27.txt p13: 1 hit(s)
+      > printf("%zu\n", sizeof(int));                                   // prints 4 on csubuntu
+  Lec03-1_arrays.txt p25: 1 hit(s)
+      > fgets(name, sizeof(name), stdin); // read string
+  Lec04-2_Pointers.txt p15: 1 hit(s)
+      > moves n × sizeof(int) bytes
+  Lec04-2_Pointers.txt p20: 2 hit(s)
+      > sizeof                                20 bytes (all 5 ints)                             8 bytes (just an address)
+      > gcc on arr++: error: lvalue required as increment operand. (sizeof values for int arr[5] on a 64-bit system)
+  Lec04-2_Pointers.txt p38: 1 hit(s)
+      > 4      ptr + 1 moves one element            n × sizeof(type) bytes. And arr[i] is *(arr + i).
+  Lec04-3_Pointers.txt p12: 1 hit(s)
+      > ptr + n moves n × sizeof(type) bytes. The compiler does the multiplying for you.
+  Lec04-3_Pointers.txt p35: 1 hit(s)
+      > 3      ptr + n moves n × sizeof(type)              char 1, int 4, double 8 bytes per step.
+  Lec05-3_Scope_Recursion_student_version.txt p26: 4 hit(s)
+      > in main: sizeof(v) = 12
+      > a                                                                           inside function: sizeof(a) = 8
+      > sizeof trap
+  TOTAL lines with match: 18
+
+######################################################################
+## malloc => \bmalloc\b
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p2: 1 hit(s)
+      > ▪ malloc()
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p8: 2 hit(s)
+      > malloc and free functions.
+      >  malloc and free functions are inside stdlib.h
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p10: 3 hit(s)
+      >  malloc()
+      > int *p = malloc(sizeof(int));
+      > char *q = malloc(sizeof(char));
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p11: 1 hit(s)
+      > Source: https://www.dyclassroom.com/c/c-dynamic-memory-allocation-malloc-function
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p12: 1 hit(s)
+      > ▪ Trying to free memory not allocated by malloc is an error.
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p16: 1 hit(s)
+      >  malloc() is used to dynamically allocate
+  TOTAL lines with match: 9
+
+######################################################################
+## free => \bfree\s*\(
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p2: 1 hit(s)
+      > ▪ free()
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p12: 2 hit(s)
+      >    free():
+      > free(p)
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p16: 1 hit(s)
+      >  free() is used to deallocate dynamically
+  TOTAL lines with match: 4
+
+######################################################################
+## exit => \bexit\s*\(
+  L02-1_CProgram.txt p5: 2 hit(s)
+      > return 0;                                 return 1; or exit(1);
+      > exit() quits the whole program straight away.
+  L02-1_CProgram.txt p17: 1 hit(s)
+      > if (x < 1) { printf("Invalid\n"); exit(1); }
+  L02-2_Types.txt p23: 5 hit(s)
+      > printf("Impossible\n"); exit(1);
+      > printf("Tropical Depression\n"); exit(0);
+      > printf("Tropical Storm\n"); exit(0);        < 241              Typhoon
+  TOTAL lines with match: 8
+
+######################################################################
+## compound_plus => \+=
+  L02-2_Types.txt p31: 1 hit(s)
+      > +=         c += 7      c = c + 7   c = 10
+  L02-2_Types.txt p35: 1 hit(s)
+      > 10 (last)   = += -= *= /= %=      right to left
+  L02-3_Iteration.txt p8: 2 hit(s)
+      > 7 to 77, step 7        for (i = 7; i <= 77; i += 7)
+      > 2, 5, 8 ... 17         for (j = 2; j <= 17; j += 3)
+  Lec03-1_arrays.txt p28: 1 hit(s)
+      > sum += marks[i];                                                    Average = 39
+  Lec03-2_operators.txt p11: 1 hit(s)
+      > a += 6;
+  Lec04-2_Pointers.txt p30: 1 hit(s)
+      > ptr += 2;                                 Vote now, then we reveal.
+  Lec04-2_Pointers.txt p31: 2 hit(s)
+      > ptr += 2;
+      > ■   ptr += 2 moves to arr[2], which becomes 5.
+  Lec04-2_Pointers.txt p32: 1 hit(s)
+      > p += 3;
+  Lec04-2_Pointers.txt p33: 1 hit(s)
+      > p += 3;
+  Lec04-3_Pointers.txt p17: 1 hit(s)
+      > sum += *p;          // sum is 150
+  Lec04-3_Pointers.txt p31: 2 hit(s)
+      > *ptr += i;                                   Vote now, then we reveal.
+      > *ptr += i + j;
+  Lec04-3_Pointers.txt p32: 2 hit(s)
+      > *ptr += i;
+      > *ptr += i + j;
+  Lec04-3_Pointers.txt p33: 1 hit(s)
+      > *ptr2 += *ptr1;
+  Lec04-3_Pointers.txt p34: 1 hit(s)
+      > *ptr2 += *ptr1;
+  Lec05-3_Scope_Recursion_student_version.txt p4: 1 hit(s)
+      > n += 2;                                                 A 222
+  Lec05-3_Scope_Recursion_student_version.txt p22: 1 hit(s)
+      > total += x;
+  TOTAL lines with match: 20
+
+######################################################################
+## compound_other => [-*/%]=|<<=|>>=|&=
+  L02-2_Types.txt p31: 4 hit(s)
+      > -=         d -= 4      d = d - 4   d=1
+      > *=         e *= 5      e = e * 5   e = 20
+      > /=         f /= 3      f = f / 3   f=2
+  L02-2_Types.txt p35: 1 hit(s)
+      > 10 (last)   = += -= *= /= %=      right to left
+  L02-3_Iteration.txt p8: 2 hit(s)
+      > 20 down to 2, step 2   for (i = 20; i >= 2; i -= 2)
+      > 44, 33 ... 0           for (j = 44; j >= 0; j -= 11)
+  Lec03-2_operators.txt p11: 4 hit(s)
+      > a *= b + 3; a = a * (b + 3) = 4 * (2 + 3) = 20
+      > a -= b + 8; a = a – (b + 8) = 4 – (2 + 8) = -6
+      > a /= b;      a=a/b=4/2                    =2
+  Lec04-3_Pointers.txt p29: 1 hit(s)
+      > ptr -= 10;                                            Hint: how many bytes is 10 ints?
+  Lec04-3_Pointers.txt p30: 2 hit(s)
+      > ptr -= 10;
+      > ■   ptr -= 10 moves back 10 ints.
+  TOTAL lines with match: 14
+
+######################################################################
+## not_op => !\s*\w|!\s*\(
+  L02-1_CProgram.txt p15: 1 hit(s)
+      > Hello World!!              Hello World!!
+  Lec01-2_COverview_COMP1038_2026-27.txt p22: 1 hit(s)
+      > vote first!                                                      The maths library <math.h>
+  Lec03-1_arrays.txt p10: 1 hit(s)
+      > valid!                  std[2] = 300; //valid
+  Lec03-2_operators.txt p9: 2 hit(s)
+      > printf("%d\n", !a);
+      > if(!a) is equivalent to if(a == 0)
+  Lec04-2_Pointers.txt p5: 1 hit(s)
+      > // a[0] = 99;              // compile error!     If it only reads, the compiler will stop it
+  Lec05-3_Scope_Recursion_student_version.txt p12: 1 hit(s)
+      > int overflows from 13! upwards. Use long long
+  Lec05-3_Scope_Recursion_student_version.txt p14: 2 hit(s)
+      > 5! recursive = 120
+      > 5! iterative = 120                                                                   Recursion mirrors the maths: n × (n-1)!.
+  TOTAL lines with match: 9
+
+######################################################################
+## while_1 => while\s*\(\s*1\s*\)
+  L02-3_Iteration.txt p24: 2 hit(s)
+      > Avoid while (1)
+      > while (1)   // poor style                   while (quit == 0)
+  TOTAL lines with match: 2
+
+######################################################################
+## global_var => global
+  Lec05-3_Scope_Recursion_student_version.txt p2: 1 hit(s)
+      > 4        Predict the scope and lifetime of local, global and static variables.
+  Lec05-3_Scope_Recursion_student_version.txt p21: 3 hit(s)
+      > Local and global variables in code
+      > int global = 10;                                   /* global: whole program */          Global
+      > A local hides a global of the same name
+  Lec05-3_Scope_Recursion_student_version.txt p22: 2 hit(s)
+      > Why globals are risky
+      > int total = 0;                                   /* global */           Risk
+  Lec05-3_Scope_Recursion_student_version.txt p23: 1 hit(s)
+      > Lets this file use a global variable that lives in a different .c file.   Inside a function: keeps its value between calls. Lives for the
+  Lec05-3_Scope_Recursion_student_version.txt p24: 1 hit(s)
+      > int global = 10;                                     /* whole program */
+  Lec05-3_Scope_Recursion_student_version.txt p25: 2 hit(s)
+      > Local, global, static: side by side
+      > Default to local variables. Use static when a function must remember something. Avoid mutable globals.
+  Lec05-3_Scope_Recursion_student_version.txt p31: 1 hit(s)
+      > 4        Local, global, static                         Default to local; static remembers; avoid mutable globals.
+  TOTAL lines with match: 11
+
+######################################################################
+## local_var => local
+  Lec05-1_2_Functions_student_version.txt p24: 1 hit(s)
+      > ■   Its local variables
+  Lec05-1_2_Functions_student_version.txt p30: 1 hit(s)
+      > Where do a function's local variables live?
+  Lec05-1_2_Functions_student_version.txt p48: 1 hit(s)
+      > Passing int where int * is expected.          Only the local pointer copies change.
+  Lec05-3_Scope_Recursion_student_version.txt p2: 1 hit(s)
+      > 4        Predict the scope and lifetime of local, global and static variables.
+  Lec05-3_Scope_Recursion_student_version.txt p21: 4 hit(s)
+      > void test(int a, int b)                            /* a, b: local to test */            visible in every function
+      > int c = a + b;                                 /* c: local to test */
+      > int c = 1;                                     /* a different c: local to main */
+  Lec05-3_Scope_Recursion_student_version.txt p23: 1 hit(s)
+      > The default for local variables.                                          A hint to keep it in a CPU register.
+  Lec05-3_Scope_Recursion_student_version.txt p24: 2 hit(s)
+      > static: a local variable with a memory
+      > j is local: reborn each call, so always 1.
+  Lec05-3_Scope_Recursion_student_version.txt p25: 2 hit(s)
+      > Local (auto)               Global                  static local
+      > Default to local variables. Use static when a function must remember something. Avoid mutable globals.
+  Lec05-3_Scope_Recursion_student_version.txt p31: 1 hit(s)
+      > 4        Local, global, static                         Default to local; static remembers; avoid mutable globals.
+  TOTAL lines with match: 14
+
+######################################################################
+## nested_if => nested
+  COMP1038.PGA.W7L1,2,3.Structures.txt p17: 3 hit(s)
+      > 2. Nested structure: One structure can be nested within another structure. Using this facility
+      > complex data types can be created. The following program shows nested structures at work.
+      > Look carefully how to access nested structure member
+  Lec03-2_operators.txt p30: 1 hit(s)
+      > Do not use nested if statements when only if
+  Lec03-3_simple_algorithms.txt p4: 1 hit(s)
+      > Use nested for loops to solve this problem.   4 / 42
+  Lec05-1_2_Functions_student_version.txt p26: 1 hit(s)
+      > ■    Too many nested calls: the stack fills up and the program
+  TOTAL lines with match: 6
+
+######################################################################
+## dec => --
+  L02-2_Types.txt p2: 1 hit(s)
+      > arithmetic, ++ / -- and operator precedence
+  L02-2_Types.txt p32: 2 hit(s)
+      > --b                   pre-decrement                      subtract 1, then use the new value
+      > b--                   post-decrement                     use the current value, then subtract 1
+  L02-2_Types.txt p35: 2 hit(s)
+      > 1 (first)   ( ) [ ] a++ a--       left to right
+      > 2           ! ++a --a unary + -   right to left
+  L02-2_Types.txt p41: 1 hit(s)
+      > arithmetic, ++ / -- and operator precedence
+  L02-3_Iteration.txt p8: 1 hit(s)
+      > 100 down to 1          for (i = 100; i >= 1; --i)
+  Lec03-2_operators.txt p6: 1 hit(s)
+      > d = (++a)-(b--)+(--c);
+  Lec03-2_operators.txt p7: 1 hit(s)
+      > d = (++a)-(b--)+(--c);
+  Lec03-2_operators.txt p16: 1 hit(s)
+      > order e.g., ++, -- put the variables on lines
+  Lec04-3_Pointers.txt p18: 1 hit(s)
+      > p--;      // before arr[0]                      int x = *(arr + 5);            //
+  Lec05-1_2_Functions_student_version.txt p9: 4 hit(s)
+      > printf("-----\n");                                                  void banner(void)
+      > printf("-----\n");                                                      printf("-----\n");
+      > printf("-----\n");                                                  ...
+  TOTAL lines with match: 15
+
+######################################################################
+## struct => \bstruct\b
+  COMP1038.PGA.W7L1,2,3.Structures.txt p5: 1 hit(s)
+      > struct <structure tag>
+  COMP1038.PGA.W7L1,2,3.Structures.txt p6: 2 hit(s)
+      > struct Student {
+      >  struct introduces the definition for structure
+  COMP1038.PGA.W7L1,2,3.Structures.txt p7: 2 hit(s)
+      > struct Student oneStud, Stud[66], *SPtr;
+      > struct Student {
+  COMP1038.PGA.W7L1,2,3.Structures.txt p8: 3 hit(s)
+      >    struct book                     struct book
+      > struct book b1, b2, b3;
+      >    struct
+  COMP1038.PGA.W7L1,2,3.Structures.txt p10: 5 hit(s)
+      > struct Student {
+      > struct Student S1 = {"Peter", "Ningbo", 2543, "CS", "2021-2022"};
+      > struct book
+  COMP1038.PGA.W7L1,2,3.Structures.txt p11: 2 hit(s)
+      > struct Student S2 = S1;        from one another using assignment operator
+      > struct Student S2;
+  COMP1038.PGA.W7L1,2,3.Structures.txt p12: 2 hit(s)
+      > struct Student S1;
+      > struct Student *SPtr = &S1;
+  COMP1038.PGA.W7L1,2,3.Structures.txt p13: 2 hit(s)
+      > struct book
+      > struct book b1 = {'B',130.00,550};
+  COMP1038.PGA.W7L1,2,3.Structures.txt p33: 1 hit(s)
+      > missing. It will be ‘struct
+  COMP1038.PGA.W7L1,2,3.Structures.txt p37: 2 hit(s)
+      > typedef struct
+      > student is now ‘struct student’
+  COMP1038.PGA.W7L1,2,3.Structures.txt p38: 2 hit(s)
+      > struct employee
+      > emp is now ‘struct employee’
+  L02-2_Types.txt p6: 1 hit(s)
+      > struct         switch         typedef          union         unsigned          void    volatile   while
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > struct                   switch                   typedef           union
+  Lec05-3_Scope_Recursion_student_version.txt p10: 3 hit(s)
+      > struct point { int x, y; };                                                        #ifndef SHAPES_H
+      > struct point { int x, y; };
+      > error: redefinition of 'struct point'                                              compiles: second copy is skipped
+  TOTAL lines with match: 29
+
+######################################################################
+## member_dot => \w+\.\w+
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p1: 1 hit(s)
+      > COMP1038.PGA
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p2: 1 hit(s)
+      > 2026.11.10 COMP1038.PGA: Characters and Stings                            Slide: 2
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p3: 1 hit(s)
+      > 2026.11.10 COMP1038.PGA: Characters and Stings   Slide: 3
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p4: 2 hit(s)
+      > are inside ctype.h header file.
+      > 2026.11.10                               COMP1038.PGA: Characters                                    Slide: 4
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p5: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: Characters   Slide: 5
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p6: 1 hit(s)
+      > 2026.11.10      COMP1038.PGA: Stings      Slide: 6
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p7: 2 hit(s)
+      > Source: https://www.geeksforgeeks.org/
+      > 2026.11.10   COMP1038.PGA: Stings   Slide: 7
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p8: 2 hit(s)
+      > length of the string, i.e the number of characters the
+      > 2026.11.10     COMP1038.PGA: Stings      Slide: 8
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p9: 1 hit(s)
+      > 2026.11.10             COMP1038.PGA: Stings                      Slide: 9
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p10: 1 hit(s)
+      > 2026.11.10                        COMP1038.PGA: Stings                        Slide: 10
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p11: 2 hit(s)
+      > Source: https://www.geeksforgeeks.org/
+      > 2026.11.10              COMP1038.PGA: Stings                        Slide: 11
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p12: 1 hit(s)
+      > 2026.11.10          COMP1038.PGA: Stings                  Slide: 12
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p13: 1 hit(s)
+      > 2026.11.10          COMP1038.PGA: Stings                  Slide: 13
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p14: 1 hit(s)
+      > 2026.11.10            COMP1038.PGA: Stings              Slide: 14
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p15: 1 hit(s)
+      > 2026.11.10          COMP1038.PGA: Stings   Slide: 15
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p16: 2 hit(s)
+      > stdlib.h header file. So, you need to include this
+      > 2026.11.10       COMP1038.PGA: Stings       Slide: 16
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p17: 1 hit(s)
+      > 2026.11.10                          COMP1038.PGA: Stings      Slide: 17
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p18: 1 hit(s)
+      > 2026.11.10                        COMP1038.PGA: Stings       Slide: 18
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p19: 2 hit(s)
+      > ▪ String input and output functions belong to stdio.h header file. So,
+      > 2026.11.10           COMP1038.PGA: Stings                   Slide: 19
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p20: 1 hit(s)
+      > 2026.11.10                                COMP1038.PGA: Stings                                         Slide: 20
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p21: 2 hit(s)
+      > ▪   Input a string from another string e.g. array, instead of keyboard input.
+      > 2026.11.10                                COMP1038.PGA: Stings                                  Slide: 21
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p22: 1 hit(s)
+      > 2026.11.10                     COMP1038.PGA: Stings                   Slide: 22
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p23: 1 hit(s)
+      > 2026.11.10                                        COMP1038.PGA: Stings                                       Slide: 23
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p24: 1 hit(s)
+      > 2026.11.10                         COMP1038.PGA: Stings          Slide: 24
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p25: 1 hit(s)
+      > 2026.11.10                    COMP1038.PGA: Stings            Slide: 25
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p26: 2 hit(s)
+      > string e.g. array, instead of
+      > 2026.11.10                        COMP1038.PGA: Stings                       Slide: 26
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p27: 1 hit(s)
+      > 2026.11.10                  COMP1038.PGA: Stings       Slide: 27
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p28: 3 hit(s)
+      > ▪ These functions are inside string.h header file. When you
+      > use these functions, you need to include string.h header
+      > 2026.11.10        COMP1038.PGA: Stings          Slide: 28
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p29: 2 hit(s)
+      > Source: https://www.geeksforgeeks.org/
+      > 2026.11.10        COMP1038.PGA: Stings   Slide: 29
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p30: 1 hit(s)
+      > 2026.11.10                        COMP1038.PGA: Stings                                           Slide: 30
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p31: 1 hit(s)
+      > 2026.11.10                              COMP1038.PGA: Stings                                                        Slide: 31
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p32: 1 hit(s)
+      > 2026.11.10               COMP1038.PGA: Stings                           Slide: 32
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p33: 1 hit(s)
+      > 2026.11.10                       COMP1038.PGA: Stings                                          Slide: 33
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p34: 1 hit(s)
+      > 2026.11.10         COMP1038.PGA: Stings               Slide: 34
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p35: 2 hit(s)
+      > Source: https://www.geeksforgeeks.org/
+      > 2026.11.10          COMP1038.PGA: Stings                Slide: 35
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p36: 2 hit(s)
+      > Source: https://www.geeksforgeeks.org/
+      > 2026.11.10       COMP1038.PGA: Stings        Slide: 36
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p37: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: Stings   Slide: 37
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p38: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: Stings   Slide: 38
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p1: 1 hit(s)
+      > COMP1038.PGA
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p2: 1 hit(s)
+      > 2026.11.10    COMP1038.PGA: DMA   Slide: 2
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p3: 2 hit(s)
+      > Source: https://www.geeksforgeeks.org/
+      > 2026.11.10               COMP1038.PGA: DMA   Slide: 3
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p4: 1 hit(s)
+      > 2026.11.10        COMP1038.PGA: DMA                                 Slide: 4
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p5: 1 hit(s)
+      > 2026.11.10        COMP1038.PGA: DMA            Slide: 5
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p6: 2 hit(s)
+      > ▪ The compiler allocates memory (i.e. stack)
+      > 2026.11.10    COMP1038.PGA: DMA   Slide: 6
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p7: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: DMA   Slide: 7
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p8: 3 hit(s)
+      >  Manage by the programmer using e.g.
+      >  malloc and free functions are inside stdlib.h
+      > 2026.11.10   COMP1038.PGA: DMA    Slide: 8
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p9: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: DMA   Slide: 9
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p10: 1 hit(s)
+      > 2026.11.10           COMP1038.PGA: DMA         Slide: 10
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p11: 3 hit(s)
+      > change size e.g., lists, trees, graphs.
+      > Source: https://www.dyclassroom.com/c/c-dynamic-memory-allocation-malloc-function
+      > 2026.11.10      COMP1038.PGA: DMA                    Slide: 11
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p12: 1 hit(s)
+      > 2026.11.10            COMP1038.PGA: DMA                   Slide: 12
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p13: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: DMA   Slide: 13
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p14: 1 hit(s)
+      > 2026.11.10     COMP1038.PGA: DMA   Slide: 14
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p15: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: DMA   Slide: 15
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p16: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: DMA   Slide: 16
+  COMP1038.PGA.W6L3.Dynamic_Memory_Allocation.txt p17: 1 hit(s)
+      > 2026.11.10   COMP1038.PGA: DMA   Slide: 17
+  COMP1038.PGA.W7L1,2,3.Structures.txt p1: 1 hit(s)
+      > COMP1038.PGA
+  COMP1038.PGA.W7L1,2,3.Structures.txt p2: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 2
+  COMP1038.PGA.W7L1,2,3.Structures.txt p3: 1 hit(s)
+      > 2025.11.17    COMP1038.PGA: Structures   Slide: 3
+  COMP1038.PGA.W7L1,2,3.Structures.txt p4: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 4
+  COMP1038.PGA.W7L1,2,3.Structures.txt p5: 2 hit(s)
+      > Source: https://www.geeksforgeeks.org/
+      > 2025.11.17    COMP1038.PGA: Structures   Slide: 5
+  COMP1038.PGA.W7L1,2,3.Structures.txt p6: 1 hit(s)
+      > 2025.11.17    COMP1038.PGA: Structures    Slide: 6
+  COMP1038.PGA.W7L1,2,3.Structures.txt p7: 1 hit(s)
+      > 2025.11.17         COMP1038.PGA: Structures              Slide: 7
+  COMP1038.PGA.W7L1,2,3.Structures.txt p8: 1 hit(s)
+      > 2025.11.17          COMP1038.PGA: Structures         Slide: 8
+  COMP1038.PGA.W7L1,2,3.Structures.txt p9: 1 hit(s)
+      > 2025.11.17    COMP1038.PGA: Structures   Slide: 9
+  COMP1038.PGA.W7L1,2,3.Structures.txt p10: 3 hit(s)
+      > struct book b1 = { "Basic", 200.50, 550 } ;
+      > struct book b2 = { "Physics", 300.48, 800 } ;
+      > 2025.11.17              COMP1038.PGA: Structures                  Slide: 10
+  COMP1038.PGA.W7L1,2,3.Structures.txt p11: 6 hit(s)
+      > S2.name = “Peter”;
+      > S2.address = “Ningbo”;
+      > S2.rollno = 2543;          Member-by-member initialization
+  COMP1038.PGA.W7L1,2,3.Structures.txt p12: 2 hit(s)
+      > printf( "%s", S1.name );
+      > 2025.11.17         COMP1038.PGA: Structures   Slide: 12
+  COMP1038.PGA.W7L1,2,3.Structures.txt p13: 2 hit(s)
+      > struct book b1 = {'B',130.00,550};
+      > 2025.11.17   COMP1038.PGA: Structures           Slide: 13
+  COMP1038.PGA.W7L1,2,3.Structures.txt p14: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures                      Slide: 14
+  COMP1038.PGA.W7L1,2,3.Structures.txt p15: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 15
+  COMP1038.PGA.W7L1,2,3.Structures.txt p16: 1 hit(s)
+      > 2025.11.17       COMP1038.PGA: Structures            Slide: 16
+  COMP1038.PGA.W7L1,2,3.Structures.txt p17: 1 hit(s)
+      > 2025.11.17             COMP1038.PGA: Structures                     Slide: 17
+  COMP1038.PGA.W7L1,2,3.Structures.txt p18: 1 hit(s)
+      > 2025.11.17           COMP1038.PGA: Structures               Slide: 18
+  COMP1038.PGA.W7L1,2,3.Structures.txt p19: 1 hit(s)
+      > 2025.11.17         COMP1038.PGA: Structures                     Slide: 19
+  COMP1038.PGA.W7L1,2,3.Structures.txt p20: 1 hit(s)
+      > 2025.11.17         COMP1038.PGA: Structures                Slide: 20
+  COMP1038.PGA.W7L1,2,3.Structures.txt p21: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 21
+  COMP1038.PGA.W7L1,2,3.Structures.txt p22: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures             Slide: 22
+  COMP1038.PGA.W7L1,2,3.Structures.txt p23: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 23
+  COMP1038.PGA.W7L1,2,3.Structures.txt p24: 1 hit(s)
+      > 2025.11.17     COMP1038.PGA: Structures                Slide: 24
+  COMP1038.PGA.W7L1,2,3.Structures.txt p25: 1 hit(s)
+      > 2025.11.17     COMP1038.PGA: Structures                 Slide: 25
+  COMP1038.PGA.W7L1,2,3.Structures.txt p26: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 26
+  COMP1038.PGA.W7L1,2,3.Structures.txt p27: 1 hit(s)
+      > 2025.11.17        COMP1038.PGA: Structures       Slide: 27
+  COMP1038.PGA.W7L1,2,3.Structures.txt p28: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 28
+  COMP1038.PGA.W7L1,2,3.Structures.txt p29: 1 hit(s)
+      > COMP1038.PGA
+  COMP1038.PGA.W7L1,2,3.Structures.txt p30: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 30
+  COMP1038.PGA.W7L1,2,3.Structures.txt p31: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 31
+  COMP1038.PGA.W7L1,2,3.Structures.txt p32: 3 hit(s)
+      > 1. At line 12, age will be e.age
+      > 2. At line 13, age will be e.age
+      > 2025.11.17   COMP1038.PGA: Structures      Slide: 32
+  COMP1038.PGA.W7L1,2,3.Structures.txt p33: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures       Slide: 33
+  COMP1038.PGA.W7L1,2,3.Structures.txt p34: 2 hit(s)
+      > 1. At line 12, array indexes of ‘v.signature’ and ‘v.status’ are
+      > 2025.11.17          COMP1038.PGA: Structures                 Slide: 34
+  COMP1038.PGA.W7L1,2,3.Structures.txt p35: 1 hit(s)
+      > 2025.11.17    COMP1038.PGA: Structures   Slide: 35
+  COMP1038.PGA.W7L1,2,3.Structures.txt p36: 1 hit(s)
+      > 2025.11.17     COMP1038.PGA: Structures                  Slide: 36
+  COMP1038.PGA.W7L1,2,3.Structures.txt p37: 1 hit(s)
+      > 2025.11.17       COMP1038.PGA: Structures      Slide: 37
+  COMP1038.PGA.W7L1,2,3.Structures.txt p38: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures    Slide: 38
+  COMP1038.PGA.W7L1,2,3.Structures.txt p39: 1 hit(s)
+      > 2025.11.17       COMP1038.PGA: Structures    Slide: 39
+  COMP1038.PGA.W7L1,2,3.Structures.txt p40: 1 hit(s)
+      > 2025.11.17             COMP1038.PGA: Structures   Slide: 40
+  COMP1038.PGA.W7L1,2,3.Structures.txt p41: 4 hit(s)
+      > tch.nm
+      > tch.comp_id
+      > tch.sal
+  COMP1038.PGA.W7L1,2,3.Structures.txt p42: 1 hit(s)
+      > 2025.11.17                 COMP1038.PGA: Structures                                    Slide: 42
+  COMP1038.PGA.W7L1,2,3.Structures.txt p43: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 43
+  COMP1038.PGA.W7L1,2,3.Structures.txt p44: 1 hit(s)
+      > 2025.11.17   COMP1038.PGA: Structures   Slide: 44
+  L02-1_CProgram.txt p4: 2 hit(s)
+      > example.c                                       #include
+      > #include <stdio.h>                               Load the library that provides
+  L02-1_CProgram.txt p6: 2 hit(s)
+      > functions.c                                 Terminal
+      > #include <stdio.h>                           $ ./functions
+  L02-1_CProgram.txt p7: 4 hit(s)
+      > stdio.h                   printf, scanf: input and output
+      > math.h                    sqrt, pow, sin: maths functions
+      > limits.h                  INT_MAX, CHAR_MAX: type limits
+  L02-1_CProgram.txt p10: 2 hit(s)
+      > %f     float / double     3.140000   match the variable type.
+      > %.2f   2 decimal places   3.14
+  L02-1_CProgram.txt p13: 1 hit(s)
+      > comments.c
+  L02-1_CProgram.txt p14: 3 hit(s)
+      > intro.c                           gcc             intro
+      > gcc intro.c -o intro
+      > -o intro names the file. Omit it and you get a.out.
+  L02-1_CProgram.txt p15: 1 hit(s)
+      > > gcc intro.c -o intro     $ gcc intro.c -o intro
+  L02-1_CProgram.txt p16: 2 hit(s)
+      > sum.c
+      > #include <stdio.h>                      Input
+  L02-1_CProgram.txt p17: 1 hit(s)
+      > triangle.c (extract)
+  L02-1_CProgram.txt p20: 4 hit(s)
+      > int    b = 1.25;   // becomes 1
+      > double c = 1.25;
+      > 2.25
+  L02-1_CProgram.txt p23: 1 hit(s)
+      > 3   int b = 1.25;   double c = 1.25;   c + b
+  L02-2_Types.txt p12: 3 hit(s)
+      > int          4 bytes     whole number                  about ±2.1 billion
+      > float        4 bytes     decimal (≈7 digits)           ±3.4e38
+      > double       8 bytes     decimal (≈15 digits)          ±1.7e308
+  L02-2_Types.txt p13: 1 hit(s)
+      > overflow.c
+  L02-2_Types.txt p14: 2 hit(s)
+      > limits.h: the limits of each type
+      > Source: C standard library, <limits.h>
+  L02-2_Types.txt p17: 1 hit(s)
+      > %e           scientific notation, e.g. 1.2e+03
+  L02-2_Types.txt p18: 6 hit(s)
+      > float a = 1.2365;
+      > printf("%f\n", a);                         1.236500
+      > 1.24
+  L02-2_Types.txt p23: 1 hit(s)
+      > typhoon.c (extract)
+  L02-2_Types.txt p24: 1 hit(s)
+      > typhoon2.c
+  L02-2_Types.txt p28: 1 hit(s)
+      > grades.c
+  L02-2_Types.txt p30: 1 hit(s)
+      > Source: tutorialspoint.com/cprogramming/c_operators.htm
+  L02-2_Types.txt p32: 1 hit(s)
+      > Source: tutorialspoint.com/cprogramming/c_operators.htm
+  L02-2_Types.txt p38: 1 hit(s)
+      > side_effect.c
+  L02-2_Types.txt p39: 5 hit(s)
+      > math.h: watch the types
+      > math.c
+      > #include <math.h>                       Rounding errors
+  L02-3_Iteration.txt p7: 2 hit(s)
+      > for_sum.c                                      run
+      > #include <stdio.h>                              Enter: 4
+  L02-3_Iteration.txt p11: 1 hit(s)
+      > while_sum.c
+  L02-3_Iteration.txt p12: 1 hit(s)
+      > sentinel.c                                                run
+  L02-3_Iteration.txt p15: 1 hit(s)
+      > menu.c (outline)                              menu
+  L02-3_Iteration.txt p23: 1 hit(s)
+      > average.c
+  L02-3_Iteration.txt p26: 1 hit(s)
+      > pitfall.c                         output
+  L02-3_Iteration.txt p27: 2 hit(s)
+      > A person invests $1000.00 at 5% interest, leaving all interest on deposit. Print the
+      > principal (1000.0)         rate (0.05)         years (1..10)        amount on deposit
+  L02-3_Iteration.txt p28: 9 hit(s)
+      > compound.c
+      > double principal = 1000.0;
+      > double rate = 0.05;                               1      1050.00
+  Lec01-1_Introduction_COMP1038_2026-27.txt p17: 2 hit(s)
+      > price          9.99                                    2. share them between 2 people
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                 Deitel 8e §1.2, §2.2   17
+  Lec01-1_Introduction_COMP1038_2026-27.txt p18: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                  Deitel 8e §1.2.2                  18
+  Lec01-1_Introduction_COMP1038_2026-27.txt p19: 2 hit(s)
+      > Enter your age: 19                                   $ ./grades < marks          $ gcc welcome.c -o welcome
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                          Deitel 8e §1.9.7              19
+  Lec01-1_Introduction_COMP1038_2026-27.txt p20: 1 hit(s)
+      > zip -r backup.zip
+  Lec01-1_Introduction_COMP1038_2026-27.txt p21: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                       Deitel 8e §1.4         21
+  Lec01-1_Introduction_COMP1038_2026-27.txt p22: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                    Deitel 8e §1.4           22
+  Lec01-1_Introduction_COMP1038_2026-27.txt p23: 1 hit(s)
+      > Java   System.out.println("Hi");
+  Lec01-1_Introduction_COMP1038_2026-27.txt p26: 1 hit(s)
+      > A) 3.5                  B) 3   C) 4   D) error
+  Lec01-1_Introduction_COMP1038_2026-27.txt p28: 3 hit(s)
+      > printf("%.1f\n", 7.0 / 2);
+      > // prints 3.5
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                 Deitel 8e §2.5            28
+  Lec01-1_Introduction_COMP1038_2026-27.txt p29: 2 hit(s)
+      > TIOBE Index, Sept 2026 (10.28%)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                Deitel 8e §1.5, Fig. 1.4   29
+  Lec01-1_Introduction_COMP1038_2026-27.txt p30: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                       Deitel 8e §1.5                      30
+  Lec01-1_Introduction_COMP1038_2026-27.txt p31: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                              Deitel 8e §1.5                  31
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                           Deitel 8e §2.6, Fig. 2.15   32
+  Lec01-1_Introduction_COMP1038_2026-27.txt p33: 2 hit(s)
+      > welcome.c                             an executable                                        correct?
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §1.9                   33
+  Lec01-1_Introduction_COMP1038_2026-27.txt p34: 4 hit(s)
+      > → welcome.c                   handled                        code   → welcome            memory                   it
+      > gcc welcome.c -o welcome                                  ./welcome
+      > breaks the rules of C: compile-time error                       e.g. dividing by zero while running
+  Lec01-1_Introduction_COMP1038_2026-27.txt p35: 6 hit(s)
+      > 1. Create welcome.c                                       Terminal on csubuntu
+      > 2. Type it in Sublime Text                          welcome.c
+      > Fig. 2.1, p.72, then save                           ~/pga$ gcc welcome.c -o welcome
+  Lec01-1_Introduction_COMP1038_2026-27.txt p36: 5 hit(s)
+      > welcome.c                                          // comments
+      > // Fig. 2.1: fig02_01.c
+      > // A first program in C.                                       #include <stdio.h>
+  Lec01-1_Introduction_COMP1038_2026-27.txt p37: 2 hit(s)
+      > 1. Change welcome.c to print your name
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §2.2, Fig. 2.2   37
+  Lec01-1_Introduction_COMP1038_2026-27.txt p38: 2 hit(s)
+      > // #include <stdio.h>                                      int Main(void)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §2.2   38
+  Lec01-1_Introduction_COMP1038_2026-27.txt p39: 3 hit(s)
+      > welcome.c:8:31: error: expected ';' before '}' token
+      > welcome.c                               8                   31        error                expected ';'…
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                    Deitel 8e §1.9.2                  39
+  Lec01-1_Introduction_COMP1038_2026-27.txt p40: 2 hit(s)
+      > #include <stdio.h>
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027             Deitel 8e §2.2, Fig. 2.3   40
+  Lec01-1_Introduction_COMP1038_2026-27.txt p41: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027          Deitel 8e §2.2, Fig. 2.2   41
+  Lec01-1_Introduction_COMP1038_2026-27.txt p42: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-1 · 2026–2027                                  Deitel 8e §2.2–2.6          42
+  Lec01-1_Introduction_COMP1038_2026-27.txt p44: 3 hit(s)
+      > Read Deitel 8e §1.1–1.10, §2.1–2.2
+      > Compile & run welcome.c yourself
+      > › Worked examples: scanf, printf, maths                           Self-Review Exercises 1.1 & 1.2
+  Lec01-1_Introduction_COMP1038_2026-27.txt p45: 3 hit(s)
+      > • cppreference.com: C language & standard library reference: en.cppreference.com/w/c
+      > • GCC 15 manual: gcc.gnu.org/onlinedocs
+      > • TIOBE Programming Community Index, September 2026: tiobe.com/tiobe-index
+  Lec01-2_COverview_COMP1038_2026-27.txt p3: 1 hit(s)
+      > How do you turn welcome.c into a program called welcome?
+  Lec01-2_COverview_COMP1038_2026-27.txt p6: 1 hit(s)
+      > Is 19 allowed? 2.5? -3?
+  Lec01-2_COverview_COMP1038_2026-27.txt p7: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                 Deitel 8e §2.3   7
+  Lec01-2_COverview_COMP1038_2026-27.txt p9: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                           Deitel 8e §2.3, §2.7        9
+  Lec01-2_COverview_COMP1038_2026-27.txt p10: 5 hit(s)
+      > main.c
+      > We wrote it, another file   #include "maths.h"
+      > C standard library          #include <stdio.h>
+  Lec01-2_COverview_COMP1038_2026-27.txt p11: 2 hit(s)
+      > Type                int (a whole number)                    –                19                 9.99
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                            Deitel 8e §2.4                11
+  Lec01-2_COverview_COMP1038_2026-27.txt p12: 2 hit(s)
+      > Never changes? Make it a constant: const double PI = 3.14159;
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027    Mentimeter    Deitel 8e §2.3               12
+  Lec01-2_COverview_COMP1038_2026-27.txt p13: 2 hit(s)
+      > Real numbers                        double        (float)        double gpa = 3.75;                         8 bytes
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                  Deitel 8e §2.3, §5.6                     13
+  Lec01-2_COverview_COMP1038_2026-27.txt p14: 2 hit(s)
+      > 7.0 / 2               // 3.5           one double → double
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                            Deitel 8e §2.5             14
+  Lec01-2_COverview_COMP1038_2026-27.txt p15: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                             Deitel 8e §2.6   15
+  Lec01-2_COverview_COMP1038_2026-27.txt p16: 2 hit(s)
+      > If in doubt, add parentheses. Full table: Deitel p.83 & p.88, or cppreference.com
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                         Deitel 8e §2.5, Fig. 2.10      16
+  Lec01-2_COverview_COMP1038_2026-27.txt p18: 1 hit(s)
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                              Deitel 8e §5.1–5.5, §5.13   18
+  Lec01-2_COverview_COMP1038_2026-27.txt p20: 7 hit(s)
+      > vars.c                                                       Format specifiers
+      > #include <stdio.h>                                                                        int
+      > int count = 7;                                                            %f           9.990000
+  Lec01-2_COverview_COMP1038_2026-27.txt p21: 3 hit(s)
+      > add.c     (Deitel Fig. 2.5)
+      > #include <stdio.h>                                                        $ ./add
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Live coding      Deitel 8e §2.3, Fig. 2.5    21
+  Lec01-2_COverview_COMP1038_2026-27.txt p22: 10 hit(s)
+      > vote first!                                                      The maths library <math.h>
+      > printf("%d\n", 2 ^ 16);                                                       ceil(2.3)                3.0                 round up
+      > floor(2.7)               2.0                 round down
+  Lec01-2_COverview_COMP1038_2026-27.txt p23: 6 hit(s)
+      > hyp.c
+      > #include <stdio.h>
+      > #include <math.h>
+  Lec01-2_COverview_COMP1038_2026-27.txt p24: 2 hit(s)
+      > 5     13      12                   (order!)                                    0.1 + 0.2 is not exactly 0.3!
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Think – pair – share             Deitel 8e §2.6, Ch. 3   24
+  Lec01-2_COverview_COMP1038_2026-27.txt p25: 2 hit(s)
+      > typhoon.c
+      > COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Mentimeter               Deitel 8e §3.6, Ch. 4   25
+  Lec01-2_COverview_COMP1038_2026-27.txt p26: 1 hit(s)
+      > printf prints, scanf reads: scanf needs         <math.h> functions need -lm when
+  Lec01-2_COverview_COMP1038_2026-27.txt p27: 2 hit(s)
+      > Lab 1: csubuntu access + welcome.c
+      > 1. One thing you learned today                                        Lab 1 extra: add.c (p.76)
+  Lec01-2_COverview_COMP1038_2026-27.txt p28: 3 hit(s)
+      > •     Today: §2.3–2.6 (variables, arithmetic, operators), §5.3 (maths library), §5.13 (scope)
+      > • cppreference.com: operator precedence: en.cppreference.com/w/c/language/operator_precedence
+      > • cppreference.com: <math.h> functions: en.cppreference.com/w/c/numeric/math
+  Lec03-1_arrays.txt p5: 1 hit(s)
+      > • Access an array element e.g., arr[0], …,
+  Lec03-1_arrays.txt p10: 1 hit(s)
+      > #include<stdio.h>
+  Lec03-1_arrays.txt p11: 1 hit(s)
+      > #include<stdio.h>
+  Lec03-1_arrays.txt p20: 1 hit(s)
+      > • e.g., “message” requires 8 bytes (7 character
+  Lec03-1_arrays.txt p23: 1 hit(s)
+      > space character i.e., space, tab or new line
+  Lec03-1_arrays.txt p24: 1 hit(s)
+      > #include <stdio.h>
+  Lec03-1_arrays.txt p25: 1 hit(s)
+      > #include <stdio.h>
+  Lec03-1_arrays.txt p26: 1 hit(s)
+      > #include <stdio.h>
+  Lec03-1_arrays.txt p27: 1 hit(s)
+      > Source: https://pediaa.com/what-is-the-difference-between-scanf-and-getchar/
+  Lec03-1_arrays.txt p28: 1 hit(s)
+      > #include <stdio.h>
+  Lec03-2_operators.txt p4: 1 hit(s)
+      > Source: https://www.geeksforgeeks.org/operator-precedence-and-associativity-in-c/   4 / 32
+  Lec03-2_operators.txt p5: 2 hit(s)
+      > Watch out for types e.g.,
+      > int a, b, c;                                  b = a = 10.22;
+  Lec03-2_operators.txt p16: 2 hit(s)
+      > order e.g., ++, -- put the variables on lines
+      > Source: http://homepages.inf.ed.ac.uk/dts/pm/Papers/nasa-c-style.pdf
+  Lec03-2_operators.txt p19: 1 hit(s)
+      > Source: http://homepages.inf.ed.ac.uk/dts/pm/Papers/nasa-c-style.pdf
+  Lec03-2_operators.txt p26: 2 hit(s)
+      > – Files e.g., header files
+      > – Groups of logically related data e.g., structure
+  Lec03-2_operators.txt p27: 1 hit(s)
+      > Source: http://www.menie.org/georges/embedded/printf-stdarg.html
+  Lec03-2_operators.txt p28: 2 hit(s)
+      > #include<stdio.h>
+      > #include<stdio.h>                                  void sum(int, int);
+  Lec03-2_operators.txt p30: 1 hit(s)
+      > Source: http://homepages.inf.ed.ac.uk/dts/pm/Papers/nasa-c-style.pdf
+  Lec03-2_operators.txt p31: 3 hit(s)
+      > https://mechatronics.me.wisc.edu/labresources
+      > GSFC_C_Programming_Styles-94-003.pdf
+      > https://www.ipa.go.jp/files/000065271.pdf
+  Lec03-3_simple_algorithms.txt p7: 1 hit(s)
+      > • E.g., http://www.ascii-art.de/ascii/
+  Lec03-3_simple_algorithms.txt p9: 1 hit(s)
+      > https://www.w3resource.com/php-exercises/searching-and-sorting-algorithm/searching-and-sorting-algorithm-exercise-4.php
+  Lec03-3_simple_algorithms.txt p22: 1 hit(s)
+      > https://www.coderarticles.com/bubble-sort-algorithm/
+  Lec03-3_simple_algorithms.txt p24: 3 hit(s)
+      > https://www.cc.gatech.edu/~bleahy/cs1311/cs
+      > 1311lecture16wdl.ppt Slides 24-96
+      > https://visualgo.net/en
+  Lec03-3_simple_algorithms.txt p26: 1 hit(s)
+      > Source: https://www.tutorialspoint.com/data_structures_algorithms/linear_search_algorithm.htm
+  Lec03-3_simple_algorithms.txt p29: 1 hit(s)
+      > Source: https://www.geeksforgeeks.org/binary-search/
+  Lec03-3_simple_algorithms.txt p30: 1 hit(s)
+      > Source: https://www.geeksforgeeks.org/binary-search/
+  Lec03-3_simple_algorithms.txt p31: 3 hit(s)
+      > https://www.cc.gatech.edu/~bleahy/cs1311/cs
+      > 1311lecture15wdl.ppt Slides 130-136
+      > https://algorithm-visualizer.org/branch-and-
+  Lec03-3_simple_algorithms.txt p32: 1 hit(s)
+      > #include <stdio.h>                          while (first <= last) {
+  Lec03-3_simple_algorithms.txt p33: 1 hit(s)
+      > #include <stdio.h>
+  Lec03-3_simple_algorithms.txt p35: 1 hit(s)
+      > #include <stdio.h>                                       printf("Not found! %d isn't present in the list.\n", search);
+  Lec03-3_simple_algorithms.txt p37: 2 hit(s)
+      > • float a, b, c = 2.34;
+      > b = (int)(c+4.6)
+  Lec03-3_simple_algorithms.txt p41: 1 hit(s)
+      > Source: https://www.studytonight.com/c/pointers-with-array.php
+  Lec04-1_Pointers.txt p5: 1 hit(s)
+      > ■ Addresses are usually printed in hexadecimal (e.g. 0028FEC0).
+  Lec04-1_Pointers.txt p12: 2 hit(s)
+      > #include <stdio.h>
+      > On csubuntu: gcc -Wall demo.c -o demo && ./demo
+  Lec04-1_Pointers.txt p31: 1 hit(s)
+      > ■   A is the same address each time (e.g. 0x7ffd5c2e9a4c).
+  Lec04-2_Pointers.txt p25: 1 hit(s)
+      > #include <string.h>
+  Lec04-2_Pointers.txt p34: 1 hit(s)
+      > #include <string.h>                                        30 seconds
+  Lec04-2_Pointers.txt p35: 1 hit(s)
+      > #include <string.h>
+  Lec05-1_2_Functions_student_version.txt p7: 2 hit(s)
+      > printf                                                                  stdio.h                  scanf                                  stdio.h
+      > pow(x, y)                                                               math.h                   main                                  your code
+  Lec05-1_2_Functions_student_version.txt p12: 1 hit(s)
+      > Library functions: #include <stdio.h> brings in the declarations of printf and scanf. Your own: put them in a .h file (Lecture 5-3).
+  Lec05-1_2_Functions_student_version.txt p14: 1 hit(s)
+      > return 3.9; in an int function     No value: use return; or just
+  Lec05-1_2_Functions_student_version.txt p15: 1 hit(s)
+      > addition(5) is an error: too few             The compiler converts if it can (e.g. int to     addition(a + 1, abs(b)) works: it is
+  Lec05-1_2_Functions_student_version.txt p16: 2 hit(s)
+      > #include <stdio.h>
+      > LIVE DEMO · X2Go                  gcc -Wall -std=c99 d1_introduction.c -o d1_introduction && ./d1_introduction
+  Lec05-1_2_Functions_student_version.txt p17: 2 hit(s)
+      > #include <stdio.h>                                                                         1    main reads 5 and 4 into a and b.
+      > LIVE DEMO · X2Go                  gcc -Wall -std=c99 d2_addition.c -o d2_addition && ./d2_addition
+  Lec05-1_2_Functions_student_version.txt p25: 1 hit(s)
+      > LIVE DEMO · X2Go                  gcc -Wall -std=c99 d4_call_order.c -o d4_call_order && ./d4_call_order
+  Lec05-1_2_Functions_student_version.txt p26: 1 hit(s)
+      > LIVE DEMO · safe crash             gcc -Wall -std=c99 d5_stack_overflow.c -o d5_stack_overflow && ./d5_stack_overflow
+  Lec05-1_2_Functions_student_version.txt p36: 1 hit(s)
+      > LIVE DEMO · X2Go                  gcc -Wall -std=c99 d6_swap_by_value.c -o d6_swap_by_value && ./d6_swap_by_value
+  Lec05-1_2_Functions_student_version.txt p40: 1 hit(s)
+      > LIVE DEMO · X2Go                  gcc -Wall -std=c99 d7_swap_by_pointer.c -o d7_swap_by_pointer && ./d7_swap_by_pointer
+  Lec05-1_2_Functions_student_version.txt p42: 1 hit(s)
+      > LIVE DEMO · X2Go                  gcc -Wall -std=c99 d8_value_vs_pointer.c -o d8_value_vs_pointer && ./d8_value_vs_pointer
+  Lec05-3_Scope_Recursion_student_version.txt p6: 1 hit(s)
+      > stdio.h                                        math.h      stdlib.h                         string.h
+  Lec05-3_Scope_Recursion_student_version.txt p7: 5 hit(s)
+      > my_math.h
+      > #include "my_math.h"                                                                #include "my_math.h"
+      > math_func.c                                                                     my_prog.c
+  Lec05-3_Scope_Recursion_student_version.txt p8: 1 hit(s)
+      > my_math.h → MY_MATH_H. Put the whole header between #ifndef and #endif.
+  Lec05-3_Scope_Recursion_student_version.txt p9: 4 hit(s)
+      > MATH_FUNC.C                                                            MY_PROG.C
+      > #include "my_math.h"                                                  #include <stdio.h>
+      > #include "my_math.h"
+  Lec05-3_Scope_Recursion_student_version.txt p10: 2 hit(s)
+      > shapes.h included twice                                                             shapes.h included twice
+      > LIVE DEMO · X2Go                   demos_5-3/include_guard_demo   and   d9_ifndef.c
+  Lec05-3_Scope_Recursion_student_version.txt p13: 1 hit(s)
+      > LIVE DEMO · X2Go                   gcc -Wall -std=c99 d1_factorial_trace.c -o d1_factorial_trace && ./d1_factorial_trace
+  Lec05-3_Scope_Recursion_student_version.txt p14: 1 hit(s)
+      > LIVE DEMO · X2Go                   gcc -Wall -std=c99 d2_factorial.c -o d2_factorial && ./d2_factorial
+  Lec05-3_Scope_Recursion_student_version.txt p22: 1 hit(s)
+      > Constants that never change, e.g. const int N = 3;
+  Lec05-3_Scope_Recursion_student_version.txt p24: 1 hit(s)
+      > LIVE DEMO · X2Go                   gcc -Wall -std=c99 d4_scope_static.c -o d4_scope_static && ./d4_scope_static
+  Lec05-3_Scope_Recursion_student_version.txt p26: 1 hit(s)
+      > LIVE DEMO · X2Go                   gcc -Wall -std=c99 d7_array_args.c -o d7_array_args && ./d7_array_args
+  Lec05-3_Scope_Recursion_student_version.txt p27: 1 hit(s)
+      > LIVE DEMO · X2Go                   gcc -Wall -std=c99 d6_const_array.c -o d6_const_array && ./d6_const_array
+  Lec05-3_Scope_Recursion_student_version.txt p32: 1 hit(s)
+      > put it in my_power.c and my_power.h                       csubuntu. Break them on purpose        (8th ed.), Chapter 5: Functions
+  TOTAL lines with match: 392
+
+######################################################################
+## pointer_param => \(\s*(const\s+)?(int|char|double|float|struct\s+\w+)\s*\*\s*\w+
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p17: 1 hit(s)
+      > double strtod(const char *str, char **endptr)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p18: 1 hit(s)
+      > double atof(const char *str)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p20: 1 hit(s)
+      > scanf returns EOF.                           int scanf(const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p21: 1 hit(s)
+      > that point.                         int sscanf(const char *str, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p22: 1 hit(s)
+      > NULL.                   char *gets(char *str);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p23: 1 hit(s)
+      > char *fgets(char *str, int n, FILE *stream);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p24: 1 hit(s)
+      > int printf(const char *format, ...)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p26: 1 hit(s)
+      > int sprintf(char *str, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p27: 1 hit(s)
+      > int puts(const char *str);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p29: 1 hit(s)
+      > size_t strlen(const char *str)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p30: 2 hit(s)
+      > char *strcpy(char *dest, const char *src)
+      > char *strncpy(char *dest, const char *src, size_t n):
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p31: 2 hit(s)
+      > char *strcat(char *dest, const char *src)
+      > char *strncat(char *dest, const char *src, size_t n)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p32: 2 hit(s)
+      > strcmp(const char *str1, const char *str2)
+      > strncmp(const char *str1, const char *str2, size_t n):
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p33: 2 hit(s)
+      > char *strchr(const char *str, char c)
+      > char *strrchr(const char *str, char c)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p34: 1 hit(s)
+      > char *strstr(const char *A, const char *B)
+  Lec04-2_Pointers.txt p5: 1 hit(s)
+      > void printArray(const int *a, int n)                 Least privilege
+  Lec04-2_Pointers.txt p24: 1 hit(s)
+      > int my_strlen(const char *s)   How it works
+  Lec04-3_Pointers.txt p17: 1 hit(s)
+      > for (int *p = arr; p < arr + 5; p++)                       Compare with it, never dereference it.
+  Lec05-1_2_Functions_student_version.txt p39: 1 hit(s)
+      > void swap(int *a, int *b);                                     Two changes in the caller
+  Lec05-1_2_Functions_student_version.txt p40: 1 hit(s)
+      > void swap(int *a, int *b)
+  Lec05-1_2_Functions_student_version.txt p42: 1 hit(s)
+      > void change_value(int num)                                                        void change_ref(int *num)
+  Lec05-1_2_Functions_student_version.txt p45: 1 hit(s)
+      > void order(int *x, int *y)
+  Lec05-1_2_Functions_student_version.txt p46: 1 hit(s)
+      > void double_it(int *n)                                          ■   No return value is needed.
+  Lec05-1_2_Functions_student_version.txt p51: 1 hit(s)
+      > void inc(int *n)
+  Lec05-1_2_Functions_student_version.txt p52: 1 hit(s)
+      > void inc(int *n)
+  TOTAL lines with match: 29
+
+######################################################################
+## function_void => void\s+\w+\s*\(
+  L02-1_CProgram.txt p6: 2 hit(s)
+      > void myPrint(void);                          Number: 5
+      > void myPrint(void) { printf("Hello!\n"); }
+  L02-3_Iteration.txt p24: 1 hit(s)
+      > Avoid while (1)
+  Lec03-2_operators.txt p28: 2 hit(s)
+      > #include<stdio.h>                                  void sum(int, int);
+      > }                                                  void sum(int a, int b)
+  Lec04-2_Pointers.txt p5: 1 hit(s)
+      > void printArray(const int *a, int n)                 Least privilege
+  Lec05-1_2_Functions_student_version.txt p9: 1 hit(s)
+      > printf("-----\n");                                                  void banner(void)
+  Lec05-1_2_Functions_student_version.txt p12: 1 hit(s)
+      > int rand_num(void);                                                    void show(char ch);
+  Lec05-1_2_Functions_student_version.txt p13: 2 hit(s)
+      > void test(void);                           /* declaration */   ■    No semicolon after the header of a definition.
+      > void test(void)                            /* definition */
+  Lec05-1_2_Functions_student_version.txt p16: 2 hit(s)
+      > void introduction(void);                            /* declaration */                            My name is John
+      > void introduction(void)            /* definition */                                              void result: there is no return value, so nothing
+  Lec05-1_2_Functions_student_version.txt p25: 2 hit(s)
+      > void c(void)
+      > void b(void)
+  Lec05-1_2_Functions_student_version.txt p26: 1 hit(s)
+      > void forever(int n)
+  Lec05-1_2_Functions_student_version.txt p27: 2 hit(s)
+      > void c(void) { printf("C "); }
+      > void b(void)
+  Lec05-1_2_Functions_student_version.txt p31: 1 hit(s)
+      > void swap(int a, int b)
+  Lec05-1_2_Functions_student_version.txt p34: 2 hit(s)
+      > void test(int a, int b);
+      > void test(int a, int b)                                                     a               b
+  Lec05-1_2_Functions_student_version.txt p35: 1 hit(s)
+      > void swap(int a, int b);                                       Predict
+  Lec05-1_2_Functions_student_version.txt p36: 1 hit(s)
+      > void swap(int a, int b)
+  Lec05-1_2_Functions_student_version.txt p39: 1 hit(s)
+      > void swap(int *a, int *b);                                     Two changes in the caller
+  Lec05-1_2_Functions_student_version.txt p40: 1 hit(s)
+      > void swap(int *a, int *b)
+  Lec05-1_2_Functions_student_version.txt p42: 1 hit(s)
+      > void change_value(int num)                                                        void change_ref(int *num)
+  Lec05-1_2_Functions_student_version.txt p44: 2 hit(s)
+      > Two results?                                      void minmax(int a, int b, int *min, int *max)
+      > 2       void minmax(int a, int b, int *min, int *max)         } else {
+  Lec05-1_2_Functions_student_version.txt p45: 1 hit(s)
+      > void order(int *x, int *y)
+  Lec05-1_2_Functions_student_version.txt p46: 1 hit(s)
+      > void double_it(int *n)                                          ■   No return value is needed.
+  Lec05-1_2_Functions_student_version.txt p50: 1 hit(s)
+      > void inc(int n)
+  Lec05-1_2_Functions_student_version.txt p51: 1 hit(s)
+      > void inc(int *n)
+  Lec05-1_2_Functions_student_version.txt p52: 1 hit(s)
+      > void inc(int *n)
+  Lec05-3_Scope_Recursion_student_version.txt p4: 1 hit(s)
+      > void f(void)
+  Lec05-3_Scope_Recursion_student_version.txt p21: 1 hit(s)
+      > void test(int a, int b)                            /* a, b: local to test */            visible in every function
+  Lec05-3_Scope_Recursion_student_version.txt p22: 2 hit(s)
+      > void add(int x)                                                         anywhere.
+      > void oops(void)
+  Lec05-3_Scope_Recursion_student_version.txt p24: 1 hit(s)
+      > void test(void)                                                                                   i = 102, j = 1
+  Lec05-3_Scope_Recursion_student_version.txt p26: 1 hit(s)
+      > void zero(int a[], int n)
+  Lec05-3_Scope_Recursion_student_version.txt p27: 1 hit(s)
+      > void show(const int a[], int n)
+  Lec05-3_Scope_Recursion_student_version.txt p29: 1 hit(s)
+      > void zero(int a[], int n)
+  Lec05-3_Scope_Recursion_student_version.txt p30: 1 hit(s)
+      > void show(void)
+  TOTAL lines with match: 41
+
+######################################################################
+## function_int => int\s+\w+\s*\(
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p20: 1 hit(s)
+      > scanf returns EOF.                           int scanf(const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p21: 1 hit(s)
+      > that point.                         int sscanf(const char *str, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p24: 1 hit(s)
+      > int printf(const char *format, ...)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p25: 1 hit(s)
+      > int fprintf(FILE *stream, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p26: 1 hit(s)
+      > int sprintf(char *str, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p27: 1 hit(s)
+      > int puts(const char *str);
+  L02-1_CProgram.txt p3: 1 hit(s)
+      > Tip: write int main(void) (not void main, which is non-standard).
+  L02-1_CProgram.txt p4: 1 hit(s)
+      > int main(void)                                   int main(void)
+  L02-1_CProgram.txt p6: 3 hit(s)
+      > int myReturn(void);
+      > int main(void)
+      > int myReturn(void) { return 5; }
+  L02-1_CProgram.txt p16: 1 hit(s)
+      > int main(void)                          read the numbers
+  L02-3_Iteration.txt p7: 1 hit(s)
+      > int main(void)                                  Enter: 6
+  Lec01-1_Introduction_COMP1038_2026-27.txt p36: 2 hit(s)
+      > int main( void )
+      > int main( void )                                               { … }
+  Lec01-1_Introduction_COMP1038_2026-27.txt p38: 1 hit(s)
+      > // #include <stdio.h>                                      int Main(void)
+  Lec01-1_Introduction_COMP1038_2026-27.txt p40: 1 hit(s)
+      > int main(void) {
+  Lec01-2_COverview_COMP1038_2026-27.txt p18: 2 hit(s)
+      > int main(void) {
+      > int square(int n)
+  Lec01-2_COverview_COMP1038_2026-27.txt p20: 1 hit(s)
+      > int main( void )
+  Lec01-2_COverview_COMP1038_2026-27.txt p21: 1 hit(s)
+      > int main( void )                                                          Enter first integer
+  Lec01-2_COverview_COMP1038_2026-27.txt p23: 1 hit(s)
+      > int main( void )
+  Lec03-1_arrays.txt p10: 1 hit(s)
+      > C does NOT check if   int main(void){
+  Lec03-1_arrays.txt p11: 1 hit(s)
+      > int main(void){
+  Lec03-1_arrays.txt p24: 1 hit(s)
+      > int main(void)
+  Lec03-1_arrays.txt p25: 1 hit(s)
+      > int main(void)
+  Lec03-1_arrays.txt p26: 1 hit(s)
+      > int main(void) {
+  Lec03-1_arrays.txt p28: 1 hit(s)
+      > int main(void)                                                       0 45
+  Lec03-2_operators.txt p28: 1 hit(s)
+      > int main(void)                                     int main(void)
+  Lec03-3_simple_algorithms.txt p32: 1 hit(s)
+      > int main(void)                               if (array[middle] < search)
+  Lec03-3_simple_algorithms.txt p33: 1 hit(s)
+      > int main(void)
+  Lec03-3_simple_algorithms.txt p35: 3 hit(s)
+      > int binarySearch(int a[], int s, int e, int f);         else
+      > int main(void)                                        1);
+      > scanf("%d", &n);                                     int binarySearch(int a[], int s, int e, int f) {
+  Lec04-1_Pointers.txt p12: 1 hit(s)
+      > int main(void)                                aPtr = 0x7ffd5c2e9a4c
+  Lec04-2_Pointers.txt p8: 1 hit(s)
+      > int main(void)
+  Lec04-2_Pointers.txt p24: 1 hit(s)
+      > int my_strlen(const char *s)   How it works
+  Lec05-1_2_Functions_student_version.txt p5: 1 hit(s)
+      > int square(int n)
+  Lec05-1_2_Functions_student_version.txt p8: 1 hit(s)
+      > ■   Takes zero or more inputs (called parameters).                int addition(int x, int y)
+  Lec05-1_2_Functions_student_version.txt p10: 1 hit(s)
+      > int addition(int num1, int num2)
+  Lec05-1_2_Functions_student_version.txt p11: 1 hit(s)
+      > int addition(int x, int y);               int addition(int x, int y)               int r = addition(3, 4);
+  Lec05-1_2_Functions_student_version.txt p12: 2 hit(s)
+      > int addition(int x, int y);                                            int addition(int, int);
+      > int rand_num(void);                                                    void show(char ch);
+  Lec05-1_2_Functions_student_version.txt p13: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p14: 1 hit(s)
+      > int max(int a, int b)                                       Matches the return type            void functions
+  Lec05-1_2_Functions_student_version.txt p15: 1 hit(s)
+      > int addition(int num1, int num2)                                      int r = addition(3, 4);
+  Lec05-1_2_Functions_student_version.txt p16: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p17: 3 hit(s)
+      > int addition(int x, int y);
+      > int main(void)
+      > int addition(int num1, int num2)
+  Lec05-1_2_Functions_student_version.txt p18: 1 hit(s)
+      > int addition(int x, int y);
+  Lec05-1_2_Functions_student_version.txt p19: 2 hit(s)
+      > int max3(int a, int b, int c)
+      > 2       int max3(int a, int b, int c)                   if (c > m)
+  Lec05-1_2_Functions_student_version.txt p20: 1 hit(s)
+      > int min3(int a, int b, int c)
+  Lec05-1_2_Functions_student_version.txt p21: 1 hit(s)
+      > int is_even(int n)                                                  or 0.
+  Lec05-1_2_Functions_student_version.txt p22: 2 hit(s)
+      > int twice(int x)                             int twice(int x);
+      > int addition(int, int);                      int main(void)
+  Lec05-1_2_Functions_student_version.txt p23: 2 hit(s)
+      > int triple(int n)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p25: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p26: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p27: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p31: 1 hit(s)
+      > int main(void)                               B 12
+  Lec05-1_2_Functions_student_version.txt p34: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p35: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p39: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p50: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p51: 1 hit(s)
+      > int main(void)
+  Lec05-1_2_Functions_student_version.txt p52: 1 hit(s)
+      > int main(void)
+  Lec05-3_Scope_Recursion_student_version.txt p3: 1 hit(s)
+      > int add(int x, int y);                                   swap(a, b);                                 swap(&a, &b);
+  Lec05-3_Scope_Recursion_student_version.txt p8: 2 hit(s)
+      > int add(int x, int y);
+      > int subtract(int x, int y);                                             #define
+  Lec05-3_Scope_Recursion_student_version.txt p9: 3 hit(s)
+      > int add(int x, int y)
+      > {                                                                     int main(void)
+      > int subtract(int x, int y)                                                return 0;
+  Lec05-3_Scope_Recursion_student_version.txt p12: 1 hit(s)
+      > int fact(int n)                                                                 n! = n × (n − 1)!
+  Lec05-3_Scope_Recursion_student_version.txt p14: 1 hit(s)
+      > int fact_recursive(int n)                                                           int fact_iterative(int n)
+  Lec05-3_Scope_Recursion_student_version.txt p15: 2 hit(s)
+      > int sum(int n)
+      > int main(void)
+  Lec05-3_Scope_Recursion_student_version.txt p17: 1 hit(s)
+      > int power(int b, int n)
+  Lec05-3_Scope_Recursion_student_version.txt p18: 1 hit(s)
+      > int count_digits(int n)
+  Lec05-3_Scope_Recursion_student_version.txt p19: 1 hit(s)
+      > int sum_digits(int n)
+  Lec05-3_Scope_Recursion_student_version.txt p21: 1 hit(s)
+      > int main(void)
+  Lec05-3_Scope_Recursion_student_version.txt p24: 1 hit(s)
+      > int main(void)
+  Lec05-3_Scope_Recursion_student_version.txt p29: 1 hit(s)
+      > int main(void)
+  Lec05-3_Scope_Recursion_student_version.txt p30: 1 hit(s)
+      > int main(void)
+  TOTAL lines with match: 86
+
+######################################################################
+## array_decl => \b(int|char|double|float)\s+\w+\s*\[\s*\w*\s*\]
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p8: 1 hit(s)
+      > char string_name[size];
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p10: 4 hit(s)
+      > char str[ ] = “Nottingham”;
+      > char str[50] = “Nottingham”;
+      > char str[11] = { 'N','o','t','t','i','n','g','h','a','m','\0'};
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p14: 2 hit(s)
+      > char s[ ] = “abcde”;
+      >  char s[ ] = {‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘\0’};   Note: The compiler allocates
+  COMP1038.PGA.W7L1,2,3.Structures.txt p6: 4 hit(s)
+      > char name [20];
+      > char address [20];
+      > char class[5];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p7: 2 hit(s)
+      > char name [20];
+      > char address [20];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p10: 5 hit(s)
+      > char name [20];
+      > char address [20];
+      > char class[5];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p37: 1 hit(s)
+      > char SSN[9];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p38: 1 hit(s)
+      > { char name[25];
+  L02-1_CProgram.txt p21: 1 hit(s)
+      > int arr[2];
+  Lec01-2_COverview_COMP1038_2026-27.txt p13: 1 hit(s)
+      > Many of the same                    type name[n]                 int marks[5];                              5 × 4 bytes
+  Lec03-1_arrays.txt p5: 2 hit(s)
+      > int arr[1000];    The number of elements remains fixed after declaring it.
+      > int arr[SIZE];    takes 40 bytes (10 integer elements, 4 bytes each).
+  Lec03-1_arrays.txt p6: 3 hit(s)
+      > • int arr[4] = {10, 20, 30, 40};
+      > • int arr[10] = {10, 20};     become 10 and 20, respectively, the
+      > • int arr[] = {10, 20, 30, 40};                          1 20
+  Lec03-1_arrays.txt p7: 2 hit(s)
+      > • int arr[4] = {0};         The values of arr[0], arr[1], arr[2] and
+      > • char arr[4] = {'\0'};        end a string
+  Lec03-1_arrays.txt p10: 1 hit(s)
+      > int std[4];
+  Lec03-1_arrays.txt p11: 1 hit(s)
+      > int std[4];
+  Lec03-1_arrays.txt p14: 1 hit(s)
+      > int arr[6][4];
+  Lec03-1_arrays.txt p16: 1 hit(s)
+      > int a[3][4];
+  Lec03-1_arrays.txt p17: 4 hit(s)
+      > • int arr[3][3] = {{10, 20, 30},{40, 50, 60},{70, 80,
+      > • int arr[3][3] = {10, 20, 30, 40, 50, 60, 70, 80,
+      > • int arr[3][3] = {{10, 20},{40, 50},{70}};
+  Lec03-1_arrays.txt p19: 2 hit(s)
+      > char array1[] = "first";
+      > char array1[] = { 'f', 'i', 'r', 's', 't', '\0' };
+  Lec03-1_arrays.txt p20: 4 hit(s)
+      > • char str[8];                             Could get unpredicted
+      > • char str[8] = "message";
+      > • char str[] = "message";
+  Lec03-1_arrays.txt p21: 3 hit(s)
+      > char str[10];
+      > char str[10] = {0};
+      > char str[10];
+  Lec03-1_arrays.txt p24: 1 hit(s)
+      > char name[20];
+  Lec03-1_arrays.txt p25: 1 hit(s)
+      > char name[30];
+  Lec03-1_arrays.txt p28: 1 hit(s)
+      > int marks[10], i, n, sum = 0, average;                            1 35
+  Lec03-3_simple_algorithms.txt p35: 2 hit(s)
+      > int binarySearch(int a[], int s, int e, int f);         else
+      > scanf("%d", &n);                                     int binarySearch(int a[], int s, int e, int f) {
+  Lec04-2_Pointers.txt p3: 1 hit(s)
+      > int arr[3] = {10, 20, 30};
+  Lec04-2_Pointers.txt p14: 1 hit(s)
+      > int arr[3] = {10, 20, 30};
+  Lec04-2_Pointers.txt p15: 1 hit(s)
+      > int arr[3] = {10, 20, 30};
+  Lec04-2_Pointers.txt p16: 1 hit(s)
+      > int arr[5] = {10, 20, 30, 40, 50};
+  Lec04-2_Pointers.txt p18: 1 hit(s)
+      > int x[] = {9, 11, 13};                     Vote now
+  Lec04-2_Pointers.txt p19: 1 hit(s)
+      > int x[] = {9, 11, 13};
+  Lec04-2_Pointers.txt p20: 1 hit(s)
+      > gcc on arr++: error: lvalue required as increment operand. (sizeof values for int arr[5] on a 64-bit system)
+  Lec04-2_Pointers.txt p21: 1 hit(s)
+      > char s[] = "Hi!";                                                No \0, no stop.
+  Lec04-2_Pointers.txt p23: 2 hit(s)
+      > char a[] = "hello";      // your own modifiable copy
+      > char a[] = "hello"
+  Lec04-2_Pointers.txt p32: 1 hit(s)
+      > char s[] = "pointer";                       30 seconds
+  Lec04-2_Pointers.txt p33: 1 hit(s)
+      > char s[] = "pointer";                     nter n
+  Lec04-3_Pointers.txt p3: 1 hit(s)
+      > char a[4][40];
+  Lec04-3_Pointers.txt p5: 1 hit(s)
+      > char str[3][40];
+  Lec04-3_Pointers.txt p9: 1 hit(s)
+      > int p[3] = {10, 20, 30};
+  Lec04-3_Pointers.txt p10: 1 hit(s)
+      > char a[4][40]                                                            const char *b[4]
+  Lec04-3_Pointers.txt p13: 1 hit(s)
+      > char c[2]; int n[2]; double d[2];
+  Lec04-3_Pointers.txt p14: 1 hit(s)
+      > int a[11];                                                      Vote now
+  Lec04-3_Pointers.txt p15: 1 hit(s)
+      > int a[11];
+  Lec04-3_Pointers.txt p17: 1 hit(s)
+      > int arr[5] = {10, 20, 30, 40, 50};                         The end marker
+  Lec04-3_Pointers.txt p18: 1 hit(s)
+      > int *p = arr;                                   int arr[5];
+  Lec04-3_Pointers.txt p21: 1 hit(s)
+      > int p[3] = {5, 6, 7};                        30 seconds
+  Lec04-3_Pointers.txt p22: 1 hit(s)
+      > int p[3] = {5, 6, 7};                           7 6 5
+  Lec04-3_Pointers.txt p27: 1 hit(s)
+      > int a[] = {10, 20, 30, 40, 50};                        30 seconds
+  Lec04-3_Pointers.txt p28: 1 hit(s)
+      > int a[] = {10, 20, 30, 40, 50};               3 30
+  Lec05-3_Scope_Recursion_student_version.txt p26: 2 hit(s)
+      > void zero(int a[], int n)
+      > IN zero(int a[], int n)
+  Lec05-3_Scope_Recursion_student_version.txt p27: 1 hit(s)
+      > void show(const int a[], int n)
+  Lec05-3_Scope_Recursion_student_version.txt p29: 2 hit(s)
+      > void zero(int a[], int n)
+      > int v[3] = {1, 2, 3};
+  TOTAL lines with match: 81
+
+######################################################################
+## char_array => char\s+\w+\s*\[
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p8: 1 hit(s)
+      > char string_name[size];
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p10: 4 hit(s)
+      > char str[ ] = “Nottingham”;
+      > char str[50] = “Nottingham”;
+      > char str[11] = { 'N','o','t','t','i','n','g','h','a','m','\0'};
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p14: 2 hit(s)
+      > char s[ ] = “abcde”;
+      >  char s[ ] = {‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘\0’};   Note: The compiler allocates
+  COMP1038.PGA.W7L1,2,3.Structures.txt p6: 4 hit(s)
+      > char name [20];
+      > char address [20];
+      > char class[5];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p7: 2 hit(s)
+      > char name [20];
+      > char address [20];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p10: 5 hit(s)
+      > char name [20];
+      > char address [20];
+      > char class[5];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p37: 1 hit(s)
+      > char SSN[9];
+  COMP1038.PGA.W7L1,2,3.Structures.txt p38: 1 hit(s)
+      > { char name[25];
+  Lec03-1_arrays.txt p7: 1 hit(s)
+      > • char arr[4] = {'\0'};        end a string
+  Lec03-1_arrays.txt p19: 2 hit(s)
+      > char array1[] = "first";
+      > char array1[] = { 'f', 'i', 'r', 's', 't', '\0' };
+  Lec03-1_arrays.txt p20: 4 hit(s)
+      > • char str[8];                             Could get unpredicted
+      > • char str[8] = "message";
+      > • char str[] = "message";
+  Lec03-1_arrays.txt p21: 3 hit(s)
+      > char str[10];
+      > char str[10] = {0};
+      > char str[10];
+  Lec03-1_arrays.txt p24: 1 hit(s)
+      > char name[20];
+  Lec03-1_arrays.txt p25: 1 hit(s)
+      > char name[30];
+  Lec04-2_Pointers.txt p21: 1 hit(s)
+      > char s[] = "Hi!";                                                No \0, no stop.
+  Lec04-2_Pointers.txt p23: 2 hit(s)
+      > char a[] = "hello";      // your own modifiable copy
+      > char a[] = "hello"
+  Lec04-2_Pointers.txt p32: 1 hit(s)
+      > char s[] = "pointer";                       30 seconds
+  Lec04-2_Pointers.txt p33: 1 hit(s)
+      > char s[] = "pointer";                     nter n
+  Lec04-3_Pointers.txt p3: 1 hit(s)
+      > char a[4][40];
+  Lec04-3_Pointers.txt p5: 1 hit(s)
+      > char str[3][40];
+  Lec04-3_Pointers.txt p10: 1 hit(s)
+      > char a[4][40]                                                            const char *b[4]
+  Lec04-3_Pointers.txt p13: 1 hit(s)
+      > char c[2]; int n[2]; double d[2];
+  TOTAL lines with match: 41

@@ -1,0 +1,641 @@
+COMP1038.PGA
+
+
+Dr. Pushpendu Kar
+      The Topics already covered in the previous weeks
+       ▪   Data (types + variables)
+       ▪   Program Control (instructions)
+       ▪   Selection statements
+       ▪   Iteration statements
+       ▪   Arrays
+       ▪   Pointers
+       ▪   Functions
+
+      The topics I will cover in rest of the weeks
+       ▪   Characters and Strings
+       ▪   Memory Management
+       ▪   Structures
+       ▪   Major data structures (Linked List, Stack, Queue, Tree, and Graph)
+       ▪   I/O and Files
+       ▪   Variable length Argument
+       ▪   Few Advanced Concepts
+
+
+
+
+2026.11.10 COMP1038.PGA: Characters and Stings                            Slide: 2
+    Character handling
+    Introduction to strings
+    Declaration of strings
+    Initializing of strings
+    Reading strings
+    Writing strings
+    String handling functions
+    Array of strings
+    Conclusion
+
+
+
+2026.11.10 COMP1038.PGA: Characters and Stings   Slide: 3
+               Character handling functions
+                are inside ctype.h header file.
+                So, you need to include this
+                header file in your program to
+                use these functions.
+
+
+
+
+Source: Deitel and Deiltel(2016). C How to Program with an Introduction to C++ (8th Ed.). Pearson.
+
+
+
+
+2026.11.10                               COMP1038.PGA: Characters                                    Slide: 4
+                                                   Source: Dola saha, C programming for engineer, 2017.
+
+
+
+
+2026.11.10   COMP1038.PGA: Characters   Slide: 5
+    The C language does not have a specific "String"
+     data type, the way some other languages such as
+     C++ and Java do.
+    In C language, String is a 1-d array of type char.
+    By convention, a string in C is terminated by the end-
+      of-string sentinel ‘\0’ [backslash zero](null character).
+    The difference between a character array and a C
+      string is the string is terminated with a unique
+      character ‘\0’.
+
+2026.11.10      COMP1038.PGA: Stings      Slide: 6
+                                               Source: https://www.geeksforgeeks.org/
+
+
+
+
+2026.11.10   COMP1038.PGA: Stings   Slide: 7
+    Declaring a string in C is as simple as declaring a
+     one-dimensional array.
+                    char string_name[size];
+    In the above syntax string_name is any name given
+     to the string variable and size is used to define the
+     length of the string, i.e the number of characters the
+     string will store.
+    There is an extra terminating character which is the
+     Null character (‘\0’) used to indicate the
+     termination of a string that differs strings from
+     normal character arrays.
+
+
+2026.11.10     COMP1038.PGA: Stings      Slide: 8
+    String literal values are represented by sequences of characters between
+     double quotes (“”)
+    Examples
+     ▪ “” - empty string
+       ▪ “hello” - a string literal
+      “a” versus ‘a’
+       ▪ ‘a’ is a single character value (stored in 1 byte) as the ASCII value for a
+       ▪ “a” is an array with two characters, the first is a, the second is the character value \0
+    String literal is an array, can refer to a single character from the literal as a
+     character.
+    Example:
+       printf(“%c”, “hello”[1]);
+       outputs the character ‘e’
+      During compilation, C creates space for each string literal (Number of
+       characters in the literal + 1)
+       ▪ referring to the literal refers to that space (as if it is an array)
+
+
+
+2026.11.10             COMP1038.PGA: Stings                      Slide: 9
+   A string in C can be initialized in different ways. Below are the examples to declare a string with
+   the name str and initialize it with “Nottingham”.
+   1. Assigning a string literal without size
+        ▪   String literals can be assigned without size. Here, the name of the string str acts as a pointer because
+            it is an array.
+            char str[ ] = “Nottingham”;
+   2.   Assigning a string literal with a predefined size
+        ▪   String literals can be assigned with a predefined size. But we should always account for one extra
+            space which will be assigned to the null character. If we want to store a string of size n then we
+            should always declare a string with a size equal to or greater than n+1.
+            char str[50] = “Nottingham”;
+   3.   Assigning character by character with size
+        ▪   We can also assign a string character by character. But we should remember to set the end character
+            as ‘\0’ which is a null character.
+            char str[11] = { 'N','o','t','t','i','n','g','h','a','m','\0'};
+   4. Assigning character by character without size
+        ▪   We can assign character by character without size with the NULL character at the end. The size of
+            the string is determined by the compiler automatically.
+            char str[ ] = { 'N','o','t','t','i','n','g','h','a','m','\0'};
+
+    Note: When a sequence of characters enclosed in the double quotation marks is encountered by
+    the compiler, a null character ‘\0’ is appended at the end of the string by default.
+
+
+
+2026.11.10                        COMP1038.PGA: Stings                        Slide: 10
+      Memory presentation
+
+
+
+
+   Note: After declaration, if we want to assign some other text to the string, we have to assign it one
+   by one or use built-in strcpy() function because the direct assignment of string literal to character
+   array is only possible in declaration.
+                                                                                      Source: https://www.geeksforgeeks.org/
+
+
+
+
+2026.11.10              COMP1038.PGA: Stings                        Slide: 11
+    The C language does not provide an inbuilt data
+      type for strings, but it has an access specifier “%s”
+      which can be used to print and read strings directly.
+
+
+
+
+     %s reads a string into a character array given the array name or start address. It
+     ends the string with ‘\0’
+
+
+
+2026.11.10          COMP1038.PGA: Stings                  Slide: 12
+   ▪ Reading a string character-by-character
+
+
+
+
+                         Note that character strings read in %s format end with ‘\0’
+
+        Read the string character-by-character
+
+
+
+
+2026.11.10          COMP1038.PGA: Stings                  Slide: 13
+     String array                                    String pointer
+
+                                                     char *p = “abcde”;
+    char s[ ] = “abcde”;
+     char s[ ] = {‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘\0’};   Note: The compiler allocates
+                                                     space for p, puts the string
+    Note: The compiler allocates 6 bytes             constant “abcde” in memory
+                                                     somewhere else, initializes p
+    of memory for the array s which are              with the base address of the
+    initialized with the 6 characters                string constant
+
+         S     a b c d e \0
+
+
+
+2026.11.10            COMP1038.PGA: Stings              Slide: 14
+    A string constant is treated
+     as a pointer to the string.
+    Its value is the base address
+     of the string
+      char *p = “abc”;
+
+        p                  a b c \0
+      printf (“%s %s\n”,p,p+1);
+      Output: abc bc
+
+
+
+
+2026.11.10          COMP1038.PGA: Stings   Slide: 15
+    String-Conversion Functions
+     ▪ String conversation functions are inside the
+         stdlib.h header file. So, you need to include this
+         header file in your program to use these functions.
+         ▪ strtod(): Converts a string to double
+         ▪ strtol(): Converts a string to long
+         ▪ strtoul(): Converts a string to unsigned long
+         ▪ atof(): Converts a string to float
+         ▪ atol(): Converts a string to long integer
+
+
+
+2026.11.10       COMP1038.PGA: Stings       Slide: 16
+      strtod()
+       ▪     This function separates double value
+             from a string.
+       ▪     The string must begin with a valid
+             floating-point number or will entirely be
+             a valid floating-point number.
+       ▪     The pointer receives the memory
+             address of the character after floating
+             point value.
+       ▪     On error, point to the beginning of the
+             string.
+       ▪     Follow the same rules for the strtol() and
+             strtoul() functions. It is a pointer to a
+       ▪     Syntax:                charter pointer and
+                                      used to store the
+It is a string to be converted        pointer to the first
+into a double precision               character after the
+                                      numeric value.         Double part (d)   String part (ptr)
+floating-point number.
+           double strtod(const char *str, char **endptr)
+Returns the converted double-precision floating-point
+number. If the input string is not a valid, it returns 0.
+
+
+
+
+2026.11.10                          COMP1038.PGA: Stings      Slide: 17
+  atof()
+       ▪ Converts string to float.
+       ▪ The string must begin with or will
+         entirely be a valid floating-point
+         number.
+       ▪ On error, returns zero value.
+       ▪ Follow the same rules for the atol()
+         function. It is a pointer to a null-
+       ▪ Syntax:     terminated sting, which
+                     represent a floating-point
+                               number.
+
+       double atof(const char *str)
+ Returns the converted double-precision floating-point
+ number. If the input string is not a valid, it returns 0.
+
+
+
+
+2026.11.10                        COMP1038.PGA: Stings       Slide: 18
+      Standard string input and output functions
+       ▪ String input and output functions belong to stdio.h header file. So,
+         when you will use these functions in your program, you need to include
+         this header file.
+       ▪ String input functions
+          ▪ scanf(): Input a string from a standard keyboard
+          ▪ sscanf(): Input a string from another string
+          ▪ gets(): Input a string from standard keyboard with blank spaces
+          ▪ fgets(): Input a string from standard keyboard/file line-by-line
+       ▪ String output functions
+         ▪ printf(): Print a string to a standard display
+         ▪ fprintf(): Print a string to a standard display/file
+         ▪ sprintf(): Write a string to another string
+         ▪ puts(): Print a string to a standard display and add ‘\n’ at the end of the string
+
+
+
+2026.11.10           COMP1038.PGA: Stings                   Slide: 19
+Returns an integer value
+                               scanf()
+which indicates the             ▪   Input a string from a standard keyboard.
+number of input items           ▪   Input a string until blank space or newline encounters.                        These are the additional
+successfully matched            ▪   This function can input a string with blank space using scanset.               arguments corresponding to
+and assigned. If the            ▪   Syntax:
+input does not match                                                                                               the format specifiers. Each
+the format specifiers, or
+                                    The format string specifies the type of input expected and is                  argument must be a pointer
+if the end of the input
+stream is reached before            composed of conversion specifications starting with a % character.             to a variable where the
+any matches are made,                                                                                              parsed input will be stored.
+scanf returns EOF.                           int scanf(const char *format, ...);
+
+                                                           Character array to
+                                                           store the input
+                                                           string.
+
+                                                                                                                            scanset
+                                                          Format specifier.
+                                                          %s for sting input.
+
+
+
+
+2026.11.10                                COMP1038.PGA: Stings                                         Slide: 20
+                              sscanf()
+Returns the number of
+                               ▪   Input a string from another string e.g. array, instead of keyboard input.
+input items successfully       ▪   Syntax:
+matched and assigned. If
+the input does not                      The input string           A format string that               Additional arguments pointing
+match the format string,
+the function returns EOF                from which to read.        specifies how to interpret         to variables where the
+or the number of                                                   the input string.                  extracted values will be stored.
+successfully matched
+and assigned items up to
+that point.                         int sscanf(const char *str, const char *format, ...);
+                                                                     Input string.
+
+                                                                               Format specifier(s).
+                                                                                                                     Extracted string(s).
+
+
+
+
+2026.11.10                                COMP1038.PGA: Stings                                  Slide: 21
+     gets()
+         ▪ Input a string from standard
+           keyboard with blank spaces.
+         ▪ It is not safe to use because it
+           does not check the array
+           bound.
+                                                                                  Character array to
+         ▪ It is used to read strings from                                        hold the input string.
+           the user until a newline (‘\n’)
+           character is not encountered.
+         ▪ Syntax:
+Returns the same           Pointer to the character array where
+pointer str on             the input string will be stored. It must
+success. On failure        have enough space to store the input
+or end-of-file             string along with the null terminator.
+condition, it returns
+NULL.                   char *gets(char *str);
+
+
+2026.11.10                     COMP1038.PGA: Stings                   Slide: 22
+                  fgets()
+                                                                                                                              Number of characters
+                   ▪     Input a string from standard keyboard/file                                                           to be read at a time.
+                         line-by-line.
+                                                                                                                              This is maximum of
+                   ▪     It follows some parameters such as Maximum                                                           input array size -1.
+                         length, buffer, and input device reference.
+                   ▪     It is safe to use because it checks the array
+                         bound.
+                   ▪     It keeps on reading until a new line character
+                         is encountered or the maximum limit of the                                                             File stream, stdin
+                         character array.                                                                                       for keyboard
+                   ▪     Syntax:
+                                                                                                     Character array to
+On success, fgets
+returns the same                                                                                     hold the input string.
+pointer str that was
+passed in, which          A pointer to an array    The maximum
+now contains the          of characters where      number of characters     A pointer to a FILE
+string that was read.     the read string will     to read, including the   object that specifies
+If an error occurs, or    be stored. This array    terminating null         the input stream to
+if end-of-file is         should be large          character. fgets will    read from. This can
+reached and no            enough to hold the       read up to n-1           be a file pointer
+characters were           string, including the    characters, leaving      obtained from
+read, fgets returns       terminating null         room for the null        functions like fopen,
+NULL.                     character.               character.               or it can be stdin for
+                                                                            standard input.
+
+                  char *fgets(char *str, int n, FILE *stream);
+
+
+
+2026.11.10                                        COMP1038.PGA: Stings                                       Slide: 23
+ printf()                                                                          Format
+                                                                                    specifier. %s for
+
+      ▪ Print a string including                                                    string.
+
+
+        blank space to a
+        standard display.
+      ▪ Syntax:
+Returns the number     A string that        A variable number                Character array.
+of characters          may contain          of arguments to be
+printed (excluding
+                       format specifiers    formatted and
+the null byte used
+to end the output to   like %d, %s, etc.,   printed according
+strings) if            which control        to the format
+successful. On         the formatting       string.
+error, it returns a    of subsequent
+negative value.
+                       arguments.
+
+     int printf(const char *format, ...)
+
+
+
+2026.11.10                         COMP1038.PGA: Stings          Slide: 24
+    fprintf()                                                                            Format
+       ▪ Print a string to a                                                              specifier. %s
+                                                                                          for string
+         standard display/file
+       ▪ Syntax:
+                   A string that
+                             specifies the
+              A pointer
+                             format of                                               Character array
+              to the FILE
+                             the output. It                                          for string
+Returns the   object that
+                             may contain
+number of     identifies                      Additional
+                             format
+characters    the stream                      arguments               Output device. stdout
+                             specifiers
+written if    where the                       that                    for standard output.
+                             that are
+successful,   output is to                    correspond
+                             replaced by
+and a         be written.                     to the
+                             the values
+negative      stdout for                      format
+                             specified in
+value if an   standard                        specifiers in
+                             the
+error         output                          the format
+                             subsequent
+occurs.       device.                         string.
+                             arguments.
+
+int fprintf(FILE *stream, const char *format, ...);
+
+
+
+2026.11.10                    COMP1038.PGA: Stings            Slide: 25
+     sprintf()
+         ▪ Writes a string to another
+           string e.g. array, instead of
+           screen.
+         ▪ Syntax:       A pointer to a null-
+                                   terminated string that                                              String to be
+                                   contains the text to                                                written.
+                                   be written to the         Additional
+Returns the                        string str. This string   arguments
+number of          A pointer to    may contain format        that
+characters         an array of     specifiers that dictate   correspond                  Character array to
+written to the     characters      how subsequent            to the                      write the string.
+string str,        where the       arguments are             format
+excluding the      resulting       converted and             specifiers in
+null-terminating   string will     formatted into the        the format
+character.         be stored.      resulting string.         string.
+
+
+        int sprintf(char *str, const char *format, ...);
+
+
+
+2026.11.10                        COMP1038.PGA: Stings                       Slide: 26
+    puts()
+     ▪ Print a string to a standard
+       display and add \n at the
+       end of the string.
+     ▪ Syntax:
+                                                   The string you
+                                                   want to print
+    On success, this
+    function returns
+    a non-negative     A pointer to a
+    integer and on     null-terminated
+    failure, it        string that you
+    returns EOF        want to print.
+    (End Of File).
+
+    int puts(const char *str);
+
+
+
+
+2026.11.10                  COMP1038.PGA: Stings       Slide: 27
+    Basic string operation functions:
+     ▪ These functions are inside string.h header file. When you
+         use these functions, you need to include string.h header
+         file in your program.
+         ▪ strlen(): Estimates length of a string.
+         ▪ strcpy() & strncpy(): Copy a source string to a destination
+           string.
+         ▪ strcat() & strncat(): Concatenate two strings.
+         ▪ strcmp() & strncmp(): Compares two strings.
+         ▪ strchr() & strrchr(): Search a character inside a string.
+         ▪ strstr(): Search a string inside another string
+
+
+
+2026.11.10        COMP1038.PGA: Stings          Slide: 28
+   size_t strlen(const char *str)
+      ▪ This function returns the
+        integral length of the
+        string (str) passed.
+      ▪ strlen() does not count the
+        NULL character ‘\0’.
+
+
+
+
+                                                     Source: https://www.geeksforgeeks.org/
+
+
+
+
+2026.11.10        COMP1038.PGA: Stings   Slide: 29
+  char *strcpy(char *dest, const char *src)
+        ▪   strcpy() is a C standard library function that copies a string from one location to another.
+        ▪   The function takes two arguments: a destination buffer (dest) where the copied string will be stored, and a source string (src) that
+            will be copied. The function copies the entire source string, including the null terminator, into the destination buffer.
+        ▪   Using this function, you can copy the entire string to the destination string. Source strings are not appended to destination strings.
+            As a result, the content of the destination string is replaced by the content of the source string.
+        ▪   Source strings are not affected. After copying, the source string remains the same.
+        ▪   In the case of a longer source string (Character Array), strcpy() performs undefined behavior.
+  char *strncpy(char *dest, const char *src, size_t n):
+        ▪   Copies the first n characters of source to destination.
+        ▪   If there is no NULL character among the first n character of src, the string placed in dest will not be NULL-terminated.
+        ▪   If the length of src is less than n, strncpy() writes additional NULL character to dest to ensure that a total of n character are written.
+
+
+
+
+2026.11.10                        COMP1038.PGA: Stings                                           Slide: 30
+   char *strcat(char *dest, const char *src)
+          ▪     It will append a copy of the source string in the destination string plus a terminating Null character.
+          ▪     The initial character of the source string overwrites the Null-character present at the end of the destination string.
+          ▪     The behavior is undefined if the strings overlap and the dest array is not large enough to append the contents of src.
+
+   char *strncat(char *dest, const char *src, size_t n)
+          ▪    This function appends not more than n characters from the source string to the end of the destination string plus a terminating Null-character.
+          ▪    The initial character of the source string overwrites the Null-character present at the end of the destination string.
+          ▪    Thus, the length of the string(dest) becomes strlen(dest)+n.
+          ▪    But, if the length of the string(src) is less than n, only the content up to the terminating null-character is copied and the length of the string(dest) becomes
+               strlen(src) + strlen(dest).
+          ▪    The behavior is undefined if the strings overlap and the dest array is not large enough to append the contents of src.
+
+
+
+
+2026.11.10                              COMP1038.PGA: Stings                                                        Slide: 31
+   strcmp(const char *str1, const char *str2)
+       ▪   This function takes two strings (array of characters) as arguments, compares these two strings
+           lexicographically.
+       ▪   Returns zero if it is the same string.
+
+   strncmp(const char *str1, const char *str2, size_t n):
+       ▪   This function lexicographically compares two strings upto n characters.
+       ▪   Returns zero if the first n characters are the same.
+
+
+
+
+2026.11.10               COMP1038.PGA: Stings                           Slide: 32
+   char *strchr(const char *str, char c)
+         ▪   This function searches for the first occurrence of the character char (an unsigned char) in the string pointed to by the argument str.
+         ▪   This returns a pointer to the first occurrence of the character char in the string str, or NULL if the character is not found.
+
+   char *strrchr(const char *str, char c)
+         ▪    This function searches for the last occurrence of the character char (an unsigned char) in the string pointed to, by the argument str.
+         ▪    This function returns a pointer to the last occurrence of character char in str. If the value is not found, the function returns a null
+              pointer.
+
+
+
+
+2026.11.10                       COMP1038.PGA: Stings                                          Slide: 33
+   char *strstr(const char *A, const char *B)
+      ▪ This function finds the first occurrence of the substring “B” in the
+        string “A”. The terminating '\0' characters are not compared.
+      ▪ This function returns a pointer to the first occurrence in A of any of the
+        entire sequence of characters specified in B, or a null pointer if the
+        sequence is not present in A.
+
+
+
+
+2026.11.10         COMP1038.PGA: Stings               Slide: 34
+      In C programming, String is a 1-D array of characters and is defined as an
+       array of characters. But an array of strings in C is a two-dimensional array
+       of character types. Each String is terminated with a null character (‘\0’). It
+       is an application of a 2d array.
+
+
+
+
+                                                                      Source: https://www.geeksforgeeks.org/
+
+
+
+
+2026.11.10          COMP1038.PGA: Stings                Slide: 35
+      In C, we can use an Array of pointers. Instead of having a 2-
+       Dimensional character array, we can have a single-
+       dimensional array of Pointers. Here pointer to the first
+       character of the string literal is stored.
+
+
+
+
+                                                         Source: https://www.geeksforgeeks.org/
+
+
+
+
+2026.11.10       COMP1038.PGA: Stings        Slide: 36
+    String is a 1-d array of type char.
+                                         o
+    A string in C is terminated by ‘\ ’ (null
+     character).
+    C provides string input and output
+     functions as well as basic string operation
+     functions.
+    Pointer can be used to build an array of
+     strings without wastage of memory.
+
+
+2026.11.10   COMP1038.PGA: Stings   Slide: 37
+                      Thank you!
+
+
+
+
+2026.11.10   COMP1038.PGA: Stings   Slide: 38
+

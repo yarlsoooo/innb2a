@@ -1,0 +1,767 @@
+Draw Entity Relationship Diagram
+
+
+Mattew Pike & Yanwen Mao
+
+Univeristy of Nottingham Ningbo China (UNNC)
+Overview
+What we have learnt so far
+
+
+
+
+      The data model: Relational Model
+      The design model: ER model and ER Diagram
+      How to convert a design model to a data model (incomplete).
+
+   Problems:
+
+      The design is not given to us in most of the situation.
+      Need to translate problem description (English) into the design modle (ERD).
+
+
+
+
+                                                                                      1
+Learning Outcomes
+
+
+
+
+     Draw ER Diagram based on a given problem description.
+     Understand how to deal with M:M relationships in ERD.
+     Understand how to deal with 1:1 relationships in ERD.
+     Convert a ERD to relations.
+
+
+
+
+                                                              2
+Draw Entity Relationship Diagram
+Example
+
+
+
+  “A department offers several courses. A number of modules make up each course.
+  Each module can be included in multiple courses. Students enroll in a particular course
+  and take modules towards the completion of that course. Each module is taught by a
+  lecturer from the appropriate department (several lecturers work in the same
+  department), and each lecturer tutors a group of students. Each student has only one
+  tutor. A lecturer can teach more than one module but can work only in one
+  department. All departments have their unique department IDs and names. Each
+  course and module has its code and name. All students and lecturers have their IDs,
+  names and age.”
+
+
+
+                                                                                            3
+Making ER Models
+
+
+     An ER model consists of:
+         Entities
+         Attributes
+         Relationships
+              Degree
+              Cardinality ratio
+
+     All these come from the problem description
+     General guidelines
+         Since entities are things or objects, they are likely to be nouns.
+         Attributes are facts or properties, they are often nouns as well.
+         Verbs often describe relationships between entities
+
+
+                                                                               4
+Nouns and Verbs
+
+
+
+     A noun is a part of speech that denote a person, animal, place, thing, or idea.
+         Student
+         Cat
+         Age
+
+
+     A verb is a word used to describe an action, state, or occurrence, and forming the
+      main part of the predicate of a sentence, such as hear, become, happen.
+         Studies
+         Tutors
+
+
+
+                                                                                           5
+Example
+
+
+
+  “A department offers several courses. A number of modules make up each course.
+  Each module can be included in multiple courses. Students enroll in a particular course
+  and take modules towards the completion of that course. Each module is taught by a
+  lecturer from the appropriate department (several lecturers work in the same
+  department), and each lecturer tutors a group of students. Each student has only one
+  tutor. A lecturer can teach more than one module but can work only in one
+  department. All departments have their unique department IDs and names. Each
+  course and module has its code and name. All students and lecturers have their IDs,
+  names and age.”
+
+
+
+                                                                                            6
+Example
+
+
+
+  “A department offers several courses. A number of modules make up each course.
+  Each module can be included in multiple courses. Students enroll in a particular course
+  and take modules towards the completion of that course. Each module is taught by a
+  lecturer from the appropriate department (several lecturers work in the same
+  department), and each lecturer tutors a group of students. Each student has only one
+  tutor. A lecturer can teach more than one module but can work only in one
+  department. All departments have their unique department IDs and names. Each
+  course and module has its code and name. All students and lecturers have their IDs,
+  names and age.”
+
+
+
+                                                                                            7
+Find nouns and verbs
+
+
+
+
+     Nouns: Department, Course, Module, Student, Lecturer, ID, Name, Code, Age.
+         Entities: Department, Course, Module, Student, Lecturer.
+         Attributes: ID, Name, Code, Age.
+
+
+     Verbs: Offers, Make up, Included in, Enroll, Take, Taught by, Work in, Tutors,
+      Has, Teach, Work.
+         Note: not all the verbs will be used.
+
+
+
+
+                                                                                       8
+Draw Entities
+
+   Entities: Department, Course, Module, Student, Lecturer.
+
+                                       Department
+
+
+
+
+              Course                     Module               Lecturer
+
+
+
+
+                                         Student
+
+
+
+                                                                         9
+Add Relationships
+
+   A department offers several courses.
+
+                                          Department
+
+
+
+
+              Course                       Module      Lecturer
+
+
+
+
+                                           Student
+
+
+
+                                                                  10
+Add Relationships
+
+   A department offers several courses.
+
+
+               Oﬀers                      Department
+
+
+
+
+              Course                       Module      Lecturer
+
+
+
+
+                                           Student
+
+
+
+                                                                  11
+Add Relationships
+
+   A number of modules make up each course. Each module can be included in multiple
+   courses.
+
+              Oﬀers                    Department
+
+
+
+
+             Course                     Module                     Lecturer
+
+
+
+
+                                        Student
+
+
+                                                                                      12
+Add Relationships
+
+   A number of modules make up each course. Each module can be included in multiple
+   courses.
+
+              Oﬀers                    Department
+
+
+
+
+             Course       Includes      Module                     Lecturer
+
+
+
+
+                                        Student
+
+
+                                                                                      13
+Add Relationships
+
+   Students enroll in a particular course.
+
+
+               Oﬀers                         Department
+
+
+
+
+               Course        Includes         Module      Lecturer
+
+
+
+
+                                              Student
+
+
+
+                                                                     14
+Add Relationships
+
+   Students enroll in a particular course.
+
+
+               Oﬀers                         Department
+
+
+
+
+               Course        Includes         Module      Lecturer
+
+
+
+
+               Enrols                         Student
+
+
+
+                                                                     15
+Add Relationships
+
+   Students take modules.
+
+              Oﬀers                    Department
+
+
+
+
+              Course        Includes    Module      Lecturer
+
+
+
+
+              Enrols                    Student
+
+
+
+                                                               16
+Add Relationships
+
+   Students take modules.
+
+              Oﬀers                    Department
+
+
+
+
+              Course        Includes    Module      Lecturer
+
+
+                                         Takes
+
+
+              Enrols                    Student
+
+
+
+                                                               17
+Add Relationships
+
+   Each module is taught by a lecturer.
+
+
+               Oﬀers                      Department
+
+
+
+
+              Course        Includes       Module      Lecturer
+
+
+                                            Takes
+
+
+               Enrols                      Student
+
+
+
+                                                                  18
+Add Relationships
+
+   Each module is taught by a lecturer.
+
+
+               Oﬀers                      Department
+
+
+
+
+              Course        Includes       Module      Teaches   Lecturer
+
+
+                                            Takes
+
+
+               Enrols                      Student
+
+
+
+                                                                            19
+Add Relationships
+
+   Several lecturers work in the same department.
+
+
+               Oﬀers                    Department
+
+
+
+
+              Course        Includes      Module     Teaches   Lecturer
+
+
+                                           Takes
+
+
+              Enrols                      Student
+
+
+
+                                                                          20
+Add Relationships
+
+   Several lecturers work in the same department.
+
+
+               Oﬀers                    Department             Employs
+
+
+
+
+              Course        Includes      Module     Teaches   Lecturer
+
+
+                                           Takes
+
+
+              Enrols                      Student
+
+
+
+                                                                          21
+Add Relationships
+
+   Each lecturer tutors a number of students. Each student has only one tutor.
+
+
+               Oﬀers                    Department                    Employs
+
+
+
+
+              Course        Includes      Module        Teaches       Lecturer
+
+
+                                           Takes
+
+
+               Enrols                     Student
+
+
+
+                                                                                 22
+Add Relationships
+
+   Each lecturer tutors a number of students. Each student has only one tutor.
+
+                Oﬀers                    Department                  Employs
+
+
+
+
+                Course       Includes     Module       Teaches       Lecturer
+
+
+                                           Takes
+
+
+                Enrols                    Student                     Tutors
+
+
+
+   What else?
+                                                                                 23
+Add Attributes
+
+   All departments have their unique department IDs and names. Each course and module
+   has its code and name. All students and lecturers have their IDs, names and age.
+
+                  Oﬀers                 Department              Employs
+
+
+
+
+                 Course      Includes    Module      Teaches    Lecturer
+
+
+                                          Takes
+
+
+                  Enrols                 Student                 Tutors
+
+
+
+
+                                                                                        24
+Add Attributes
+
+   All departments have their unique department IDs and names. Each course and module
+   has its code and name. All students and lecturers have their IDs, names and age.
+
+                                             ID              Name
+
+
+
+                        Oﬀers                     Department                  Employs
+
+
+                                            Code             Name                         ID
+                 Code
+
+                        Course   Includes          Module           Teaches   Lecturer   Name
+
+
+                 Name                                                                    Age
+                                                    Takes
+
+
+                        Enrols                     Student                     Tutors
+
+
+                                     ID             Name            Age
+
+
+
+
+                                                                                                25
+M:M Relationships
+
+
+
+     M:M Relationships are very difficult to represent in a database.
+     How to represent M:M Relationship between Students and Modules?
+
+                                   Student
+                                   sID sName       Age
+
+
+                                    Module
+                                    mCode mName
+
+
+
+                                                                         26
+M:M Relationships
+
+                    Student
+                    sID    sName       Age   mCode
+                    1001 Jack Smith    20    DBI
+                    1001 Jack Smith    20    PRG
+                    1001 Jack Smith    20    IAI
+                    1002 Anne Jones    19    PRG
+                    1002 Anne Jones    19    IAI
+                    1002 Anne Jones    19    VIS
+
+                    Modules
+                    mCode mName
+                    DBI     Database and Interfaces
+                    PRG     Programming
+                    IAI     Introduction to AI
+                    VIS     Computer Vision           27
+Removing M:M Relationships
+
+     M:M Relationships are difficult to represent in a database.
+     We can split a M:M relationship into two 1:M Relationships.
+     An additional entity is required.
+
+                                                    Module
+
+
+                             Module                    In
+
+
+                              Takes                Enrollment
+
+
+                             Student
+                                                      Has
+
+
+                                                    Student
+                                                                    28
+Removing M:M Relationships
+
+
+        Student                        Enrollment
+        sID    sName        Age        ID sID       mCode
+        1001 Jack Smith     20         1    1001    DBI
+        1002 Anne Jones     19         2    1001    PRG
+                                       3    1001    IAI
+                                       4    1002    PRG
+     Modules
+                                       5    1002    IAI
+     mCode mName
+                                       6    1002    VIS
+     DBI     Database and Interfaces
+     PRG     Programming
+     IAI     Introduction to AI
+     VIS     Computer Vision
+
+
+                                                            29
+Example: Products
+
+
+
+
+  “We want to represent information about products in a database. Each product has a
+  description, a price and a supplier. Suppliers have addresses, phone numbers, and
+  names. Each address is made up of a street address, a city name, and a postcode.
+  Each supplier can provide multiple products. Each type of product can only be
+  supplied by its corresponding supplier. Each address corresponds to one particular
+  supplier and each supplier can only have one address.”
+
+
+
+
+                                                                                       30
+Example: Products
+
+     Entities:
+         Product
+         Supplier
+         Address
+     Attributes:
+         Description
+         Price
+         Name
+         Phone Number
+         Street Address
+         City Name
+         Postcode
+     Relationships:
+         Supplier and Product: 1 to Many
+         Supplier and Address: 1 to 1
+                                            31
+ER Diagram: Product
+
+
+                         Price
+
+
+          Description   Product
+
+
+
+
+                        Provide           Street
+                                         Address
+
+
+                                                     City
+            Name        Supplier   Has   Address
+                                                    Name
+
+
+                         Phone
+                                         Postcode
+                        Number
+
+
+
+                                                            32
+One to One Relationships
+
+
+
+
+     Some relationship between entities, A and B, might be redundant if
+         It is a 1:1 relationship.
+         Every A is related to a B and every B is related to an A.
+
+
+     Example:
+         The relationship between the supplier and address.
+         Every supplier has an address.
+         We don’t need addresses that are not related to a supplier.
+
+
+
+
+                                                                           33
+One      One toRelationships
+    to One
+Removing        One Relationships
+
+    We can merge the two entities that
+     take part in a redundant relationship                                     x
+                                                          a
+       can merge the two entities
+ ● Wetogether
+   that take      in a redundant
+             partbecome
+         They           a single entity.             b   A                B       y
+           The new
+    relationship      entity has all the attributes
+                  together
+            of the old ones.
+     ○ They become a single entity                        c                    z
+
+     ○ The new entity has all the
+         attributes of the old ones
+                                                              a        x
+
+
+                                                          b       AB       y
+
+
+                                                              c        z               34
+Removing One to One Relationships
+
+                                     Price
+
+
+                     Description    Product
+
+
+
+
+                                    Provide
+
+
+
+                                                City
+                     Name          Supplier
+                                               Name
+
+
+                       Phone         Street
+                                              Postcode
+                      Number        Address
+
+
+                                                         35
+Primary Key
+
+     We often find that we need to specify which attributes will serve as Primary Keys
+      in our ER diagram.
+     We do this by underlining the attribute in relation.
+
+                                          ID              Name
+
+
+
+                    Oﬀers                      Department                  Employs
+
+
+                                         Code             Name                         ID
+            Code
+
+                    Course    Includes          Module           Teaches   Lecturer   Name
+
+
+            Name                                                                      Age
+                                                 Takes
+
+
+                    Enrols                      Student                     Tutors
+
+
+                                  ID             Name            Age                         36
+Exams and Coursework
+
+
+
+
+     Identify the entities, attributes, relationships, and cardinality ratios from the
+      description.
+     Draw an entity-relationship diagram showing the items you identified.
+     Many to many relationships are hard to represent in database. Explain the nature
+      of these problems, and describe how they may be solved.
+
+
+
+
+                                                                                          37
+Hints
+
+
+
+
+   Draw an ER Diagram is not an easy task...
+
+      Be Organised.
+           If we can’t read it, how can we mark it?
+      Summarise the rules.
+           E.g., Entities can have attributes but attributes have no smaller parts.
+      This is a skill that needs practice.
+      Rarely will you get it right first time.
+
+
+
+
+                                                                                       38
+

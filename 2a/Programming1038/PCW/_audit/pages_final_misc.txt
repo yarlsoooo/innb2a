@@ -1,0 +1,180 @@
+
+================ COMP1038.PGA.W6L1,2.Characters_and_Strings.txt PAGE 4 ================
+               Character handling functions
+                are inside ctype.h header file.
+                So, you need to include this
+                header file in your program to
+                use these functions.
+
+
+
+
+Source: Deitel and Deiltel(2016). C How to Program with an Introduction to C++ (8th Ed.). Pearson.
+
+
+
+
+2026.11.10                               COMP1038.PGA: Characters                                    Slide: 4
+
+
+
+================ Lec03-2_operators.txt PAGE 8 ================
+Relational Operators
+>, >=, <, <=, !=, ==
+
+
+
+
+                       8 / 32
+
+
+
+================ L02-2_Types.txt PAGE 21 ================
+if, else if, else
+ syntax               example
+
+ if (exp1)            a = 2;
+      statement1;     if (a > 3)
+ else if (exp2)           printf("more than 3\n");
+      statement2;     else if (a > 2)
+                          printf("more than 2\n");
+ else
+                      else
+      statement3;         printf("equals 2\n");
+
+
+ output when a = 2
+
+ equals 2            Trace: 2 > 3 is false, 2 > 2 is false, so the else
+                     branch runs.
+
+
+                                                              21 / 41
+
+
+
+================ L02-2_Types.txt PAGE 24 ================
+Typhoon classifier (version 2): else if
+ typhoon2.c
+
+if (wind < 0)                            Why better?
+    printf("Impossible wind speed\n");
+else if (wind < 63)                      Each condition is tested only
+    printf("Tropical Depression\n");     if the previous one failed.
+else if (wind < 119)
+    printf("Tropical Storm\n");
+else if (wind < 241)
+    printf("Typhoon\n");
+else
+                                         Tip
+    printf("Super Typhoon\n");
+                                         Put the checks in a sensible
+                                         order.
+
+
+
+                                                                 24 / 41
+
+
+
+================ L02-2_Types.txt PAGE 32 ================
+Increment and decrement
+
+ Operator              Name                               Meaning
+
+ ++a                   pre-increment                      add 1, then use the new value
+
+ a++                   post-increment                     use the current value, then add 1
+
+ --b                   pre-decrement                      subtract 1, then use the new value
+
+ b--                   post-decrement                     use the current value, then subtract 1
+
+Source: tutorialspoint.com/cprogramming/c_operators.htm
+
+
+
+                                                                                                   32 / 41
+
+
+
+================ L02-3_Iteration.txt PAGE 6 ================
+The for loop
+ syntax
+                                       initialisation
+for (init; condition; update)
+{
+    /* statements */
+}                                       condition?      false
+
+
+                                               true
+Part              When
+initialisation    once, at the start    loop body
+
+condition         before every pass
+                                                          back to
+update            after every pass        update
+                                                          test
+
+
+                                                         6 / 30
+
+
+
+================ L02-3_Iteration.txt PAGE 10 ================
+while and do-while
+ while: test first     do-while: test last
+
+while (test)           do
+{                      {
+    /* statements */       /* statements */
+}                      } while (test);
+
+
+
+ while                 do-while
+ Zero or more passes   One or more passes. Note the ; after
+                       while(test).
+
+
+                                                       10 / 30
+
+
+
+================ L02-1_CProgram.txt PAGE 3 ================
+Every C program has a main function
+
+ 1    Functions              2   main starts it          3   Return type
+ A program is made of       Execution always            int means main
+ one or more                begins at the               hands back a whole
+ functions.                 function main.              number when it
+                                                        ends.
+
+
+
+
+ Tip: write int main(void) (not void main, which is non-standard).
+
+                                                                       3 / 24
+
+
+
+================ L02-1_CProgram.txt PAGE 21 ================
+A run-time error: out of bounds
+
+int arr[2];
+arr[0] = 0;                                     Only 2 elements
+arr[1] = 1;
+                                                Valid indexes are 0 and 1.
+for (i = 0; i < 10; i++)
+    printf("%d\n", arr[i]);
+
+
+
+
+ C does not check array bounds. That job is yours.
+
+                                                                      21 / 24
+
+

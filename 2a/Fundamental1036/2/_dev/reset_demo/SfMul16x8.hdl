@@ -1,0 +1,66 @@
+// StockFlow helper: SfMul16x8
+// Exact unsigned 16-bit x 8-bit multiplier (the selected item value,
+// unitCost * quantity).  The multiplier bus b is 16 bits wide only because
+// the quantity is stored in the built-in 16-bit Register; quantity is an
+// 8-bit value, so only b[7..0] are used.
+//
+// Algorithm (Lecture 6, schoolbook binary multiplication): the product is the
+// sum of eight partial products.  Partial product j is the multiplicand a
+// shifted left by j and selected by multiplier bit b[j]:
+//
+//     P = b[0]*(a<<0) + b[1]*(a<<1) + ... + b[7]*(a<<7)
+//
+// A left shift by one is a doubling (Lecture 6), so the shifted rows x1..x7
+// are built by seven doublings of the 24-bit row.  The rows selected by b[j]
+// are then added together.  The 24-bit product is returned as (lo, hi); the
+// high bus only needs bits 16..23 because 65535 * 255 < 2^24, so overflow is
+// simply hi != 0.
+CHIP SfMul16x8 {
+    IN a[16], b[16];
+    OUT lo[16], hi[16];
+    PARTS:
+    // Rows xj = a << j (24-bit: low half xjlo, high half xjhi), j = 1..7.
+    // Doubling is simply adding the value to itself, so each row is one
+    // 32-bit addition (carry from the low half goes on into the high half).
+    SfAdd32(alo=a, ahi=false, blo=a, bhi=false, slo=x1lo, shi=x1hi);
+    SfAdd32(alo=x1lo, ahi=x1hi, blo=x1lo, bhi=x1hi, slo=x2lo, shi=x2hi);
+    SfAdd32(alo=x2lo, ahi=x2hi, blo=x2lo, bhi=x2hi, slo=x3lo, shi=x3hi);
+    SfAdd32(alo=x3lo, ahi=x3hi, blo=x3lo, bhi=x3hi, slo=x4lo, shi=x4hi);
+    SfAdd32(alo=x4lo, ahi=x4hi, blo=x4lo, bhi=x4hi, slo=x5lo, shi=x5hi);
+    SfAdd32(alo=x5lo, ahi=x5hi, blo=x5lo, bhi=x5hi, slo=x6lo, shi=x6hi);
+    SfAdd32(alo=x6lo, ahi=x6hi, blo=x6lo, bhi=x6hi, slo=x7lo, shi=x7hi);
+
+    // Partial product j = (b[j] ? a<<j : 0).  Row 0 is a itself and has a
+    // zero high half.
+    Mux16(a=false, b=a, sel=b[0], out=t0lo);
+    Mux16(a=false, b=x1lo, sel=b[1], out=t1lo);
+    Mux16(a=false, b=x1hi, sel=b[1], out=t1hi);
+    Mux16(a=false, b=x2lo, sel=b[2], out=t2lo);
+    Mux16(a=false, b=x2hi, sel=b[2], out=t2hi);
+    Mux16(a=false, b=x3lo, sel=b[3], out=t3lo);
+    Mux16(a=false, b=x3hi, sel=b[3], out=t3hi);
+    Mux16(a=false, b=x4lo, sel=b[4], out=t4lo);
+    Mux16(a=false, b=x4hi, sel=b[4], out=t4hi);
+    Mux16(a=false, b=x5lo, sel=b[5], out=t5lo);
+    Mux16(a=false, b=x5hi, sel=b[5], out=t5hi);
+    Mux16(a=false, b=x6lo, sel=b[6], out=t6lo);
+    Mux16(a=false, b=x6hi, sel=b[6], out=t6hi);
+    Mux16(a=false, b=x7lo, sel=b[7], out=t7lo);
+    Mux16(a=false, b=x7hi, sel=b[7], out=t7hi);
+
+    // Sum the eight partial products as 24-bit values (low half + carry into
+    // the high half).  The additions stay below 2^24, so the high half never
+    // overflows.
+    SfAdd32(alo=t0lo, ahi=false, blo=t1lo, bhi=t1hi, slo=p1lo, shi=p1hi);
+    SfAdd32(alo=p1lo, ahi=p1hi, blo=t2lo, bhi=t2hi, slo=p2lo, shi=p2hi);
+    SfAdd32(alo=p2lo, ahi=p2hi, blo=t3lo, bhi=t3hi, slo=p3lo, shi=p3hi);
+    SfAdd32(alo=p3lo, ahi=p3hi, blo=t4lo, bhi=t4hi, slo=p4lo, shi=p4hi);
+    SfAdd32(alo=p4lo, ahi=p4hi, blo=t5lo, bhi=t5hi, slo=p5lo, shi=p5hi);
+    SfAdd32(alo=p5lo, ahi=p5hi, blo=t6lo, bhi=t6hi, slo=p6lo, shi=p6hi);
+    SfAdd32(alo=p6lo, ahi=p6hi, blo=t7lo, bhi=t7hi, slo=p7lo, shi=p7hi);
+
+    // An internal node cannot drive an OUT pin directly, so copy the final
+    // 24-bit sum onto the output buses.
+    And16(a=p7lo, b=true, out=lo);
+    And16(a=p7hi, b=true, out=hi);
+}

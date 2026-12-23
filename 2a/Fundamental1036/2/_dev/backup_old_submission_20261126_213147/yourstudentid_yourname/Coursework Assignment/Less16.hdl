@@ -1,0 +1,33 @@
+// ============================================================================
+// Less16.hdl - signed "a < b" comparator for 16-bit two's complement values
+//
+// Signed comparison cannot be done by looking at a subtraction alone: the
+// subtraction itself may overflow.  The standard rule is:
+//
+//   if sign(a) != sign(b)  then  a < b  <=>  sign(a) = 1
+//   else                   then  a < b  <=>  sign(a - b) = 1
+//
+// When both signs are equal the difference can never overflow, so its sign bit
+// is the true sign of a - b.
+//
+//   a, b : 16-bit signed operands
+//   less : 1 if a < b, else 0
+// ============================================================================
+
+CHIP Less16 {
+    IN a[16], b[16];
+    OUT less;
+
+    PARTS:
+    // d = a - b = a + (~b) + 1
+    Not16(in=b, out=notB);
+    Inc16(in=notB, out=minusB);
+    Add16(a=a, b=minusB, out=d);
+
+    // sign bits
+    Xor(a=a[15], b=b[15], out=signsDiffer);
+    Msb16(in=d, out=signOfDifference);
+
+    // signs differ -> result is the sign of a, otherwise the sign of a - b
+    Mux(a=signOfDifference, b=a[15], sel=signsDiffer, out=less);
+}

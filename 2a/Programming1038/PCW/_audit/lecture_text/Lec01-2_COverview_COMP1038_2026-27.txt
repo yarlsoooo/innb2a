@@ -1,0 +1,507 @@
+Programming and Algorithms
+Lecture 1-2: C Overview & Programming Examples
+
+Dr. Nazia Anwar
+Academic Year 2026–2027 · Week 1
+
+
+
+                                                 1
+When a number got too big…
+
+                                2014: a music video breaks a                          1996: a €-billion rocket
+                                view counter                                          explodes
+
+
+
+        2,147,483,647                                                        37 seconds
+         views… and the counter couldn't go higher                    after launch: a number too big for its type
+
+
+
+
+                What went wrong in both? The type of the data. Today you'll see why.
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Mentimeter                                          2
+Warm-up: what do you remember from 1-1?
+                Which phase finds a missing semicolon?
+      1         Edit · Compile · Link · Execute
+
+
+                What does \n do inside printf?
+      2         tab · new line · nothing · quote
+
+
+                How do you turn welcome.c into a program called welcome?
+      3         gcc ______________
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Mentimeter   3
+Today you will be able to…
+            Name the main programming paradigms and abstractions
+
+            Describe a variable by its name, type, value and address
+
+            Predict the result of C's arithmetic and relational operators
+
+            Use printf and scanf to output and input data
+
+            Solve small problems with the maths library (compiled with -lm)
+
+
+          A Concepts · 12 min                             B C building blocks · 16 min   C Let's code! · 15 min
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                                     4
+Many ways to structure a program
+
+
+
+       Procedural                  Object-oriented                 Functional                   Data-flow              Logic
+   Steps grouped into             Objects with data +           Programs built from          Data flows through     Facts + rules,
+       functions                      behaviour                      functions                connected steps     computer deduces
+
+
+
+              C                          Java, C++                    Haskell                   Spreadsheets           Prolog
+
+
+
+C is procedural: a program is a set of functions that run step by step
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                   Mentimeter                                           5
+What is a type?
+                                         A number
+                                                                         Is 19 allowed? 2.5? -3?
+                              A whole number (integer)
+                                                                Each level allows fewer values.
+                            A natural number (0, 1, 2, …)
+                                                                C: you write the type
+                                                                int age = 19;
+                       A natural number between 0 and 21
+                                                                Python: worked out for you
+                                                                age = 19
+                   An odd natural number between 0 and 21
+
+
+                    …that is the age of someone in this room
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                      6
+Variables: labelled boxes for values
+
+                                                                Can the value change?
+                                                                Variable: yes. Constant: no
+                                                                const int DAYS = 7;
+
+
+
+                                                                Where can it be used?
+                  age
+                                                                Everywhere, or only in part of the program
+      int age = 19;
+                                                                this is called scope
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                 Deitel 8e §2.3   7
+Four ways to control instructions
+
+
+
+
+        Sequencing                               Selection             Iteration             Recursion
+        One step after                       Choose what to do        Repeat steps       A smaller copy of the
+          another                                                                             same task
+
+
+
+             a recipe                       if it rains → umbrella   stir until smooth       nesting dolls
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                                    8
+Dealing with the outside world
+
+
+
+           Input & output                                          Validation                         Errors
+   How does data get in and out?                                Is the input correct?           What if it isn't?
+
+
+
+                 terminal
+
+                                                                                        Your idea? Tell your
+     Enter your age: abc
+                                                                                        neighbour
+     ??? what should happen now ???
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                           Deitel 8e §2.3, §2.7        9
+Organising source code
+                                                 Where can a function come from?
+          Your program
+
+                                                                We wrote it, same file      just call it
+                 main.c
+
+       main()      read_input()
+                                                                We wrote it, another file   #include "maths.h"
+
+
+
+                                                                C standard library          #include <stdio.h>
+                maths.c
+
+       average()        maximum()
+                                                                3rd-party library           #include + link it
+Start: always main()
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                               Deitel 8e §1.6, §5.1–5.5   10
+Every variable has 4 things
+                                                                Memory is like a street of houses
+
+     int age = 19;
+
+           Name                age
+                                                                   (empty)             age                 price
+           Type                int (a whole number)                    –                19                 9.99
+                                                                   0x7ffd5c30        0x7ffd5c3a           0x7ffd5c44
+           Value               19
+
+
+           Address             0x7ffd5c3a                        New value replaces the old one: age = 20;
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                            Deitel 8e §2.4                11
+Naming variables: valid or not?
+
+            age                                 2nd             my score      The rules
+                                                                              • Start with a letter or _
+              /✘?                                /✘?               /✘?
+                                                                              • Then letters, digits, _
+                                                                              • No spaces
+                                                                              • Not a keyword
+   totalMarks                                   int              _count       • Case-sensitive: age ≠ Age
+
+              /✘?                                /✘?               /✘?
+
+
+
+  Never changes? Make it a constant: const double PI = 3.14159;
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027    Mentimeter    Deitel 8e §2.3               12
+C's basic types
+
+   printf("%zu\n", sizeof(int));                                   // prints 4 on csubuntu
+
+
+            Kind of value                                 C type                    Example                              Typical size
+
+          Whole numbers                       int     (short, long)        int year = 2026;                           4 bytes
+
+
+          Real numbers                        double        (float)        double gpa = 3.75;                         8 bytes
+
+
+          Characters                          char                         char grade = 'A';                          1 byte
+
+
+          Many of the same                    type name[n]                 int marks[5];                              5 × 4 bytes
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                  Deitel 8e §2.3, §5.6                     13
+Maths in C: mostly what you expect…
+
+          +                         -                           *      /                  %                 =
+         add                     subtract                  multiply   divide           remainder           assign
+
+
+                 the break puzzle, explained
+
+                                                                               Break puzzle solved:
+     7 / 2                 // 3             int ÷ int = int
+                                                                               7 / 2 is 3 because both are int
+     7 % 2                 // 1             the remainder
+     7.0 / 2               // 3.5           one double → double
+
+     2 ^ 16                // 18 ?!                                                   ^ is NOT 'power'!
+                                                                                      2 ^ 16 is 18. Why? Part C…
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                            Deitel 8e §2.5             14
+Comparing values
+
+             >                               <                       >=            Truth in C
+       greater than                      less than              greater or equal   0 → false
+                                                                                   anything else → true
+                                                                                   5 > 3 gives 1
+           <=                              ==                        !=
+       less or equal                     equal to                not equal to
+
+
+
+
+                  if (x = 5) assigns 5, so it is always true!
+                  Compare with ==, and compile with -Wall to get a warning
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                             Deitel 8e §2.6   15
+Who goes first? Operator precedence
+                 predict!
+                                                                   1st      ( )                      parentheses
+
+     2 + 3 * 4                                // ?
+     (2 + 3) * 4                              // ?                 2nd      *     /       %          left to right
+
+     10 - 4 - 3                               // ?
+                                                                   3rd      +     -                  left to right
+     7 % 3 * 2                                // ?
+                                                                   last     =                        assignment
+
+
+
+
+                 If in doubt, add parentheses. Full table: Deitel p.83 & p.88, or cppreference.com
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                         Deitel 8e §2.5, Fig. 2.10      16
+Sequence, selection, repetition: a first look
+            Selection                                              Repetition
+            if · if…else · switch                                  for · while · do…while
+
+
+
+
+     if (mark >= 40)                                            for (int i = 1; i <= 3; i++)
+        printf("Pass\n");                                          printf("%d ", i);
+     else
+        printf("Fail\n");                                       // prints: 1 2 3
+
+
+
+
+             Sequencing: one line after another from main(). All the details: Week 2
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                      Deitel 8e Ch. 3–4   17
+Functions, blocks and scope
+A function is like a machine                                                   blocks & scope
+
+                                                                         int main(void) {
+        5                          square                        25         int x = 1;
+                                                                            {
+   parameter                                                    return         int y = 2;
+                                                                               printf("%d %d", x, y);
+                                                                            }   // y ends here
+                                                                            printf("%d", y);
+     int square(int n)
+                                                                            // ✘ error: 'y' undeclared
+     {                                                                   }
+        return n * n;
+     }
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                              Deitel 8e §5.1–5.5, §5.13   18
+   Part C
+
+
+   Let's code!
+   Six problems, solved together on csubuntu
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   19
+Example 1: define and print variables
+                 vars.c                                                       Format specifiers
+
+     #include <stdio.h>                                                                        int
+                                                                                  %d           7
+     int main( void )
+     {                                                                                         double
+        int count = 7;                                                            %f           9.990000
+        double price = 9.99;
+        printf( "%d %f\n", count, price );                                                     2 decimals
+     }                                                                          %.2f           9.99
+
+
+
+   $ ./vars             →       7 9.990000                                     Predict: what does %f print?
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Live coding            Deitel 8e §2.3         20
+Example 2: input with scanf
+                 add.c     (Deitel Fig. 2.5)
+
+     #include <stdio.h>                                                        $ ./add
+     int main( void )                                                          Enter first integer
+     {                                                                         45
+                                                                               Enter second integer
+        int integer1, integer2, sum;
+                                                                               72
+        printf( "Enter first integer\n" );                                     Sum is 117
+        scanf( "%d", &integer1 );
+        printf( "Enter second integer\n" );
+        scanf( "%d", &integer2 );
+        sum = integer1 + integer2;
+        printf( "Sum is %d\n", sum );
+                                                                              & = "address of"
+     }                                                                        scanf needs to know where to
+                                                                              put the value
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Live coding      Deitel 8e §2.3, Fig. 2.5    21
+Example 3: compute 2¹⁶
+                 vote first!                                                      The maths library <math.h>
+
+     printf("%d\n", 2 ^ 16);                                                       ceil(2.3)                3.0                 round up
+     // A) 65536 B) 32 C) 18                                    D) error
+                                                                                   floor(2.7)               2.0                 round down
+
+
+                 power.c                                                           sqrt(25)                 5.0                 square root
+
+     #include <math.h>
+     printf("%.0f\n", pow(2, 16));                                                 pow(2, 16)               65536.0             power
+
+     // 65536
+                                                                                   fabs(-4.5)               4.5                 absolute value
+     $ gcc power.c -o power -lm
+                                                                                   abs() for ints is in <stdlib.h>
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027              Mentimeter                Deitel 8e §5.3, Fig. 5.2                    22
+Example 4: the hypotenuse
+                                                                hyp.c
+
+                                                   #include <stdio.h>
+                                                   #include <math.h>
+                                                   int main( void )
+                                                   {
+                                                      int a, b;
+                                                      printf( "Enter the two short sides: " );
+       c = √(a² + b²)                                 scanf( "%d %d", &a, &b );
+                                                      double c = sqrt( a * a + b * b );
+        a = 3, b = 4                                  printf( "Hypotenuse = %.2f\n", c );
+                                                   }
+         → c = 5.00
+
+
+                                                  $ gcc hyp.c -o hyp -lm
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027           Live coding    Deitel 8e §5.3   23
+Example 5: is it a right-angled triangle?
+                                                                                  the key idea
+               What is the test?                                     // c must be the longest side
+                                                                     if ( a * a + b * b == c * c )
+                                                                        printf( "Right-angled!\n" );
+                                                                     else
+               What could go wrong?                                     printf( "Not right-angled\n" );
+
+
+Test cases
+  3     4     5                                                                  Careful with double and ==
+  5     13      12                   (order!)                                    0.1 + 0.2 is not exactly 0.3!
+  2     3     4                  ✘
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Think – pair – share             Deitel 8e §2.6, Ch. 3   24
+Example 6: how strong is the typhoon?
+                                                                             typhoon.c
+                  150 km/h
+                  Which class?                                  int speed;
+                                                                scanf( "%d", &speed );
+
+  Tropical depression                              ≤ 62         if ( speed <= 62 )
+                                                                   printf( "Tropical depression\n" );
+  Typhoon                                          63 – 118     else if ( speed <= 118 )
+                                                                   printf( "Typhoon\n" );
+  Strong typhoon                                   119 – 156    else if ( speed <= 156 )
+                                                                   printf( "Strong typhoon\n" );
+                                                                else if ( speed <= 192 )
+  Very strong typhoon                              157 – 192       printf( "Very strong typhoon\n" );
+                                                                else
+  Violent typhoon                                  ≥ 193           printf( "Violent typhoon\n" );
+
+km/h · simplified scale for this exercise
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Mentimeter               Deitel 8e §3.6, Ch. 4   25
+Key takeaways
+
+                C is procedural: programs are                   A variable has a name, type, value and
+                functions run step by step                      address
+
+
+
+                int ÷ int = int; % is the remainder; ^ is       == compares, = assigns; 0 is false, non-
+                not power                                       zero is true
+
+
+
+                printf prints, scanf reads: scanf needs         <math.h> functions need -lm when
+                &                                               you compile
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                              26
+Exit ticket for today
+                                                                Before Week 2
+                   Exit ticket (whole day)
+                                                                         Lab 1: csubuntu access + welcome.c
+
+   1. One thing you learned today                                        Lab 1 extra: add.c (p.76)
+   2. One question you still have
+                                                                         Pre-read Deitel 8e Ch. 3 & 4
+   Answer on Mentimeter: it's anonymous
+
+                                                                         Type & run today's 6 examples
+
+                                                                         Questions? Moodle forum
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027   Mentimeter                                    27
+References & further reading
+ • Deitel, P. & Deitel, H. M. (2016). C How to Program, 8th ed. Pearson International. [Module textbook]
+ •     Today: §2.3–2.6 (variables, arithmetic, operators), §5.3 (maths library), §5.13 (scope)
+ • Deitel, P. & Deitel, H. M. (2022). C How to Program, 9th ed. Pearson. (latest edition)
+ • Gustedt, J. (2025). Modern C, 3rd ed. (covers C23). Manning.
+ • Seacord, R. C. (2024). Effective C, 2nd ed. (covers C23). No Starch Press.
+ • cppreference.com: operator precedence: en.cppreference.com/w/c/language/operator_precedence
+ • cppreference.com: <math.h> functions: en.cppreference.com/w/c/numeric/math
+ • ISO/IEC 9899:2024 Programming languages: C (the C23 standard).
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027                                              28
+                                Questions?
+                                Post on the Moodle forum anytime
+                                See you in Lab 1!
+
+                                Week 2: Selection & iteration statements
+
+
+
+
+COMP1038 Programming and Algorithms · Lecture 1-2 · 2026–2027              29
+

@@ -1,0 +1,849 @@
+SQL 4: Joining Tables, Updating and Deleting Data, ACID, and
+Transactions
+COMP1048: Databases and Interfaces (2025-2026)
+
+
+
+
+Matthew Pike and Yanwen Mao
+
+
+
+
+                                                               1
+Overview
+This Lecture
+
+
+
+
+      • In this lecture, we will cover:
+           • Using JOIN to combine data across multiple tables.
+           • Modifying data in existing tables with UPDATE.
+           • Removing data from tables with DELETE.
+           • Combining multiple SQL statements into a single transaction.
+           • Motivation and practical use cases for transactions.
+           • The ACID properties governing transactions.
+
+
+
+
+                                                                            2
+The Database Schema for this Lecture
+
+
+
+ CREATE TABLE Student(                  CREATE TABLE Grade(
+      sID INTEGER PRIMARY KEY,               sID INTEGER NOT NULL,
+      firstName VARCHAR(20) NOT NULL,        mCode CHAR(8) NOT NULL,
+      lastName VARCHAR(20) NOT NULL          grade INTEGER NOT NULL,
+ );                                          PRIMARY KEY (sID, mCode),
+                                             FOREIGN KEY (sID)
+ CREATE TABLE Module(
+                                                 REFERENCES Student(sID),
+      mCode CHAR(8) PRIMARY KEY,
+                                             FOREIGN KEY (mCode)
+      title VARCHAR(30) NOT NULL,
+                                                 REFERENCES Module(mCode)
+      credits INTEGER NOT NULL
+                                        );
+ );
+
+
+                                                                            3
+The Database Content for this Lecture
+
+
+          sID     firstName    lastName            sID   mCode        grade
+
+          1       John         Smith                 1   COMP1036           35
+          2       Jane         Doe                   1   COMP1048           50
+          3       Mary         Jones                2    COMP1048           65
+          4       Joe          Bloggs               2    COMP1038           70
+                                                    3    COMP1036           35
+                Table 1: Student Table
+                                                    3    COMP1038           65
+      mCode          title               credits    6    COMP1038           55
+                                                    6    COMP1099           68
+      COMP1036       Fundamentals            20
+      COMP1048       Databases               10      Table 3: Grade Table
+      COMP1038       Programming             20
+
+                Table 2: Module Table                                            4
+Joining Tables in SQL
+The Need for JOIN
+
+
+
+      • Data is often split across multiple tables to reduce redundancy and improve data
+       integrity—a concept we will explore further in the next lecture.
+
+      • This structure means we need a way to combine data from multiple tables in our
+       queries—this is where JOIN becomes essential.
+
+      • The JOIN operation allows us to combine rows from two or more tables based on a
+       common column, typically defined by FOREIGN KEY constraints.
+
+      • JOIN is a powerful feature of SQL and is one of the primary reasons for SQL’s widespread
+       use. It enables efficient and maintainable data storage, while still allowing us to combine
+       data from multiple tables when needed.
+
+
+                                                                                                     5
+Types of JOIN
+
+
+
+
+      • There are several types of JOIN:
+           • CROSS JOIN
+           • INNER JOIN
+           • LEFT JOIN and RIGHT JOIN
+           • NATURAL JOIN
+           • FULL OUTER JOIN
+      • Understanding the differences between these types of JOIN is crucial, as each can
+        produce very different results.
+
+
+
+
+                                                                                            6
+CROSS JOIN
+
+
+     ¾ Proceed with Caution
+
+     If your solution is using CROSS JOIN, it is likely that there is a simpler approach!
+
+
+      • The CROSS JOIN returns the Cartesian product of two tables.
+             • This means that every row from the first table is combined with every row from the second
+               table.
+             • As a result, the output may include rows of unrelated or nonsensical data.
+      • Syntax for a CROSS JOIN:
+             • SELECT * FROM table1 CROSS JOIN table2;
+             • Equivalent to:
+                   • SELECT * FROM table1, table2;
+
+      • CROSS JOIN is rarely used in practice, as it can produce an overwhelming number of rows.
+             • To limit the number of rows returned, a WHERE clause can be applied.
+                                                                                                           7
+Example: CROSS JOIN
+
+
+     Ĺ The CROSS JOIN of Student and Module
+
+     The CROSS JOIN operation generates a Cartesian product, meaning it combines every row
+     from Student with every row from Module. This can result in data that is not logically
+     connected or meaningful (e.g., students enrolled in irrelevant modules).
+
+   SELECT * FROM Student CROSS JOIN Module LIMIT 5;
+
+                sID   firstName    lastName    mCode        title               credits
+
+                  1   John         Smith       COMP1036     Fundamentals            20
+                  1   John         Smith       COMP1048     Databases               10
+                  1   John         Smith       COMP1038     Programming             20
+                  2   Jane         Doe         COMP1036     Fundamentals            20
+                  2   Jane         Doe         COMP1048     Databases               10        8
+SELECT from Multiple Tables
+
+
+
+     Á Do not use this approach!
+
+     In general, you should not use SELECT to combine data from multiple tables. Instead, you
+     should use JOIN as this more readable and easier to understand.
+
+      • SELECT can be used with multiple tables, with table names separated by commas in the
+        FROM clause.
+           • SELECT * FROM Student, Module;
+           • This is equivalent to a CROSS JOIN of the two tables.
+      • We can limit the columns returned by SELECT by specifying the table name before the
+        column name.
+           • SELECT Student.sID, Module.mCode FROM Student, Module;
+
+
+                                                                                                9
+Example: Emulating CROSS JOIN with SELECT
+
+
+   Using SELECT without JOIN can achieve the same Cartesian product effect as CROSS JOIN.
+   However, be mindful of unintended large results without a WHERE clause.
+
+ SELECT *
+ FROM Student, Module            sID   firstName   lastName     mCode         title             credits
+
+ LIMIT 5;                          1   John        Smith        COMP1036      Fundamentals              20
+                                   1   John        Smith        COMP1048      Databases                 10
+                                   1   John        Smith        COMP1038      Programming               20
+                                   2   Jane        Doe          COMP1036      Fundamentals              20
+                                   2   Jane        Doe          COMP1048      Databases                 10
+
+                                   Table 5: The first 5 results of the SELECT from Student and Module
+
+
+                                                                                                             10
+Aside: Ambiguous Column Names
+
+
+
+     • When using SELECT with multiple tables or JOIN, we may encounter ambiguous column
+       names.
+     • For example, if we SELECT from both Student and Grade, both tables contain a column
+       named sID.
+     • This can lead to errors or unexpected results. For instance, the following query will fail:
+          • SELECT sID FROM Student, Grade;
+     • This returns an error: Parse error: ambiguous column name: sID. To resolve this,
+       specify the table for each ambiguous column:
+          • SELECT Student.sID FROM Student, Grade;
+     • Specifying table names not only resolves ambiguity but also improves readability, making
+       it easier to interpret and debug queries.
+
+
+                                                                                                     11
+Example: SELECT from Multiple Tables
+
+ SELECT
+        -- Ambiguous: sID is in Student and Grade
+                                                         sID      mCode      grade
+        Student.sID,
+        -- Ambiguous: mCode is in Module and Grade            1   COMP1036       35
+        Module.mCode,                                         1   COMP1048      50
+        -- Not ambiguous: grade is only in Grade              2   COMP1048      65
+        grade                                                 2   COMP1038      70
+ FROM                                                         3   COMP1036       35
+        Student, Grade, Module                                3   COMP1038      65
+ WHERE
+                                                     Table 6: The SELECT from Multiple
+        Student.sID = Grade.sID
+                                                     Tables
+        AND
+        Module.mCode = Grade.mCode;
+                                                                                         12
+INNER JOIN
+INNER JOIN
+
+
+    Ĺ INNER JOIN is the default JOIN
+
+    INNER JOIN is the most commonly used type of JOIN and serves as the default in SQL.
+    We can simply use JOIN instead of INNER JOIN, and the query will yield the same result.
+
+
+     • INNER JOIN is perhaps the most commonly used type of JOIN, returning only rows
+      where the join condition is met.
+     • The join condition is specified in the ON clause:
+          • SELECT * FROM table1 INNER JOIN table2 ON table1.column1 =
+             table2.column2;
+     • For example:
+          • SELECT * FROM Student INNER JOIN Grade ON Student.sID = Grade.sID;
+          • This returns only rows where the sID column in Student matches the sID column in Grade.
+
+                                                                                                      13
+Example: INNER JOIN
+
+
+
+
+                                                lastName    grade
+ SELECT
+                                                Smith          35
+        Student.lastName,
+                                                Smith          50
+        Grade.grade
+                                                Doe            65
+ FROM
+                                                Doe            70
+        Student
+                                                Jones          35
+ INNER JOIN Grade ON
+                                                Jones          65
+        Student.sID = Grade.sID;
+                                   Table 7: The INNER JOIN of Student and Grade
+
+
+
+
+                                                                                  14
+INNER JOIN with Multiple Tables
+
+
+   We can use INNER JOIN with multiple tables by specifying the join condition for each table.
+
+ SELECT                                                   lastName    grade    title
+        Student.lastName,
+                                                          Smith           35   Fundamentals
+        Grade.grade,
+                                                          Smith           50   Databases
+        Module.title
+                                                          Doe             65   Databases
+ FROM
+                                                          Doe             70   Programming
+        Student
+                                                          Jones           35   Fundamentals
+ INNER JOIN Grade ON
+                                                          Jones           65   Programming
+        Student.sID = Grade.sID
+ INNER JOIN Module ON                               Table 8: The INNER JOIN of Student, Grade, and
+        Grade.mCode = Module.mCode;                 Module
+
+
+                                                                                                     15
+LEFT and RIGHT JOINs
+LEFT JOIN and RIGHT JOIN
+
+
+    Á Avoid using RIGHT JOIN
+
+    In general, avoid using RIGHT JOIN as it is less readable than LEFT JOIN. Instead, use
+    LEFT JOIN and swap the order of the tables. Additionally, RIGHT JOIN is not supported
+    in older versions of SQLite (including the version used in these labs).
+
+
+     • Often, we want to return all rows from one table, even if there is no match in the other
+      table. For example, we may want to display all students, even if they haven’t enrolled in
+      any modules.
+     • LEFT and RIGHT joins allow us to do this with the following syntax:
+          • SELECT * FROM leftTable LEFT JOIN rightTable ON condition;
+          • SELECT * FROM leftTable RIGHT JOIN rightTable ON condition;
+     • In practice, LEFT JOIN is more commonly used than RIGHT JOIN, and it is generally
+      recommended to use LEFT JOIN exclusively.                                                   16
+Example: LEFT JOIN
+
+
+                                                      sID    Last     Grade
+
+                                                        1    Smith       35
+ SELECT
+                                                        1    Smith       50
+        Student.sID,
+                                                        2    Doe         70
+        Student.lastName AS "Last",
+                                                        2    Doe         65
+        Grade.grade AS "Grade"
+                                                        3    Jones       35
+ FROM
+                                                        3    Jones       65
+        Student LEFT JOIN Grade
+                                                        4    Bloggs     NA
+        ON
+        Student.sID = Grade.sID;      Table 9: The LEFT JOIN of Student and Grade.
+                                      We see that student 4 is missing from the Grade
+                                      table, but is still returned.
+
+
+                                                                                        17
+Example: LEFT JOIN on Multiple Tables
+
+ SELECT                                        sID   Last      Module       Grade
+        Student.sID,
+                                                 1   Smith     COMP1036         35
+        Student.lastName AS "Last",
+                                                 1   Smith     COMP1048         50
+        Module.mCode AS "Module",
+                                                 2   Doe       COMP1038         70
+        Grade.grade AS "Grade"
+                                                 2   Doe       COMP1048         65
+ FROM
+                                                 3   Jones     COMP1036         35
+        Student LEFT JOIN Grade
+                                                 3   Jones     COMP1038         65
+        ON
+                                                 4   Bloggs    NA               NA
+        Student.sID = Grade.sID
+        LEFT JOIN Module                Table 10: The LEFT JOIN of Student, Grade, and
+        ON                              Module. Note that students without grades or
+        Grade.mCode = Module.mCode;     modules appear with NULL values.
+
+
+                                                                                         18
+Going from RIGHT JOIN to LEFT JOIN
+
+
+ -- RIGHT joins can be converted
+ -- to LEFT joins by swapping         -- Equivalent to:
+ -- the order of the tables.          SELECT
+ SELECT                                      Student.sID,
+        Student.sID,                         Student.lastName AS "Last",
+        Student.lastName AS "Last",          Grade.grade AS "Grade"
+        Grade.grade AS "Grade"        FROM
+ FROM                                        Student LEFT JOIN Grade
+        Grade RIGHT JOIN Student             ON
+        ON                                   Student.sID = Grade.sID;
+        Student.sID = Grade.sID;
+
+
+                                                                           19
+NATURAL JOIN
+Using NATURAL JOIN
+
+
+
+     Ĺ Joining Multiple Tables
+
+     When joining multiple tables, the joins occur in the order specified in the query. For exam-
+     ple, in FROM A JOIN B JOIN C, A is first joined with B, and the resulting table is then
+     joined with C.
+
+
+     • NATURAL JOIN is a special type of JOIN that does not require an explicit join condition.
+     • Instead, it automatically joins the two tables on all columns that share the same name in
+       both tables.
+           • For example, if both tables have a column called sID, the NATURAL JOIN will automatically
+             join them on sID (equivalent to ON table1.sID = table2.sID).
+
+
+
+                                                                                                         20
+Example: NATURAL JOIN
+
+
+
+ SELECT                                                sID   Last     Grade
+        Student.sID,
+                                                         1   Smith       35
+        Student.lastName AS "Last",
+                                                         1   Smith       50
+        Grade.grade AS "Grade"
+                                                         2   Doe         65
+ FROM
+                                                         2   Doe         70
+        Student
+                                                         3   Jones       35
+        -- Automatically joins on 'sID'
+                                                         3   Jones       65
+        -- as it is present in both tables
+        NATURAL JOIN                         Table 11: The NATURAL JOIN of Student and
+        Grade;                               Grade
+
+
+
+
+                                                                                         21
+Example: NATURAL JOIN on Multiple Tables
+
+ SELECT
+        Student.sID,
+        Student.lastName AS "Last",              sID   Last      Module     Grade
+        Module.mCode AS "Module",
+                                                   1   Smith     COMP1036       35
+        Grade.grade AS "Grade"
+                                                   1   Smith     COMP1048       50
+ FROM
+                                                   2   Doe       COMP1048       65
+        Student
+                                                   2   Doe       COMP1038       70
+        -- 'Student' with 'Grade' on 'sID'
+                                                   3   Jones     COMP1036       35
+        NATURAL JOIN
+                                                   3   Jones     COMP1038       65
+        Grade
+        -- Joins resulting table             Table 12: The NATURAL JOIN of Student,
+        -- with 'Module' on 'mCode'          Grade, and Module
+        NATURAL JOIN
+        Module;                                                                       22
+FULL OUTER JOIN
+Getting All Rows with FULL OUTER JOIN
+
+
+
+     ĺ Support for FULL OUTER JOIN
+
+     FULL OUTER JOIN is only supported in SQLite version 3.39.0 and above.
+
+
+      • FULL OUTER JOIN returns all rows from both tables, including those where the join
+       condition is not met.
+      • Rows from the left table with no match in the right table are returned with NULL values for
+       the right table’s columns.
+      • Rows from the right table with no match in the left table are returned with NULL values for
+       the left table’s columns.
+      • The syntax for a FULL OUTER JOIN is:
+           • SELECT * FROM table1 FULL OUTER JOIN table2 ON condition;
+
+
+                                                                                                      23
+Example: FULL OUTER JOIN
+
+
+                                              sID   Last     Module      Grade
+ SELECT
+        Student.sID,                            1   Smith    COMP1036        35
+        Student.lastName AS "Last",             1   Smith    COMP1048        50
+        Module.mCode AS "Module",               2   Doe      COMP1038        70
+        Grade.grade AS "Grade"                  2   Doe      COMP1048        65
+ FROM                                           3   Jones    COMP1036        35
+        Student FULL OUTER JOIN Grade           3   Jones    COMP1038        65
+        ON                                      4   Bloggs   NA             NA
+        Student.sID = Grade.sID               NA    NA       COMP1038        55
+        FULL OUTER JOIN Module                NA    NA       NA              68
+        ON
+                                        Table 13: The FULL OUTER JOIN of Student,
+        Grade.mCode = Module.mCode;
+                                        Grade, and Module
+                                                                                    24
+Updating Existing Data with SQL
+UPDATE Statement
+
+
+     • Data stored in a database is rarely static—it’s often updated, deleted, or appended with
+       new data.
+     • The UPDATE statement allows us to modify existing records in a table without needing to
+       delete and reinsert the record.
+     • UPDATE can be used to update a single record or multiple records, using the following
+       syntax:
+          • UPDATE table_name SET column1 = value1, column2 = value2, ... [WHERE
+            condition];
+          • The WHERE clause is optional; if omitted, all records in the table will be updated.
+          • Multiple columns and values can be specified within the SET clause.
+     • The UPDATE statement can also reference other column values within the same row.
+          • For example, UPDATE table SET column1 = column1 + 1; increments column1 by 1
+            for each row.
+
+                                                                                                  25
+Example: UPDATE Statement
+
+
+
+                                  SELECT * FROM Student;
+
+
+                                            sID   firstName     lastName
+ UPDATE Student
+ SET                                        1     Johnathan     Creek
+
+       firstName = 'Johnathan',             2     Jane          Doe
+
+       lastName = 'Creek'                   3     Mary          Jones
+
+ WHERE sID = 1;                             4     Joe           Bloggs
+
+                                  Table 14: The Student table after executing the
+                                  UPDATE statement
+
+
+
+
+                                                                                    26
+Example: UPDATE Statement on Multiple Rows
+
+
+
+                                             SELECT * FROM Grade LIMIT 5;
+
+
+                                                      sID    mCode         grade
+ UPDATE                                                  1   COMP1036         45
+       Grade                                             1   COMP1048         60
+ SET                                                    2    COMP1048         75
+       grade = grade + 10;                              2    COMP1038         80
+                                                        3    COMP1036         45
+
+                                                 Table 15: The Grade table after UPDATE
+
+
+
+
+                                                                                          27
+Example: UPDATE Statement referencing other Columns
+
+
+
+                                             SELECT * FROM Grade LIMIT 5;
+
+
+                                                       sID    mCode         grade
+ UPDATE                                                   1   COMP1036         46
+       Grade                                              1   COMP1048          61
+ SET                                                      2   COMP1048          77
+       grade = sID + grade;                               2   COMP1038         82
+                                                         3    COMP1036         48
+
+                                                  Table 16: The Grade table after UPDATE
+
+
+
+
+                                                                                           28
+Deleting Data with SQL
+Removing Data with DELETE
+
+
+
+
+      • As data becomes outdated or unnecessary, it is often removed from the database.
+      • The DELETE statement allows us to remove records from a table.
+      • Similar to the UPDATE statement, the DELETE statement can be used to delete a single
+       record or multiple records.
+      • The syntax for the DELETE statement is:
+           • DELETE FROM table_name [WHERE condition];
+           • The WHERE clause is optional; if omitted, all records in the table will be deleted.
+      • The DELETE statement typically returns the number of rows that were deleted.
+
+
+
+
+                                                                                                   29
+Example: DELETE Statement
+
+
+ DELETE FROM Grade WHERE sID = 3;   SELECT * FROM Grade;
+
+
+                                                sID    mCode         grade
+
+                                                   1   COMP1036          46
+                                                   1   COMP1048          61
+                                                  2    COMP1048          77
+                                                  2    COMP1038          82
+                                                  6    COMP1038          71
+                                                  6    COMP1099          84
+
+                                    Table 17: The Grade table after deleting records
+                                    where sID = 3
+
+
+                                                                                       30
+Referential Integrity
+Considering Referential Integrity
+
+
+      Ĺ Referential Integrity and SQLite
+
+      By default, SQLite does not enforce referential integrity. To enable it, use: PRAGMA for-
+      eign_keys = ON;.
+
+
+      • When modifying (updating or deleting) data in a table referenced by a FOREIGN KEY
+        constraint, we must consider the impact on related tables—this is known as referential
+        integrity.
+      • For example, if we delete a student from the Student table, we need to decide what
+        happens in the Grade table:
+            • Should we delete the student’s grades?
+                 • SQL: ON DELETE CASCADE.
+            • Should we set the student’s grades to NULL?
+                 • SQL: ON DELETE SET NULL.
+            • Should we prevent the student from being deleted altogether?
+                                                                                                  31
+                 • SQL: ON DELETE NO ACTION (the default in SQLite).
+Example (1/4): DELETEing a Student
+
+      • If not specified (as in our CREATE statement for Grade), SQLite sets the ON DELETE
+        action to NO ACTION by default.
+           • This means that the DELETE will fail if there are any rows in the Grade table that reference
+             the student being deleted. This is the safest option, as it prevents accidental deletion of
+             related data.
+ PRAGMA foreign_keys = ON;                               SELECT * FROM Student;
+
+ -- This will fail, as there are rows
+                                                                     sID    firstName     lastName
+ -- in the `Grade` table that reference
+ -- student with the sID of 1.                                       1      Johnathan     Creek
+ DELETE FROM                                                         2      Jane          Doe
+     Student                                                         3      Mary          Jones
+ WHERE sID = 1;                                                      4      Joe           Bloggs
+
+                                                         Table 18: The Student table after attempted
+                                                         DELETE (constraint prevented deletion)             32
+Example (2/4): Add CASCADE to ON DELETE Action in Grade Table
+
+
+ PRAGMA foreign_keys = OFF;                              INSERT INTO
+                                                                Grade
+ DROP TABLE Grade;
+                                                         VALUES
+
+ CREATE TABLE Grade(                                            (1, 'COMP1036', 35),
+
+      sID INTEGER NOT NULL,                                     (1, 'COMP1048', 50),
+
+      mCode CHAR(8) NOT NULL,                                   (2, 'COMP1048', 65),
+
+      grade INTEGER NOT NULL,                                   (2, 'COMP1038', 70),
+
+      PRIMARY KEY (sID, mCode),                                 (3, 'COMP1036', 35),
+
+      FOREIGN KEY (sID) REFERENCES Student(sID)                 (3, 'COMP1038', 65),
+
+          ON DELETE CASCADE,                                    (6, 'COMP1038', 55),
+
+      FOREIGN KEY (mCode) REFERENCES Module(mCode)              (6, 'COMP1099', 68);
+
+          ON DELETE CASCADE
+ );
+
+
+                                                                                       33
+Example (3/4): (Finally) We can DELETE a Student
+
+
+
+
+ PRAGMA foreign_keys = ON;                     SELECT * FROM Student;
+
+ DELETE FROM
+                                                        sID   firstName    lastName
+      Student
+ WHERE sID = 1;                                         2     Jane         Doe
+                                                        3     Mary         Jones
+                                                        4     Joe          Bloggs
+
+                                                   Table 19: The Student table after DELETE
+
+
+
+
+                                                                                              34
+Example (4/4): Caution! CASCADE will also DELETE the Grade!
+
+   SELECT * FROM Grade;
+
+
+                                       sID    mCode         grade
+
+                                          2   COMP1048         65
+                                          2   COMP1038         70
+                                          3   COMP1036         35
+                                          3   COMP1038         65
+                                         6    COMP1038         55
+                                         6    COMP1099         68
+
+      Table 20: The Grade table after DELETE from Student (!!). Practice caution when using CASCADE.
+
+
+
+
+                                                                                                       35
+Transactions
+Transactions
+
+
+
+
+      • A transaction is a sequence of SQL statements treated as a single unit.
+           • Either all of the statements are executed, or none of them are.
+      • Transactions ensure the database remains in a consistent state upon completion.
+           • For example, if a transaction updates two tables but one update fails, the database reverts to
+               its state before the transaction began.
+
+
+
+
+                                                                                                              36
+ACID Properties
+
+
+
+
+      • SQLite is a transactional database, guaranteeing that all transactions are ACID compliant:
+           • Atomic - When a transaction is committed, all changes are saved to the database.
+           • Consistent - Ensures the database is always in a valid state.
+           • Isolated - A pending transaction does not affect other transactions.
+           • Durable - Once committed, a transaction remains so, even in the event of a system failure.
+      • SQLite maintains ACID compliance for all transactions, even if interrupted by power failure
+        or system crash.
+
+
+
+
+                                                                                                          37
+Transaction Syntax
+
+
+      Ĺ Automatic Transaction Wrapping in SQLite
+
+      In SQLite, each standalone INSERT, UPDATE, or DELETE is automatically wrapped in an implicit
+      transaction, which is committed once the statement finishes. For more control, especially with
+      multiple statements, we can use BEGIN TRANSACTION; and COMMIT; explicitly to manage trans-
+      actions as a single unit.
+
+   BEGIN TRANSACTION;
+   -- SQL statements
+   COMMIT;
+
+
+
+
+       • BEGIN TRANSACTION starts the transaction.
+       • COMMIT commits the transaction, saving all changes to the database.
+       • If any SQL statement in the transaction fails, ROLLBACK can be used to undo all changes made
+             within the transaction:
+                • ROLLBACK;
+                                                                                                        38
+Example: A Successful Transaction
+
+
+
+ BEGIN TRANSACTION;                       SELECT * FROM Student;
+
+ INSERT INTO
+                                                  sID   firstName    lastName
+      Student
+ VALUES                                           2     Jane         Doe
+      (5, 'Jane', 'Smith');                       3     Mary         Jones
+                                                  4     Joe          Bloggs
+ -- Commit the changes to the database:
+                                                  5     Jane         Smith
+ COMMIT;
+                                          Table 21: The Student table after the
+                                          transaction has been committed
+
+
+
+
+                                                                                  39
+Example: Rolling Back a Transaction
+
+
+ BEGIN TRANSACTION;                         SELECT * FROM Student;
+
+ INSERT INTO
+                                                     sID   firstName     lastName
+      Student
+ VALUES                                              2     Jane          Doe
+      (6, 'Adam', 'Smith');                          3     Mary          Jones
+                                                     4     Joe           Bloggs
+ -- Rollback the changes to the database:
+                                                     5     Jane          Smith
+ ROLLBACK;
+                                            Table 22: The Student table after the
+                                            transaction. Note that the changes have been
+                                            rolled back, and the new student has not been
+                                            added.
+
+
+                                                                                            40
+References
+Learning Resources
+
+   Online Tutorials
+
+   These are clickable links to the online tutorials:
+
+      • Join Operators - https://www.sqlitetutorial.net/sqlite-join/
+      • Update - https://www.sqlitetutorial.net/sqlite-update/
+      • Delete - https://www.sqlitetutorial.net/sqlite-delete/
+      • Transactions - https://www.sqlitetutorial.net/sqlite-transaction/
+      • A Visual Explanation of SQL Joins -
+        https://blog.codinghorror.com/a-visual-explanation-of-sql-joins/
+
+   Textbooks and Documentation
+
+      • Chapter 5 and 22 of the Databases textbook.
+      • SQLite Transactions - https://www.sqlite.org/lang_transaction.html
+      • SQLite Joins - https://www.sqlite.org/syntax/join-operator.html      41
+Reference Materials
+
+
+
+
+   Mohan, C., Haderle, D., Lindsay, B., Pirahesh, H., & Schwarz, P. (1992). ARIES: A transaction recovery
+      method supporting fine-granularity locking and partial rollbacks using write-ahead logging.
+      ACM Transactions on Database Systems (TODS), 17(1), 94–162.
+
+
+
+
+                                                                                                            42
+

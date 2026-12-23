@@ -1,0 +1,9 @@
+// StockFlow helper: SfZero16
+// out = 1 when the 16-bit input is exactly zero (used for divZero detection).
+CHIP SfZero16 {
+    IN in[16];
+    OUT out;
+    PARTS:
+    SfNeq0(in=in, out=notZero);
+    Not(in=notZero, out=out);
+}

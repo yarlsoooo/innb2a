@@ -1,0 +1,6 @@
+﻿== _dev\fig\out\all.pdf
+  ok: objects: 27
+  ok: pages: 10
+  ok: MediaBox(pt): ['1683.8 x 1190.5']
+  ok: content operators: 30939
+  PASS

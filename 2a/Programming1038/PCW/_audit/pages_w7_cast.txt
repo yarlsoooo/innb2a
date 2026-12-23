@@ -1,0 +1,186 @@
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 15 ================
+    1. Structure and Assignment operator
+     The values of a structure variable can
+      be assigned to another structure
+      variable of the same type using the
+      assignment operator.
+     No piecemeal copy is needed .
+
+
+2025.11.17   COMP1038.PGA: Structures   Slide: 15
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 16 ================
+    Structure and Assignment operator
+
+
+
+
+                             Member-by-member copy
+
+               Copying all the elements at one go
+
+
+
+
+2025.11.17       COMP1038.PGA: Structures            Slide: 16
+
+
+
+================ COMP1038.PGA.W7L1,2,3.Structures.txt PAGE 24 ================
+   Passing address of a structure variable
+
+
+
+
+                 Passing structure pointer
+
+                                     Called function
+
+
+
+
+2025.11.17     COMP1038.PGA: Structures                Slide: 24
+
+
+
+================ L02-1_CProgram.txt PAGE 11 ================
+Useful escape sequences
+
+Sequence    Meaning
+
+\n          New line: move to the start of the next line
+
+\t          Tab: jump to the next tab stop
+
+\a          Alert: make a beep
+
+\\          Print a backslash
+
+\"          Print a double quote
+
+
+                                                           11 / 24
+
+
+
+================ L02-1_CProgram.txt PAGE 13 ================
+Comments explain your intent
+ comments.c
+
+/* Block comment: can span                          /* ... */
+   several lines */
+                                                    Many lines
+int i = 10 % 3;   // remainder is 1
+
+// Single-line comment
+return 0;                                           // ...
+                                                    One line
+
+
+
+ Good comments say why the code exists, not what each symbol does.
+
+                                                                     13 / 24
+
+
+
+================ Lec03-3_simple_algorithms.txt PAGE 37 ================
+Type Casting
+• Convert the type of an expression to another
+  type
+
+• (data_type) expression
+
+• float a, b, c = 2.34;
+  b = (int)(c+4.6)
+                           b is 6
+
+                                                 37 / 42
+
+
+
+================ Lec03-3_simple_algorithms.txt PAGE 38 ================
+Explicit Type Conversions
+• Implicit type conversion
+  float f;
+                             Same result, but for explicit
+  int i;                     type conversion the reader
+  i = f;                     knows for sure that it was
+                             intentional!!
+• Explicit type conversion
+  float f;
+  int i;
+  i = (int) f;
+
+                                                             38 / 42
+
+
+
+================ Lec03-3_simple_algorithms.txt PAGE 35 ================
+Binary Search: new solution, what do you think?
+
+                                                      if (index == -1)
+#include <stdio.h>                                       printf("Not found! %d isn't present in the list.\n", search);
+int binarySearch(int a[], int s, int e, int f);         else
+                                                         printf("%d is present at location %d.\n", search, index +
+int main(void)                                        1);
+{
+  int c, first, last, n, search, array[100], index;       return 0;
+                                                      }
+ printf("Enter number of elements\n");
+ scanf("%d", &n);                                     int binarySearch(int a[], int s, int e, int f) {
+                                                       int m;
+ printf("Enter %d integers\n", n);
+                                                          if (s > e) // Not found
+ for (c = 0; c < n; c++)                                     return -1;
+  scanf("%d", &array[c]);
+                                                          m = (s + e)/2;
+ printf("Enter value to find\n");
+ scanf("%d", &search);                                    if (a[m] == f) // element found
+                                                            return m;
+ first = 0;                                               else if (f > a[m])
+ last = n - 1;                                              return binarySearch(a, m+1, e, f);
+                                                          else
+ index = binarySearch(array, first, last, search);          return binarySearch(a, s, m-1, f);
+                                                      }
+                                                                                                                35 / 42
+
+
+
+================ Lec03-1_arrays.txt PAGE 9 ================
+char Type
+• A character in the ASCII set is represented by an
+  integer between 0 and 127
+• char ch;
+  ch = 'A'; Char = A and its ASCII code is 65
+  printf("Char = %c and its ASCII code is %d\n", ch,
+  ch);             First ch prints character A, the second
+  ch++;            ch prints ASCII value of A which is 65
+  printf("Char = %c and its ASCII code is %d\n", ch,
+  ch);             First ch prints character B, the second
+                     ch prints ASCII value of B which is 66
+                Char = B and its ASCII code is 66
+                                                              9 / 29
+
+
+
+================ Lec03-1_arrays.txt PAGE 20 ================
+String                                               ASCII code for ‘\0’ is 0
+                                                     ASCII code for 0 is 48!!
+
+• A series of characters that end with a special
+  character, the null character, ‘\0’
+• e.g., “message” requires 8 bytes (7 character
+  + null character)
+• char str[8];                             Could get unpredicted
+                                           results if no space for ‘\0’
+
+• char str[8] = "message";
+• char str[] = "message";
+• char str[] = {'m', 'e', 's', 's', 'a', 'g', 'e', '\0'};
+                                                                            20 / 29
+
+

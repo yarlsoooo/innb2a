@@ -1,0 +1,190 @@
+                                                                            COMP1048-E1
+
+
+
+
+Faculty of Science and Engineering
+
+A Level 2 Module COMP1048 Autumn 2024/25
+
+Databases and Interfaces
+
+
+Instructions:
+
+Time allowed: Two Hours
+
+Answer ALL questions
+
+Candidates may complete the front cover of their answer book and sign their desk
+card. DO NOT turn the examination paper over until instructed to do so.
+
+Permitted resources:
+
+Those whose first language is not English may use a standard translation dictionary to
+translate between that language and English provided that neither language is the
+subject of this examination.
+
+No calculators are permitted in this examination.
+
+Prohibited resources:
+
+All other dictionaries, including subject specific translation dictionaries and electronic
+dictionaries. Electronic devices capable of storing and retrieving text.
+
+Exam Papers must not be removed from the examination venue
+
+
+
+
+COMP1048-E1
+                                                                                 Turn over
+                       SECTION A – Web Programming [15 Marks]
+
+1. Name a client-side programming language that enables dynamic interactions on web
+pages.
+                                                                          [1 Mark]
+
+2. In one or two sentences, explain the primary differences between CSS and HTML.
+Include a simple example to support your answer.
+                                                                        [2 Marks]
+
+3. Write the HTML code required to create a webpage with the following specifications:
+
+   •   The page title should be "Welcome to UNNC".
+   •   The page body should include an image of the UNNC clock tower. Assume the image
+       file is in the same directory as the HTML file and named – "unnc-clock-tower.jpg".
+   •   Provide appropriate alternative text for the image to ensure accessibility.
+   •   When the image is clicked by the user, they should be navigated to:
+       "https://www.nottingham.edu.cn" in their web browser.
+
+Make sure to structure your HTML document correctly, including the necessary tags for
+both the head and body sections.
+                                                                          [5 Marks]
+
+4. Consider the following HTML form, which university staff can use to check if a
+specified student is enrolled in a particular module:
+
+                   <form action="/enrolled" method="post">
+                     <label for="studentId">Student ID:</label>
+                     <input type="text" id="studentId" name="sid">
+                     <label for="moduleCode">Module Code:</label>
+                     <input type="text" id="moduleCode" name="mcode">
+                     <input type="submit" value="Check">
+                   </form>
+
+Using Python with Flask and the standard sqlite3 library, write Python code that:
+
+   •   Retrieves the student ID and module code values posted from the HTML form.
+   •   Checks that both the Student ID and Module Code values have been provided. If
+       not, return the text: "Student ID and Module code must be provided."
+   •   Connects to the "students.db" SQLite database file, which is in the same directory
+       as the python source file.
+   •   Queries the Enrolment table to see if there exists a row containing the combination
+       of the provided student ID and module code.
+           o If an entry exists, return the text: "Student is enrolled."
+           o If not, return the text: "Student not enrolled."
+   •   Your solution should take steps to reduce the risk of SQL injection attacks.
+
+The Enrolment table consists of three columns: ID, studentID and moduleCode. A record
+(row) combining a unique ID, studentID, and moduleCode is indicative that the specified
+student is enrolled in that module. Otherwise, the student is not enrolled in that module.
+You can assume the table contains valid and complete enrolment data.
+                                                                                [7 Marks]
+                                              3                             COMP1048
+              SECTION B – Relational Database Design Theory and DBMS [15 Marks]
+
+Consider the following relations:
+
+Seller                                                          Sale
+
+  sID       sName                                                 sID     pID         quantity
+  1         Alan                                                  1       1           10
+  2         Bob                                                   1       3           100
+  3         Carl                                                  2       2           1000
+                                                                  2       3           10000
+Product
+                                                                  3       1           1
+                                                                  3       2           2
+  pID         pName                   price                       3       3           5
+  1           Desk                    100
+  2           Eraser                  5
+  3           Folder                  10
+
+1. Write down the results of the following relational algebra expressions. If an expression
+is not valid, please explain the reason why.
+
+      a) 𝜋sID = 1 and quantity > 100(Sale)
+                                                                                                                    [1 Mark]
+
+      b) 𝜋sName (Seller ⋈ 𝜎quantity > 1000(Sale))
+                                                                                                                    [2 Marks]
+
+      c) 𝜋sName (Seller ⋈ 𝜎quantity < 200 and pID=3(Sale)) ∩ 𝜋sName (Seller ⋈ 𝜎quantity > 100 and pID = 2 (Sale))
+                                                                                                                    [3 Marks]
+
+2. What is the output of the following SQL query:
+
+                   SELECT sName, pName, MAX(quantity) AS 'Sold'
+
+                   FROM Sale NATURAL JOIN Seller NATURAL JOIN Product
+
+                   GROUP BY sID
+
+                   ORDER BY sID DESC;
+
+                                                                                                                    [2 marks]
+
+3. Write a SQL query to list the names of all sellers along with the total sales revenue they
+   have generated from the sales of all products.
+                                                                                     [4 marks]
+
+
+4. In three to five sentences, describe the three levels of the ANSI/SPARC architecture.
+                                                                                   [3 marks]
+                        SECTION C – SQL and ER Design [20 marks]
+
+You are asked to design a database for the Olympic games in Paris. The following are how the
+data are organised:
+
+   •   The Olympic games programme consists of different sports, e.g., Athletics, and
+       Swimming. Each sport is then broken down into different events, e.g., Men’s 100m
+       Sprint.
+   •   The participants of the Olympic games are nations, each of which sends athletes to
+       participate in different sports/events.
+   •   All athletes who attend the Olympics have a nationality, name, registration number,
+       gender and birth information.
+   •   It is possible for one athlete to compete in multiple events, and each event should have
+       multiple athletes competing in it.
+   •   At the end of an event, medals are awarded to the athletes who finish first, second, and
+       third in each event. For simplicity, we do not consider team sports, e.g., football. We also
+       do not consider any other rankings other than the first, second and third.
+
+Using the above description, answer the following questions. Note, it is expected that you make
+reasonable assumptions, based on your real-life experience and knowledge, in the design and
+implementation of this database. An assumption for this problem could be that no two nations
+share the same name. Please list all assumptions made in the design of your database.
+
+
+1. Draw the Entity Relationship Diagram (ERD) for the Olympic Games. Draw all entities,
+   attributes, and the cardinalities between entities. All M:M relationships must be reduced to
+   1:M relationships.
+                                                                                     [8 Marks]
+
+2. Write the necessary SQL code to represent your database design in a modern DBMS
+   system. State primary keys and referential integrity constraints. Sensible referential
+   integrity constraints should be assumed if they are not clearly described in the problem
+   description.
+                                                                                     [8 Marks]
+
+3. Please write the necessary SQL to list the names of the three countries that won most gold
+   medals. The results should be ordered by number of medals (descending order), and then
+   by country name (descending order). Only three country names should be listed in the
+   result.
+                                                                              [4 Marks]
+
+
+
+
+                                                                                              End
+

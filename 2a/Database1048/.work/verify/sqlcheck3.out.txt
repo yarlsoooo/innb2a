@@ -1,0 +1,105 @@
+SQLite version: 3.53.1
+
+========================================================================
+## NULL aggregate / NOT IN / three-valued logic
+========================================================================
+
+>>> [COUNT(*) COUNT(x) SUM(x) AVG(x)]
+SQL: SELECT COUNT(*) AS rows_all, COUNT(x) AS non_null, SUM(x) AS s, AVG(x) AS a FROM Demo
+OUT: [(3, 2, 3, 1.5)]
+
+>>> [NOT IN (1) without NULL]
+SQL: SELECT * FROM Demo WHERE x NOT IN (1)
+OUT: [(2,)]
+
+>>> [NULL = NULL unaliased]
+SQL: SELECT NULL = NULL, NULL IS NULL
+OUT: [(None, 1)]
+
+========================================================================
+## HAVING/aggregate misuse in WHERE + DISTINCT COUNT variants
+========================================================================
+
+>>> [aggregate in WHERE]
+SQL: SELECT mCode FROM Grade WHERE AVG(grade) >= 20
+ERROR: OperationalError: misuse of aggregate function AVG()
+
+>>> [DISTINCT COUNT(mCode)]
+SQL: SELECT DISTINCT COUNT(mCode) FROM Grade
+OUT: [(3,)]
+
+>>> [COUNT(DISTINCT mCode)]
+SQL: SELECT COUNT(DISTINCT mCode) FROM Grade
+OUT: [(2,)]
+
+>>> [ORDER BY alias]
+SQL: SELECT mCode AS m, AVG(grade) AS a FROM Grade GROUP BY mCode ORDER BY a DESC
+OUT: [('B', 20.0), ('A', 20.0)]
+
+========================================================================
+## integer division + LIKE case sensitivity
+========================================================================
+
+>>> [7/2]
+SQL: SELECT 7/2
+OUT: [(3,)]
+
+>>> [7.0/2]
+SQL: SELECT 7.0/2
+OUT: [(3.5,)]
+
+>>> ['John S' LIKE 'j%']
+SQL: SELECT 'John S' LIKE 'j%'
+OUT: [(1,)]
+
+>>> ['John S' = 'john s']
+SQL: SELECT 'John S' = 'john s'
+OUT: [(0,)]
+
+>>> [division by zero]
+SQL: SELECT 7/0
+OUT: [(None,)]
+
+========================================================================
+## DEFAULT vs explicit NULL
+========================================================================
+
+>>> [omitted vs explicit NULL]
+SQL: SELECT * FROM D
+OUT: [(1, 1), (2, None)]
+
+========================================================================
+## SELECT Student.sID FROM Student, Grade (qualified ambiguous resolved)
+========================================================================
+
+>>> [qualified ambiguous]
+SQL: SELECT Student.sID FROM Student, Grade
+OUT: []
+
+========================================================================
+## L7: FK references non-unique column -> error message
+========================================================================
+
+>>> [insert child referencing non-unique column]
+SQL: INSERT INTO C VALUES (1)
+ERROR: OperationalError: foreign key mismatch - "C" referencing "P"
+
+>>> [insert parent]
+SQL: INSERT INTO P VALUES (1,'a')
+OUT: []
+
+========================================================================
+## L10: ON DELETE SET NULL on nullable child
+========================================================================
+
+>>> [child after SET NULL]
+SQL: SELECT * FROM C
+OUT: [(1, None)]
+
+========================================================================
+## L8: multiple row insert count
+========================================================================
+
+>>> [after multi-row insert]
+SQL: SELECT * FROM Student
+OUT: [(1, 'John S', '1 Sun St', 1), (2, 'Joe B', '2 Bay St', 2), (3, 'Jane D', '3 Elm Rd', 3)]

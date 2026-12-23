@@ -1,0 +1,425 @@
+[P0][Normal] 你的任务
+
+[P1][Normal] 为校园自行车租赁服务台的一名工作人员编写一个C程序。这个人是程序的用户。每条记录描述一次自行车租赁，包含一个标识该次租赁的编号（其ID）以及自行车被租用的分钟数。程序启动时，用户输入记录数量，然后输入每条记录的ID和分钟数。程序从标准输入读取这些文本，标准输入通常接收用户在终端中输入的内容。
+
+[P2][Normal] 
+
+[P3][Normal] 检查初始记录后，程序打印一份报告。然后用户可以查找、更新、添加或删除记录，打印另一份报告，或退出。报告列出记录、其租赁费用和总费用。后续命令必须使用已经做出的任何更改。
+
+[P4][Normal] 
+
+[P5][Normal] [R01] 用C编写程序。你可以选择数据结构、函数和算法。从标准输入读取并写入标准输出，标准输出通常在终端中显示文本。标签[R01]、[R02]等标识要求；不要打印它们。
+
+[P6][Normal] 
+
+[P7][Normal] 输入和记录
+
+[P8][Normal] [R02] 用户输入由空格、制表符或换行分隔的数字和命令字母。按空格键、Tab键或Enter键来分隔项目。允许多个分隔符（例如，两个项目之间可以有多个空格），包括输入之前或之后。记录和命令不必各占单独行，最后一项也不必以换行结束。
+
+[P9][Normal] 
+
+[P10][Normal] 保证提供的每个数字都有一个可选的+或-号，紧接着是1到10个十进制数字，值从-2147483648到2147483647。允许前导零：+0010表示10，-0011表示-11。
+
+[P11][Normal] 
+
+[P12][Normal] 注意，我们不会使用其他数字格式或分隔符字符来测试你的程序。因此，你不需要检查这些格式保证。但是，你仍然必须检查（验证）其他项目，例如记录数量、ID、租赁时长、重复ID和存储容量。你还必须按R16所述处理缺失输入。
+
+[P13][Normal] 
+
+[P14][Normal] [R03] 每条记录有两个整数值：ID从1000到9999，租赁时长从1到600分钟；你的程序最多应存储20条记录，不得有重复ID；初始记录数量n必须从0到20。
+
+[P15][Normal] 
+
+[P16][Normal] [R04] 你的程序应首先读取n。如果它超出0到20，打印：
+
+[P17][Normal] 
+
+[P18][Normal] Invalid count.
+
+[P19][Normal] 
+
+[P20][Normal] 然后从main()返回1并结束。否则，读取n对数字，每对顺序为ID然后分钟数。对于每一对，先读取两个数字，然后按以下顺序检查这些条件：
+
+[P21][Normal] 
+
+[P22][Normal] ID超出1000到9999。打印：
+
+[P23][Normal] Invalid ID.
+
+[P24][Normal] 
+
+[P25][Normal] 分钟数超出1到600。打印：
+
+[P26][Normal] Invalid duration.
+
+[P27][Normal] 
+
+[P28][Normal] ID已在较早的初始记录中读取过。打印：
+
+[P29][Normal] Duplicate ID.
+
+[P30][Normal] 
+
+[P31][Normal] 在第一个初始数据错误处，只打印该错误行并从main()返回1。不要打印报告或处理后续输入。一旦所有初始记录有效，打印第一份报告。如果n = 0，打印空报告。示例见本文档后面。然后读取一条命令及其所有必需值，处理它，并在读取下一条命令之前打印结果。不要等到Q（即“退出”命令）才打印先前结果。
+
+[P32][Normal] 
+
+[P33][Normal] 费用和报告
+
+[P34][Normal] [R05] 定价规则是为本课程作业虚构的。每个已开始的30分钟区块收费150分，每次租赁最高1200分。1元等于100分；金额以元（CNY）显示。因此30分钟收费1.50元，31分钟收费3.00元，任何从211到600分钟的时长收费12.00元。
+
+[P35][Normal] 
+
+[P36][Normal] 对于有效时长m，区块数为(m + 29) / 30，使用整数除法。乘以150并应用1200分上限。报告总额是当前存储记录费用之和。
+
+[P37][Normal] 
+
+[P38][Normal] [R06] 每份报告具有以下格式。替换尖括号中的值；不要打印尖括号。每条存储记录重复一次记录行。对于没有记录的情况，只打印标题和Total: CNY 0.00。
+
+[P39][Normal] 
+
+[P40][Normal] ID Minutes Charge
+
+[P41][Normal] <id> <minutes> <charge>
+
+[P42][Normal] Total: CNY <total>
+
+[P43][Normal] 
+
+[P44][Normal] 按存储顺序列出记录。最初这是它们的输入顺序。更新保持相同位置；添加放在末尾；删除保持其余记录的相对顺序。打印报告不得更改记录或其顺序。
+
+[P45][Normal] 
+
+[P46][Normal] [R07] 使用所示的精确措辞、大小写、标点和单个空格。以十进制打印整数，不带+号或前导零，金额恰好两位小数。每行输出以一个换行（\n）结束。不要添加提示、菜单、空行、前导或尾随空格，也不要在标准错误（单独的错误输出通道）上输出文本。
+
+[P47][Normal] 
+
+[P48][Normal] 命令
+
+[P49][Normal] [R08] 按提供的顺序读取命令。每条命令是一个字母。识别的字母是大写F、U、A、D、R和Q。下面的格式显示所有必需值；我们的测试不会包含带额外值的命令，例如F 1234 30，也不会使用标点符号作为命令，例如?或!。按R02所述分隔字母和值，因此F1234不是有效输入格式。
+
+[P50][Normal] 
+
+[P51][Normal] 对于F、U、A和D，在检查它们之前读取所有必需值。按所述顺序应用检查，并只打印第一个错误。如果命令未通过值检查，保持记录不变并继续下一条命令。缺失输入遵循R16。
+
+[P52][Normal] 
+
+[P53][Normal] 我们不会测试带额外参数的命令。
+
+[P54][Normal] 
+
+[P55][Normal] [R09] F id — 查找记录
+
+[P56][Normal] 
+
+[P57][Normal] 首先检查ID范围；如果无效，打印：
+
+[P58][Normal] Invalid ID.
+
+[P59][Normal] 
+
+[P60][Normal] 否则，搜索该ID；如果不存在，打印：
+
+[P61][Normal] Not found.
+
+[P62][Normal] 
+
+[P63][Normal] 否则，使用找到的记录值打印以下行，不更改记录：
+
+[P64][Normal] Found: <id> <minutes> <charge>
+
+[P65][Normal] 
+
+[P66][Normal] [R10] U id minutes — 更新记录
+
+[P67][Normal] 
+
+[P68][Normal] 如果ID超出其范围，打印：
+
+[P69][Normal] Invalid ID.
+
+[P70][Normal] 
+
+[P71][Normal] 否则，检查分钟数；如果超出其范围，打印：
+
+[P72][Normal] Invalid duration.
+
+[P73][Normal] 
+
+[P74][Normal] 否则，查找该ID；如果不存在，打印：
+
+[P75][Normal] Not found.
+
+[P76][Normal] 
+
+[P77][Normal] 否则，更改时长，重新计算费用并打印：
+
+[P78][Normal] Updated: <id> <minutes> <charge>
+
+[P79][Normal] 
+
+[P80][Normal] 如果新时长与该ID已存储的时长相同，仍然将更新视为成功。打印上面显示的Updated消息，并将记录保持在同一位置。
+
+[P81][Normal] 
+
+[P82][Normal] [R11] A id minutes — 添加记录
+
+[P83][Normal] 
+
+[P84][Normal] 如果ID超出其范围，打印：
+
+[P85][Normal] Invalid ID.
+
+[P86][Normal] 
+
+[P87][Normal] 否则，检查分钟数；如果超出其范围，打印：
+
+[P88][Normal] Invalid duration.
+
+[P89][Normal] 
+
+[P90][Normal] 否则，检查该ID是否已存储；如果是，打印：
+
+[P91][Normal] Duplicate ID.
+
+[P92][Normal] 
+
+[P93][Normal] 否则，如果已经存储20条记录，打印：
+
+[P94][Normal] Capacity reached.
+
+[P95][Normal] 
+
+[P96][Normal] 否则，在末尾添加该记录并打印：
+
+[P97][Normal] Added: <id> <minutes> <charge>
+
+[P98][Normal] 
+
+[P99][Normal] [R12] D id — 删除记录
+
+[P100][Normal] 
+
+[P101][Normal] 首先检查ID范围；如果无效，打印：
+
+[P102][Normal] Invalid ID.
+
+[P103][Normal] 
+
+[P104][Normal] 否则，搜索该ID；如果不存在，打印：
+
+[P105][Normal] Not found.
+
+[P106][Normal] 
+
+[P107][Normal] 否则，删除该记录并打印：
+
+[P108][Normal] Deleted: <id>
+
+[P109][Normal] 
+
+[P110][Normal] 删除记录会为后续添加腾出空间。如果被删除的ID再次添加，它放在末尾。
+
+[P111][Normal] 
+
+[P112][Normal] [R13] R — 打印报告
+
+[P113][Normal] 
+
+[P114][Normal] 打印R06所述报告。成功的F、U、A和D命令只打印其响应行，不打印报告。
+
+[P115][Normal] 
+
+[P116][Normal] [R14] Q — 退出
+
+[P117][Normal] 
+
+[P118][Normal] 打印：
+
+[P119][Normal] Goodbye.
+
+[P120][Normal] 
+
+[P121][Normal] 然后立即结束并从main()返回0。忽略任何剩余输入。R和Q不接受值。
+
+[P122][Normal] 
+
+[P123][Normal] [R15] 任何其他字母
+
+[P124][Normal] 
+
+[P125][Normal] 任何其他从A到Z或从a到z的单个字母不接受参数。打印：
+
+[P126][Normal] Invalid command.
+
+[P127][Normal] 
+
+[P128][Normal] 保持记录不变并继续下一条命令。小写字母不执行大写命令；q不退出。
+
+[P129][Normal] 
+
+[P130][Normal] 我们不会测试这些无效命令带额外参数的情况。
+
+[P131][Normal] 
+
+[P132][Normal] [R16] 缺失输入
+
+[P133][Normal] 
+
+[P134][Normal] 如果程序在等待必需数字或下一条命令时输入结束，打印：
+
+[P135][Normal] Input error.
+
+[P136][Normal] 
+
+[P137][Normal] 然后从main()返回1。保留已经打印的任何输出。返回值不打印。
+
+[P138][Normal] 
+
+[P139][Normal] EOF代表“文件结束”。读取标准输入时，它表示没有更多输入可用。在默认Ubuntu终端设置下，在空行按Ctrl+D（按住Ctrl并按D）表示输入结束。
+
+[P140][Normal] 
+
+[P141][Normal] 单独按Enter不会结束输入。使用Q正常结束。
+
+[P142][Normal] 
+
+[P143][Normal] 例如，在初始报告之后，输入U 99并按Enter。然后在不输入分钟数的情况下按Ctrl+D。程序必须在检查ID范围之前打印：
+
+[P144][Normal] Input error.
+
+[P145][Normal] 
+
+[P146][Normal] 你可以假设提供的每个整数都是完整的；它永远不会在中间被截断。
+
+[P147][Normal] 
+
+[P148][Normal] 示例
+
+[P149][Normal] 输入是提供给程序的文本；输出是程序精确打印的内容。不要打印标签Input或Output，也不要将输入复制到输出。
+
+[P150][Normal] 
+
+[P151][Normal] 输入
+
+[P152][Normal] text
+
+[P153][Normal] 复制
+
+[P154][Normal] 下载
+
+[P155][Normal] 2
+
+[P156][Normal] 4102 30
+
+[P157][Normal] 3001 31
+
+[P158][Normal] F 4102
+
+[P159][Normal] U 4102 61
+
+[P160][Normal] D 3001
+
+[P161][Normal] A 5200 600
+
+[P162][Normal] R
+
+[P163][Normal] Q
+
+[P164][Normal] 示例1 查找、更新、删除和添加
+
+[P165][Normal] 输出
+
+[P166][Normal] text
+
+[P167][Normal] 复制
+
+[P168][Normal] 下载
+
+[P169][Normal] ID Minutes Charge
+
+[P170][Normal] 4102 30 1.50
+
+[P171][Normal] 3001 31 3.00
+
+[P172][Normal] Total: CNY 4.50
+
+[P173][Normal] Found: 4102 30 1.50
+
+[P174][Normal] Updated: 4102 61 4.50
+
+[P175][Normal] Deleted: 3001
+
+[P176][Normal] Added: 5200 600 12.00
+
+[P177][Normal] ID Minutes Charge
+
+[P178][Normal] 4102 61 4.50
+
+[P179][Normal] 5200 600 12.00
+
+[P180][Normal] Total: CNY 16.50
+
+[P181][Normal] 最终报告使用4102更新后的时长，省略已删除的记录3001，并包含新记录5200。main()的返回值：0。
+
+[P182][Normal] 
+
+[P183][Normal] 输入
+
+[P184][Normal] text
+
+[P185][Normal] 复制
+
+[P186][Normal] 下载
+
+[P187][Normal] 0
+
+[P188][Normal] F 1234
+
+[P189][Normal] Q
+
+[P190][Normal] 示例2 无初始记录
+
+[P191][Normal] 输出
+
+[P192][Normal] text
+
+[P193][Normal] 复制
+
+[P194][Normal] 下载
+
+[P195][Normal] ID Minutes Charge
+
+[P196][Normal] Total: CNY 0.00
+
+[P197][Normal] Not found.
+
+[P198][Normal] Goodbye.
+
+[P199][Normal] main()的返回值：0。
+
+[P200][Normal] 
+
+[P201][Normal] 示例3 无效初始数量
+
+[P202][Normal] 输入
+
+[P203][Normal] text
+
+[P204][Normal] 复制
+
+[P205][Normal] 下载
+
+[P206][Normal] -1
+
+[P207][Normal] 输出
+
+[P208][Normal] text
+
+[P209][Normal] 复制
+
+[P210][Normal] 下载
+
+[P211][Normal] Invalid count.
+
+[P212][Normal] main()的返回值：1。程序停止，不打印报告。

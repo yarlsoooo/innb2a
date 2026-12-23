@@ -1,0 +1,341 @@
+
+######################################################################
+## static => \bstatic\b
+  L02-2_Types.txt p6: 1 hit(s)
+      > int            long        register          return          short          signed    sizeof    static
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > short                   signed                    sizeof           static
+  Lec05-1_2_Functions_student_version.txt p54: 1 hit(s)
+      > Header files · Recursion (a function calling itself) · Scope of variables and static
+  Lec05-3_Scope_Recursion_student_version.txt p2: 1 hit(s)
+      > 4        Predict the scope and lifetime of local, global and static variables.
+  Lec05-3_Scope_Recursion_student_version.txt p4: 1 hit(s)
+      > static int n = 0;
+  Lec05-3_Scope_Recursion_student_version.txt p5: 1 hit(s)
+      > Scope and static
+  Lec05-3_Scope_Recursion_student_version.txt p23: 1 hit(s)
+      > extern                                                                    static
+  Lec05-3_Scope_Recursion_student_version.txt p24: 3 hit(s)
+      > static: a local variable with a memory
+      > static int i = 100;        /* created once */
+      > }                                                                                                 i is static: set up once, keeps its value.
+  Lec05-3_Scope_Recursion_student_version.txt p25: 3 hit(s)
+      > Local, global, static: side by side
+      > Local (auto)               Global                  static local
+      > Default to local variables. Use static when a function must remember something. Avoid mutable globals.
+  Lec05-3_Scope_Recursion_student_version.txt p31: 1 hit(s)
+      > 4        Local, global, static                         Default to local; static remembers; avoid mutable globals.
+  TOTAL lines with match: 14
+
+######################################################################
+## const => \bconst\b
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p17: 1 hit(s)
+      > double strtod(const char *str, char **endptr)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p18: 1 hit(s)
+      > double atof(const char *str)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p20: 1 hit(s)
+      > scanf returns EOF.                           int scanf(const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p21: 1 hit(s)
+      > that point.                         int sscanf(const char *str, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p24: 1 hit(s)
+      > int printf(const char *format, ...)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p25: 1 hit(s)
+      > int fprintf(FILE *stream, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p26: 1 hit(s)
+      > int sprintf(char *str, const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p27: 1 hit(s)
+      > int puts(const char *str);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p29: 1 hit(s)
+      > size_t strlen(const char *str)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p30: 2 hit(s)
+      > char *strcpy(char *dest, const char *src)
+      > char *strncpy(char *dest, const char *src, size_t n):
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p31: 2 hit(s)
+      > char *strcat(char *dest, const char *src)
+      > char *strncat(char *dest, const char *src, size_t n)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p32: 2 hit(s)
+      > strcmp(const char *str1, const char *str2)
+      > strncmp(const char *str1, const char *str2, size_t n):
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p33: 2 hit(s)
+      > char *strchr(const char *str, char c)
+      > char *strrchr(const char *str, char c)
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p34: 1 hit(s)
+      > char *strstr(const char *A, const char *B)
+  L02-2_Types.txt p6: 1 hit(s)
+      > auto           break           case            char           const        continue   default      do
+  L02-3_Iteration.txt p2: 1 hit(s)
+      > const and #define, with brackets
+  L02-3_Iteration.txt p25: 3 hit(s)
+      > const                                        #define
+      > const int NUM_MONTHS = 12;                   #define NUM_MONTHS 12    // no ;
+      > const                                        #define
+  L02-3_Iteration.txt p30: 1 hit(s)
+      > const and #define, with brackets
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > const                 continue                   default            do                 bool
+  Lec01-2_COverview_COMP1038_2026-27.txt p7: 1 hit(s)
+      > const int DAYS = 7;
+  Lec01-2_COverview_COMP1038_2026-27.txt p12: 1 hit(s)
+      > Never changes? Make it a constant: const double PI = 3.14159;
+  Lec04-1_Pointers.txt p39: 1 hit(s)
+      > const pointers · pointers and arrays · strings · pointer arithmetic
+  Lec04-2_Pointers.txt p1: 1 hit(s)
+      > const pointers, arrays and strings: how C walks through
+  Lec04-2_Pointers.txt p4: 2 hit(s)
+      > const pointers              Arrays and ptr + 1          Strings                       Practice
+      > ■   Read any const pointer declaration and say what is allowed
+  Lec04-2_Pointers.txt p5: 3 hit(s)
+      > Why const? A function that only needs to look
+      > void printArray(const int *a, int n)                 Least privilege
+      > You may not write in it. const is the librarian.
+  Lec04-2_Pointers.txt p6: 5 hit(s)
+      > One rule: where const sits around the star
+      > const BEFORE the star                             const AFTER the star
+      > const int *p                                      int *const p
+  Lec04-2_Pointers.txt p7: 3 hit(s)
+      > Pointer to const: it can move, but not write
+      > const int *ptr = &i;
+      > ✓ ptr = &j;                       ✗ *ptr = 30;          const int *               plain int
+  Lec04-2_Pointers.txt p8: 1 hit(s)
+      > const int *ptr = &i;      ‘*ptr’
+  Lec04-2_Pointers.txt p9: 4 hit(s)
+      > const pointer: it can write, but not move
+      > int *const ptr = &i;      // initialise here
+      > ✓ *ptr = 30;                     ✗ ptr = &j;          int *const                 plain int
+  Lec04-2_Pointers.txt p10: 2 hit(s)
+      > const pointer to const: the strictest
+      > const int *const ptr = &i;                 Least privilege taken to the maximum.
+  Lec04-2_Pointers.txt p11: 2 hit(s)
+      > int *p                 const int *p
+      > int *const p            const int *const p
+  Lec04-2_Pointers.txt p12: 2 hit(s)
+      > const int *p = &a;
+      > int *const q = &a;   Select every line that compiles: A, B, C, D.
+  Lec04-2_Pointers.txt p13: 2 hit(s)
+      > const int *p = &a;
+      > int *const q = &a;
+  Lec04-2_Pointers.txt p23: 1 hit(s)
+      > Tip: if you only read it, declare const char *p and the compiler
+  Lec04-2_Pointers.txt p24: 1 hit(s)
+      > int my_strlen(const char *s)   How it works
+  Lec04-2_Pointers.txt p36: 1 hit(s)
+      > int *const p = &a;                Hint: what exactly is const here?
+  Lec04-2_Pointers.txt p37: 2 hit(s)
+      > int *const p = &a;
+      > ■   A const pointer cannot move.
+  Lec04-2_Pointers.txt p38: 2 hit(s)
+      > 1      const before * protects the data     const int *p: the pointer moves, the data is read-only.
+      > 2      const after * protects the pointer   int *const p: stuck in place, data can change.
+  Lec04-3_Pointers.txt p2: 2 hit(s)
+      > const int *p;      Which one protects the   p. const before the star protects
+      > int *const q;
+  Lec04-3_Pointers.txt p3: 1 hit(s)
+      > const char *b[4] = {"Hearts", "Diamonds", "Clubs", "Spades"};
+  Lec04-3_Pointers.txt p6: 1 hit(s)
+      > const char *suit[4] = {"Hearts", "Diamonds", "Clubs", "Spades"};
+  Lec04-3_Pointers.txt p7: 1 hit(s)
+      > const char *s[4];                                       s is an array of 4 pointers to const char
+  Lec04-3_Pointers.txt p8: 1 hit(s)
+      > const char *suit[4] = {"Hearts", "Diamonds",
+  Lec04-3_Pointers.txt p10: 1 hit(s)
+      > char a[4][40]                                                            const char *b[4]
+  Lec04-3_Pointers.txt p11: 1 hit(s)
+      > const char *tmp = s[0];
+  Lec04-3_Pointers.txt p19: 2 hit(s)
+      > Addresses and pointers           const, arrays, strings              Lists and arithmetic
+      > ■   & and *                      ■   const before / after the star   ■   array of pointers: lists of strings
+  Lec05-3_Scope_Recursion_student_version.txt p2: 1 hit(s)
+      > 5        Explain how arrays reach a function, and use const to protect them.
+  Lec05-3_Scope_Recursion_student_version.txt p22: 1 hit(s)
+      > Constants that never change, e.g. const int N = 3;
+  Lec05-3_Scope_Recursion_student_version.txt p27: 3 hit(s)
+      > const: promise not to change it
+      > void show(const int a[], int n)
+      > If a function only reads an array, declare it const. The
+  Lec05-3_Scope_Recursion_student_version.txt p31: 1 hit(s)
+      > 5        An array argument is an address               The function edits the caller's array; use const to protect it.
+  TOTAL lines with match: 78
+
+######################################################################
+## continue => \bcontinue\b
+  L02-2_Types.txt p6: 1 hit(s)
+      > auto           break           case            char           const        continue   default      do
+  L02-3_Iteration.txt p2: 1 hit(s)
+      > break leaves the loop, continue skips a pass
+  L02-3_Iteration.txt p3: 1 hit(s)
+      > 3   break and continue
+  L02-3_Iteration.txt p16: 1 hit(s)
+      > 3   break and continue
+  L02-3_Iteration.txt p20: 1 hit(s)
+      > 3   break and continue
+  L02-3_Iteration.txt p21: 3 hit(s)
+      > break vs continue
+      > break                       continue
+      > break;                       continue;
+  L02-3_Iteration.txt p22: 2 hit(s)
+      > break or continue?
+      > break                                            continue
+  L02-3_Iteration.txt p30: 1 hit(s)
+      > break leaves the loop, continue skips a pass
+  Lec01-1_Introduction_COMP1038_2026-27.txt p7: 1 hit(s)
+      > If you fail this module, you cannot continue on your
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > const                 continue                   default            do                 bool
+  Lec05-1_2_Functions_student_version.txt p24: 1 hit(s)
+      > ■   The return address: where to continue after it
+  Lec05-3_Scope_Recursion_student_version.txt p8: 1 hit(s)
+      > #define MY_MATH_H                       /* define it now */             "if not defined": only continue if the name is new.
+  TOTAL lines with match: 15
+
+######################################################################
+## break => \bbreak\b
+  L02-1_CProgram.txt p18: 3 hit(s)
+      > // no break!                            /* falls through */
+      > break;                                  break;
+      > Rule: add break, or write a comment when you fall through on purpose.
+  L02-2_Types.txt p6: 1 hit(s)
+      > auto           break           case            char           const        continue   default      do
+  L02-2_Types.txt p27: 3 hit(s)
+      > break;
+      > statement(s);   break
+      > break;
+  L02-2_Types.txt p28: 4 hit(s)
+      > printf("Excellent!\n"); break;
+      > printf("Well done\n"); break;
+      > printf("You passed\n"); break;
+  L02-3_Iteration.txt p2: 1 hit(s)
+      > break leaves the loop, continue skips a pass
+  L02-3_Iteration.txt p3: 1 hit(s)
+      > 3   break and continue
+  L02-3_Iteration.txt p9: 1 hit(s)
+      > Infinite loops are bugs unless a break exits them.
+  L02-3_Iteration.txt p16: 1 hit(s)
+      > 3   break and continue
+  L02-3_Iteration.txt p20: 1 hit(s)
+      > 3   break and continue
+  L02-3_Iteration.txt p21: 3 hit(s)
+      > break vs continue
+      > break                       continue
+      > break;                       continue;
+  L02-3_Iteration.txt p22: 3 hit(s)
+      > break or continue?
+      > break                                            continue
+      > Where you place break matters. Code after it in the same pass is skipped.
+  L02-3_Iteration.txt p23: 2 hit(s)
+      > Using break: sentinel with average
+      > break;
+  L02-3_Iteration.txt p24: 1 hit(s)
+      > break;                                      quit = 1;
+  L02-3_Iteration.txt p29: 1 hit(s)
+      > 3   for (i = 1; i < 9; i++) { if (i % 3 == 0) break; }   // i ?
+  L02-3_Iteration.txt p30: 1 hit(s)
+      > break leaves the loop, continue skips a pass
+  Lec01-1_Introduction_COMP1038_2026-27.txt p26: 1 hit(s)
+      > 10-minute break
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > auto                    break                     case            char
+  Lec01-1_Introduction_COMP1038_2026-27.txt p38: 1 hit(s)
+      > Live demo: let's break it!
+  Lec01-2_COverview_COMP1038_2026-27.txt p14: 1 hit(s)
+      > the break puzzle, explained
+  Lec03-3_simple_algorithms.txt p32: 1 hit(s)
+      > printf("Enter number of elements\n");         break;
+  Lec03-3_simple_algorithms.txt p34: 1 hit(s)
+      > break;
+  Lec04-1_Pointers.txt p22: 1 hit(s)
+      > The sneaky one: spacing can break your code
+  TOTAL lines with match: 34
+
+######################################################################
+## scanf_ret_1 => scanf[^;\n]*(!=|==)\s*1|(!=|==)\s*1[^;\n]*scanf
+  TOTAL lines with match: 0
+
+######################################################################
+## scanf_assign => \w+\s*=\s*scanf\s*\(
+  L02-3_Iteration.txt p17: 1 hit(s)
+      > count = scanf("%d %d", &myInt1, &myInt2);   • count = 2: good input
+  L02-3_Iteration.txt p18: 1 hit(s)
+      > count = scanf("%d/%d/%d", &day, &month, &year);   The format must match
+  TOTAL lines with match: 2
+
+######################################################################
+## scanf_return_word => return value|returns? the number|number of .*read|how many
+  L02-3_Iteration.txt p13: 1 hit(s)
+      > Ask how many inputs first, then   Repeat until the user enters a stop
+  L02-3_Iteration.txt p17: 1 hit(s)
+      > return value
+  Lec01-1_Introduction_COMP1038_2026-27.txt p17: 1 hit(s)
+      > size           large                                   3. say how many each gets
+  Lec04-1_Pointers.txt p9: 1 hit(s)
+      > knows how many bytes to read.                                           64-bit systems.
+  Lec04-3_Pointers.txt p29: 1 hit(s)
+      > ptr -= 10;                                            Hint: how many bytes is 10 ints?
+  Lec05-1_2_Functions_student_version.txt p8: 2 hit(s)
+      > ■   Gives back zero or one output (the return value).
+      > printf and scanf both return values. We usually just
+  Lec05-1_2_Functions_student_version.txt p16: 1 hit(s)
+      > void introduction(void)            /* definition */                                              void result: there is no return value, so nothing
+  Lec05-1_2_Functions_student_version.txt p46: 1 hit(s)
+      > void double_it(int *n)                                          ■   No return value is needed.
+  TOTAL lines with match: 9
+
+######################################################################
+## EOF => \bEOF\b
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p20: 1 hit(s)
+      > scanf returns EOF.                           int scanf(const char *format, ...);
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p21: 1 hit(s)
+      > the function returns EOF                from which to read.        specifies how to interpret         to variables where the
+  COMP1038.PGA.W6L1,2.Characters_and_Strings.txt p27: 1 hit(s)
+      > returns EOF        want to print.
+  TOTAL lines with match: 3
+
+######################################################################
+## scanf_space_pctc => scanf\s*\(\s*"\s+%c
+  TOTAL lines with match: 0
+
+######################################################################
+## prototype => function prototype|prototype
+  Lec05-3_Scope_Recursion_student_version.txt p6: 1 hit(s)
+      > prototypes, constants, types.                              definitions that do the work.
+  TOTAL lines with match: 1
+
+######################################################################
+## typedef => \btypedef\b
+  COMP1038.PGA.W7L1,2,3.Structures.txt p35: 2 hit(s)
+      >  typedef
+      > ▪ Use typedef to create shorter type names
+  COMP1038.PGA.W7L1,2,3.Structures.txt p36: 1 hit(s)
+      > Put typedef at the start of your program.
+  COMP1038.PGA.W7L1,2,3.Structures.txt p37: 1 hit(s)
+      > typedef struct
+  COMP1038.PGA.W7L1,2,3.Structures.txt p38: 1 hit(s)
+      > typedef empoyee emp;
+  L02-2_Types.txt p6: 1 hit(s)
+      > struct         switch         typedef          union         unsigned          void    volatile   while
+  Lec01-1_Introduction_COMP1038_2026-27.txt p32: 1 hit(s)
+      > struct                   switch                   typedef           union
+  TOTAL lines with match: 7
+
+######################################################################
+## array_of_structs_param => struct\s+\w+\s+\w+\s*\[\s*\]
+  TOTAL lines with match: 0
+
+######################################################################
+## struct_tag => struct\s+\w+\s*\{|struct\s+\w+\s+\w+\s*[;,\[\)]
+  COMP1038.PGA.W7L1,2,3.Structures.txt p6: 1 hit(s)
+      > struct Student {
+  COMP1038.PGA.W7L1,2,3.Structures.txt p7: 2 hit(s)
+      > struct Student oneStud, Stud[66], *SPtr;
+      > struct Student {
+  COMP1038.PGA.W7L1,2,3.Structures.txt p8: 1 hit(s)
+      > struct book b1, b2, b3;
+  COMP1038.PGA.W7L1,2,3.Structures.txt p10: 1 hit(s)
+      > struct Student {
+  COMP1038.PGA.W7L1,2,3.Structures.txt p11: 1 hit(s)
+      > struct Student S2;
+  COMP1038.PGA.W7L1,2,3.Structures.txt p12: 1 hit(s)
+      > struct Student S1;
+  Lec05-3_Scope_Recursion_student_version.txt p10: 2 hit(s)
+      > struct point { int x, y; };                                                        #ifndef SHAPES_H
+      > struct point { int x, y; };
+  TOTAL lines with match: 9

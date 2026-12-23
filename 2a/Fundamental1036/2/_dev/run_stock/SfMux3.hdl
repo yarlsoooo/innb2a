@@ -1,0 +1,10 @@
+// StockFlow helper: SfMux3
+// 3-bit 2-way multiplexer: out = sel ? b : a.
+CHIP SfMux3 {
+    IN a[3], b[3], sel;
+    OUT out[3];
+    PARTS:
+    Mux(a=a[0], b=b[0], sel=sel, out=out[0]);
+    Mux(a=a[1], b=b[1], sel=sel, out=out[1]);
+    Mux(a=a[2], b=b[2], sel=sel, out=out[2]);
+}

@@ -1,0 +1,500 @@
+Control Statements: Iteration
+
+
+
+
+Control Statements: Iteration
+Lecture 2-3
+
+
+
+Nazia Anwar
+COMP1038 Programming and Algorithms | Autumn 2026
+
+
+                                                    1 / 30
+Learning objectives
+By the end of this lecture you will be able to:
+
+        Choose the right loop
+   1
+        for, while or do-while
+
+        Validate input
+   2
+        use the value returned by scanf
+
+        Control a loop
+   3
+        break leaves the loop, continue skips a pass
+
+        Name your constants
+   4
+        const and #define, with brackets
+
+                                                       2 / 30
+Where we are
+
+ 1   Control structures in C
+
+ 2   Return value of scanf
+
+ 3   break and continue
+
+
+
+
+                               3 / 30
+Three control structures
+
+  1   Sequence     2    Selection   3    Iteration
+ • statement 1    • if              • while
+ • statement 2    • if ... else     • do ... while
+                  • switch          • for
+
+
+
+
+ Run in order     Choose a path     Repeat
+
+
+                                                     4 / 30
+Why loops? Do not repeat yourself
+ repeated code                                   loop
+
+printf("Enter: ");                              for (counter = 0; counter < 2; counter++)
+scanf("%d", &input);                            {
+sum = sum + input;                                  printf("Enter: ");
+                                                    scanf("%d", &input);
+                                                    sum = sum + input;
+printf("Enter: ");
+                                                }
+scanf("%d", &input);
+sum = sum + input;
+
+
+
+
+ Change 2 to 10 and the loop handles ten inputs. The copy-paste version needs ten copies.
+
+                                                                                     5 / 30
+The for loop
+ syntax
+                                       initialisation
+for (init; condition; update)
+{
+    /* statements */
+}                                       condition?      false
+
+
+                                               true
+Part              When
+initialisation    once, at the start    loop body
+
+condition         before every pass
+                                                          back to
+update            after every pass        update
+                                                          test
+
+
+                                                         6 / 30
+for example: sum of inputs
+ for_sum.c                                      run
+
+#include <stdio.h>                              Enter: 4
+int main(void)                                  Enter: 6
+{                                               Sum is 10
+    int counter = 0;
+    int input = 0;
+    int sum = 0;
+    for (counter = 0; counter < 2; counter++)
+    {
+        printf("Please enter an input: ");
+        scanf("%d", &input);
+        sum = sum + input;                      Trace
+    }
+    printf("Sum is %d\n", sum);                 pass 1: sum = 4; pass 2: sum
+    return 0;                                   = 10
+}
+
+                                                                      7 / 30
+for loop patterns
+
+Goal                   Code
+
+1 to 100, step 1       for (i = 1; i <= 100; ++i)
+
+100 down to 1          for (i = 100; i >= 1; --i)
+
+7 to 77, step 7        for (i = 7; i <= 77; i += 7)
+
+20 down to 2, step 2   for (i = 20; i >= 2; i -= 2)
+
+2, 5, 8 ... 17         for (j = 2; j <= 17; j += 3)
+
+44, 33 ... 0           for (j = 44; j >= 0; j -= 11)
+
+                                                       8 / 30
+Omitting expressions
+
+Code                                            Behaviour
+
+for (; a < 5; a++)                              no initialisation: a set earlier
+
+for (a = 0; a < 5;) { a++; }                    update inside the body
+
+for (a = 0; ; a++)                              no condition: infinite loop
+
+for (;;)                                        infinite loop
+
+for (; a < 5; )                                 same as while (a < 5)
+
+
+ Infinite loops are bugs unless a break exits them.
+
+                                                                                   9 / 30
+while and do-while
+ while: test first     do-while: test last
+
+while (test)           do
+{                      {
+    /* statements */       /* statements */
+}                      } while (test);
+
+
+
+ while                 do-while
+ Zero or more passes   One or more passes. Note the ; after
+                       while(test).
+
+
+                                                       10 / 30
+while example: counting loop
+ while_sum.c
+
+while (counter < 2)                                             Three jobs
+{
+    printf("Please enter an input: ");                          init before, test in ( ), update
+    scanf("%d", &input);                                        inside.
+    sum = sum + input;
+    counter = counter + 1;
+}
+                                                                Forget the update?
+                                                                Infinite loop!
+
+
+ for keeps all three jobs on one line, so it is harder to forget one.
+
+                                                                                              11 / 30
+do-while example: stop on 0 or less
+ sentinel.c                                                run
+
+do                                                         Enter: 1
+{                                                          Enter: 2
+     printf("Enter a number: ");                           Enter: 0
+     scanf("%d", &input);
+                                                           Sum is 3
+    if (input > 0)
+    {
+        sum = sum + input;
+    }
+} while (input > 0);                                           Sentinel
+                                                               0 is the signal to stop.
+
+
+ Why do-while? we must ask at least once before we can test.
+                                                                                          12 / 30
+Two ways to control a loop
+
+ Counted loop                      Sentinel loop
+ Ask how many inputs first, then   Repeat until the user enters a stop
+ repeat that many times.           value.
+
+
+
+
+while (counter < limit)            while (input != -1)
+
+
+
+
+                                                                    13 / 30
+Classic bug: a stray semicolon
+ bug                                             correct
+
+while (counter < limit);   // BUG                while (counter < limit)
+{                                                {
+    scanf("%d", &input);                             scanf("%d", &input);
+    counter = counter + 1;                           counter = counter + 1;
+}                                                }
+
+
+
+
+ Why it hangs
+ The ; is the loop body. counter never changes, so the test never becomes false.
+
+                                                                                   14 / 30
+Example: a menu with do-while
+ menu.c (outline)                              menu
+
+int keepGoing = 1;                             1) Add
+do
+{
+                                               2) Multiply
+    printf("1) Add\n2) Multiply\n");           3) Mod
+    printf("3) Mod\n4) Quit\n");               4) Quit
+    int option = 0;                            Enter option:
+    scanf("%d", &option);
+
+    if (option == 1) { /* add */ }
+    else if (option == 2) { /* multiply */ }
+    else if (option == 3) { /* mod */ }
+    else if (option == 4) keepGoing = 0;
+} while (keepGoing);                           Flag variable
+                                               keepGoing controls the loop.
+
+
+                                                                         15 / 30
+Where we are
+
+ 1   Control structures in C
+
+ 2   Return value of scanf
+
+ 3   break and continue
+
+
+
+
+                               16 / 30
+scanf returns a count
+ return value
+
+int myInt1 = 0, myInt2 = 0;                 Why care?
+int count = 0;
+count = scanf("%d %d", &myInt1, &myInt2);   • count = 2: good input
+                                            • count < 2: bad input
+                                            • Check before using the
+                                              values
+You type             count
+
+2 3                  2
+
+2,3                  1 (comma stops it)
+
+
+                                                                 17 / 30
+Example: date of birth
+ scanf format
+
+count = scanf("%d/%d/%d", &day, &month, &year);   The format must match
+                                                  Characters in the format
+                                                  string must appear in the
+                                                  input. A mismatch stops
+You type          count       day, month, year    reading.
+01/02/1234        3           1, 2, 1234
+
+01 02 1234        1           1, 0, 0
+
+
+
+
+                                                                          18 / 30
+The input buffer
+ typing 1 2 3 at the first prompt               the second prompt did not wait
+
+scanf("%d", &input);   // reads 1               Enter an input: 1 2 3
+scanf("%d", &input);   // reads 2               Enter an input: sum is 3
+// " 3" is left in the buffer
+
+
+
+
+ Key idea
+ scanf takes from the buffer first. It waits for the keyboard only when the
+ buffer is empty.
+
+                                                                                 19 / 30
+Where we are
+
+ 1   Control structures in C
+
+ 2   Return value of scanf
+
+ 3   break and continue
+
+
+
+
+                               20 / 30
+break vs continue
+ break                       continue
+
+for (i = 1; i < 10; i++) {   for (i = 1; i < 10; i++) {
+    if (i == 5)                  if (i <= 5)
+        break;                       continue;
+    printf("%d ", i);            printf("%d ", i);
+}                            }
+
+
+
+
+ stops completely            skips only 1..5
+
+ 1 2 3 4 End = 5             6 7 8 9 End = 10
+
+
+
+                                                          21 / 30
+break or continue?
+
+ break                                            continue
+ • terminates the loop                            • ends only this pass
+ • execution continues after the                  • the loop then tests again
+   loop
+
+
+
+
+ Where you place break matters. Code after it in the same pass is skipped.
+
+                                                                                22 / 30
+Using break: sentinel with average
+ average.c
+
+do {                                              int average
+    scanf("%d", &input);
+    if (input == -1)                              7 / 2 gives 3
+        break;
+    sum = sum + input;
+    count++;
+} while (input != -1);                            Fix
+                                                  (float)sum / count
+
+
+
+ Guard: if (count > 0) before dividing. Never divide by zero.
+
+
+                                                                       23 / 30
+Avoid while (1)
+ avoid                                      prefer
+
+while (1)   // poor style                   while (quit == 0)
+{                                           {
+    scanf("%d", &input);                        scanf("%d", &input);
+    if (input == -1)                            if (input == -1)
+        break;                                      quit = 1;
+}                                           }
+
+
+
+
+ Readers should see why the loop ends in its header.
+
+
+                                                                       24 / 30
+Named constants
+const                                        #define
+
+const int NUM_MONTHS = 12;                   #define NUM_MONTHS 12    // no ;
+
+for (int i = 0; i < NUM_MONTHS; i++)         for (int i = 0; i < NUM_MONTHS; i++)
+
+
+
+
+ const                                        #define
+ Assigning to it later is a compile error.    Replaced by text before compiling.
+
+
+
+                                                                                   25 / 30
+#define pitfall
+ pitfall.c                         output
+
+#define SIZE 10 + 10               20
+printf("%d", SIZE);
+printf("%d", SIZE * SIZE);         120
+
+
+
+
+ Why 120?                          Fix
+ SIZE * SIZE = 10 + 10 * 10 + 10   #define SIZE (10 + 10)
+
+
+
+                                                            26 / 30
+Take-home exercise: compound interest
+A person invests $1000.00 at 5% interest, leaving all interest on deposit. Print the
+amount at the end of each of 10 years.
+
+
+
+    a = p (1 + r) raised to the power n
+
+p                          r                   n                    a
+
+principal (1000.0)         rate (0.05)         years (1..10)        amount on deposit
+
+    Hint: loop year from 1 to 10 and print the amount each time.
+                                                                                   27 / 30
+Take-home: check your answer
+compound.c
+                                                  Year   Amount
+double principal = 1000.0;
+double rate = 0.05;                               1      1050.00
+double amount;
+unsigned int year;                                2      1102.50
+printf("%4s%21s\n", "Year", "Amount");
+                                                  3      1157.63
+for (year = 1; year <= 10; ++year)
+{                                                 4      1215.51
+    amount = principal * pow(1.0 + rate, year);
+    printf("%4u%21.2f\n", year, amount);          5      1276.28
+}
+                                                  ...    ...
+
+                                                  10     1628.89
+
+                                                                   28 / 30
+Your turn: predict the output
+
+  1   for (i = 0; i < 3; i++) printf("%d ", i);
+
+
+
+  2   for (i = 3; i < 6; i++) printf("%d ", i);
+
+
+
+  3   for (i = 1; i < 9; i++) { if (i % 3 == 0) break; }   // i ?
+
+
+
+  4   int n = 0; do { n++; } while (n < 0);   // n ?
+
+
+                                                                    29 / 30
+Recap: you can now
+
+     Choose the right loop
+ ✓
+     for, while or do-while
+
+     Validate input
+ ✓
+     use the value returned by scanf
+
+     Control a loop
+ ✓
+     break leaves the loop, continue skips a pass
+
+     Name your constants
+ ✓
+     const and #define, with brackets
+
+                                                    30 / 30
+

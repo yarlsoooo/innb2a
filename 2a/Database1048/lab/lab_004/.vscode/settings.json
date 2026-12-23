@@ -1,0 +1,11 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "04.sql",
+            "database": "lab004.db"
+        }
+    ],
+    "sqltools.useNodeRuntime": true
+}

@@ -1,0 +1,1203 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>COMP1036 Week 8 课件中文翻译</title><style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 10.5pt; line-height: 1.5; color:#111; }
+h1 { font-size: 20pt; color:#003c71; border-bottom: 2px solid #003c71; padding-bottom:4px; }
+h2 { font-size: 14pt; color:#003c71; margin-top: 18px; border-left: 5px solid #e87722; padding-left:8px; }
+h3 { font-size: 12.5pt; color:#1a4f8a; margin-top: 14px; border-bottom: 1px solid #d0d7de; padding-bottom:2px; }
+table { border-collapse: collapse; margin: 6px 0 10px; font-size: 9.2pt; }
+th, td { border: 1px solid #666; padding: 3px 6px; text-align: center; }
+th { background: #e8eef5; }
+pre { background: #f4f6f8; border-left: 4px solid #003c71; padding: 8px 10px; font-family: Consolas, monospace;
+      font-size: 9.2pt; white-space: pre-wrap; page-break-inside: avoid; }
+code { font-family: Consolas, monospace; background:#f0f2f4; padding: 0 2px; }
+blockquote { border-left: 4px solid #e87722; background:#fff7ef; margin:8px 0; padding:6px 10px; }
+ul, ol { margin: 4px 0 8px 20px; }
+li { margin: 2px 0; }
+hr { border: 0; border-top: 1px dashed #999; margin: 10px 0; }
+</style></head><body><h1>COMP1036 Week 8 课件中文翻译</h1>
+
+<blockquote><strong>课程</strong>：COMP1036 Computer Fundamentals（AY2026-27，Week 8：Sequential Circuit Design，Dr. Heng Yu）<br/><strong>原文</strong>：<br/>- 课件 <code>COMP1036-W8-Sequential Circuit Design.pdf</code>（23 页）<br/>- 讲义 <code>COMP1036-W8-Handout-Upd261127.pdf</code>（10 页）<br/><strong>翻译原则</strong>：逐页直译，不删减内容；公式、变量名、状态编码保留原符号；表格与图示中的文字全部译出；原图为纯图形的，用文字/表格忠实复原并标注&quot;（原图为……）&quot;。<br/><strong>术语</strong>：首次出现时保留英文原词，后文用中文；常见术语见文末《术语对照表》。<br/><strong>译者注</strong>：第 17 页的 <code>Z = Q2Q0&#x27;X</code> 与第 12 页状态表（Z=1 在 101,0 行）矛盾，原文如此，未改动；按状态表正确应为 <code>Z = Q2Q0X&#x27;</code>（推导与订正见同目录《COMP1036_W7_W8_速成指南》）。</blockquote>
+
+<hr/>
+
+<h2>上篇：幻灯片（Slides，第 1–23 页）</h2>
+
+<h3>第 1 页 · 时序电路设计</h3>
+
+<blockquote>原页标题：Sequential Circuit Design</blockquote>
+
+<p>（封面页）</p>
+
+<ul>
+<li>左上角标识：University of Nottingham（诺丁汉大学）；UK | CHINA | MALAYSIA（英国 | 中国 | 马来西亚）</li>
+<li>主标题：<strong>Sequential Circuit Design（时序电路设计）</strong></li>
+<li>主讲人：Dr. Heng Yu（Heng Yu 博士）</li>
+<li><strong>AY2026-27, Spring Semester</strong>（2026–27 学年，春季学期）</li>
+<li><strong>COMP1036: Computer Fundamentals</strong>（COMP1036：计算机基础）</li>
+<li><strong>Week 8</strong>（第 8 周）</li>
+</ul>
+
+<p>（原图为标题页，背景为海浪图片，文字置于白色方框内。）</p>
+
+<h3>第 2 页 · 第 7、8 周学习目标</h3>
+
+<blockquote>原页标题：Aims of learning on Weeks 7 &amp; 8</blockquote>
+
+<p><strong>（左侧要点，红框内）</strong></p>
+
+<ul>
+<li>体会时序电路（sequential circuit）真正能做什么，即用来表示并解决现实世界中的问题。</li>
+<li>并且，能够设计它。</li>
+</ul>
+
+<p><strong>（左下：自动售货机图片）</strong></p>
+
+<p>*一台自动售货机（vending machine）控制器：*</p>
+
+<p>该机器接受 25 分、50 分或 1 美元的硬币存款。当投入 1 美元（100 分）时，机器会发放一颗糖果；与此同时，任何找零都会被退回。</p>
+
+<p><strong>（右上：组合逻辑与时序反馈框图）</strong></p>
+
+<p>框图标签与连线（原图为框图）：</p>
+
+<ul>
+<li>方框：<strong>Combinational Logic Circuit</strong>（组合逻辑电路）</li>
+<li>方框：<strong>Memory</strong>（存储器）</li>
+<li>输入箭头：<strong>Input</strong>（输入）→ 组合逻辑电路</li>
+<li>输出箭头：<strong>Output</strong>（输出）← 组合逻辑电路</li>
+<li>由存储器指向组合逻辑电路的箭头：<strong>Previous State</strong>（前一个状态 / 现态）</li>
+<li>由组合逻辑电路指向存储器的箭头：<strong>Positive Feedback</strong>（正反馈）</li>
+<li>指向存储器的箭头：<strong>Clock Signal</strong>（时钟信号，画为方波符号）</li>
+</ul>
+
+<p><strong>（右下：week 7 / week 8 与状态图）</strong></p>
+
+<ul>
+<li>绿色向下大箭头，标注 <strong>week 7</strong>（第 7 周）</li>
+<li>红色向上大箭头，标注 <strong>week 8</strong>（第 8 周）</li>
+</ul>
+
+<p>（原图为状态图）状态图：共 4 个状态 <strong>00、01、11、10</strong>，每条转移边标注为「输入/输出」：</p>
+
+<ul>
+<li>00 --0/0--&gt; 00（自环）</li>
+<li>00 --1/0--&gt; 01</li>
+<li>01 --1/0--&gt; 01（自环）</li>
+<li>01 --0/0--&gt; 11</li>
+<li>11 --0/0--&gt; 00</li>
+<li>11 --1/1--&gt; 01</li>
+<li>10 --0/0--&gt; 00</li>
+<li>10 --1/0--&gt; 01</li>
+</ul>
+
+<p>（图中未标注起始状态；按惯例为 00。译注）</p>
+
+<h3>第 3 页 · 学习目标</h3>
+
+<blockquote>原页标题：Learning Objective</blockquote>
+
+<p><strong>学完本次课之后，你应当能够：</strong></p>
+
+<ul>
+<li>根据应用的描述推导出状态表／状态图（state table / state diagram）。</li>
+<li>根据状态表／状态图设计出时序系统。</li>
+<li>理解这是一种重要的设计范式（design paradigm）：一个软件应用可以直接由硬件实现，即时序电路。</li>
+</ul>
+
+<p>（右侧为配图：笔记本电脑、服务器机柜、智能手表、显示器、红色汽车、游戏主机与手柄。）</p>
+
+<h3>第 4 页 · 大纲：时序电路设计</h3>
+
+<blockquote>原页标题：Outline: Sequential Circuit Design</blockquote>
+
+<ul>
+<li>本次课中，我们关注的是如何把应用设计成一个时序电路（sequential circuit）。</li>
+</ul>
+
+<ul>
+<li>一般设计步骤（general design steps）</li>
+<li>示例：序列检测器（sequence detector）</li>
+<li>示例：任意计数器（arbitrary counter）</li>
+</ul>
+
+<p>（右侧为与上一页相同的配图：笔记本电脑、服务器机柜、智能手表、显示器、红色汽车、游戏主机与手柄。）</p>
+
+<h3>第 5 页 · 一般设计步骤</h3>
+
+<blockquote>原页标题：General Design Steps</blockquote>
+
+<p>（原图为自上而下的流程图，共 4 个方框，前三个方框之间用红色／紫色／青色箭头连接，第 4 个方框内嵌一条公式。）</p>
+
+<ol>
+<li><strong>（红色方框）</strong> 如果状态的数目以及它们之间的转移可以从问题描述中提取出来（例如实验 W6 中的 Q3），就直接利用问题描述生成状态表（state table）。</li>
+</ol>
+
+<p>   ↓（红色箭头）</p>
+
+<ol>
+<li><strong>（紫色方框）</strong> 否则，先把问题描述转换成状态图（state diagram）。</li>
+</ol>
+
+<p>   ↓（紫色箭头）</p>
+
+<ol>
+<li><strong>（青色方框）</strong> 根据状态图，数出状态的数量，并确定所需的触发器（FF）个数 N。</li>
+</ol>
+
+<ul>
+<li><strong>（灰色小方框，公式）</strong> 2&lt;sup&gt;N-1&lt;/sup&gt; &lt; number of states（状态数）≤ 2&lt;sup&gt;N&lt;/sup&gt;</li>
+</ul>
+
+<p>   ↓（青色箭头）</p>
+
+<ol>
+<li><strong>（蓝色方框）</strong> 根据要使用的 FF 的数目和类型（JK、D 或 T），计算状态表的行数与列数。</li>
+</ol>
+
+<h3>第 6 页 · 一般设计步骤（续）</h3>
+
+<blockquote>原页标题：General Design Steps</blockquote>
+
+<p>（原图为自上而下的流程图，共 5 个方框，依次用黑色／蓝色／紫色／红色／橙色箭头连接。）</p>
+
+<ol>
+<li><strong>（黑色方框）</strong> Assign a binary code to each state —— 为每个状态分配一个二进制编码（binary code，即状态编码 state assignment）。</li>
+</ol>
+
+<p>   ↓（黑色箭头）</p>
+
+<ol>
+<li><strong>（蓝色方框）</strong> 画出状态表，并利用状态图中的信息填写下面这几列。</li>
+</ol>
+
+<table>
+<tr><th>Current state（现态）</th><th>Input（输入）</th><th>Next state（次态）</th><th>Output（输出）</th></tr>
+</table>
+
+<p>   （该行为状态表的表头，方框内未填具体数值。）</p>
+
+<p>   ↓（蓝色箭头）</p>
+
+<ol>
+<li><strong>（紫色方框）</strong> 对每个 FF 以及状态表的每一行，使用 FF 的激励表（excitation table）求出由现态（current state）产生次态（next state）所需的 FF 输入值。</li>
+</ol>
+
+<p>   ↓（紫色箭头）</p>
+
+<ol>
+<li><strong>（红色方框）</strong> 使用卡诺图（K-Map）／布尔代数（Boolean algebra）化简 FF 输入与电路输出的方程，使其表示为现态和输入的函数。</li>
+</ol>
+
+<p>   ↓（红色箭头）</p>
+
+<ol>
+<li><strong>（橙色方框）</strong> 画出电路（Draw the circuit）。</li>
+</ol>
+
+<h3>第 7 页 · 序列检测器</h3>
+
+<blockquote>原页标题：Sequence Detectors</blockquote>
+
+<p>（原图为 5 个彩色圆角方框自上而下堆叠。）</p>
+
+<ol>
+<li><strong>（红色方框）</strong> 序列检测器（sequence detector）是一种特殊的时序电路，它在某个输入中寻找特定的位模式（bit pattern）。</li>
+</ol>
+
+<ol>
+<li><strong>（绿色方框）</strong> 该电路只有一个输入：X，以及一个输出：Z；当检测到所需的模式时，Z 为 1。</li>
+</ol>
+
+<ol>
+<li><strong>（紫色方框）</strong> 例如，一个检测位模式「1001」的电路，其输入与输出如下所示：</li>
+</ol>
+
+<ul>
+<li>X：&amp;nbsp;&amp;nbsp;&amp;nbsp;11100110100100110...</li>
+<li>Z：&amp;nbsp;&amp;nbsp;&amp;nbsp;00000100000100100...</li>
+</ul>
+
+<p>   （原文把 X 中被检测到的 &quot;1001&quot; 用红色突出显示，Z 中与之对应的 1 也用红色标出，即第 3–6 位、第 9–12 位、第 12–15 位这三处相互重叠的匹配（按第 1 位起数）。）</p>
+
+<ol>
+<li><strong>（青色方框）</strong> 在这里，每个时钟周期都会出现一个输入位和一个输出位。</li>
+</ol>
+
+<ol>
+<li><strong>（橙色方框）</strong> 这需要时序电路，因为电路必须「记住」之前时钟周期里的输入。</li>
+</ol>
+
+<h3>第 8 页 · 示例</h3>
+
+<blockquote>原页标题：Example</blockquote>
+
+<p>（红色圆角方框）</p>
+
+<p>设计一个使用 D、T 和 JK 触发器（FF）来检测序列 <strong>011010</strong> 的电路。</p>
+
+<p>（红色边框方框）</p>
+
+<p>由于状态的数目以及它们之间的转移并不清楚，我们应当先把问题转换成状态图（原文写作 &quot;sequence diagram&quot;，即状态图 / 序列图）。</p>
+
+<h3>第 9 页 · 步骤 1：米利型状态图</h3>
+
+<blockquote>原页标题：Step 1: Mealy Sequence Diagram</blockquote>
+
+<p>（红色方框）</p>
+
+<p>Mealy（米利型）状态图中的状态数 = 序列长度。</p>
+
+<p>（绿色方框）</p>
+
+<p>在本例（011010）中，我们需要以下 6 个状态：</p>
+
+<ul>
+<li><strong>A：Empty（空）</strong>，<strong>B：0</strong>，<strong>C：01</strong>，<strong>D：011</strong>，<strong>E：0110</strong>，<strong>F：01101</strong></li>
+</ul>
+
+<p>（原图为 Mealy 型状态图，转移边标注为「输入/输出」；每个状态圆圈下方用蓝色标出该状态所代表的已匹配序列。）</p>
+
+<p>状态图：6 个状态 A、B、C、D、E、F，节点下方蓝色标注依次为 E（Empty，空）、0、01、011、0110、01101（其中第一个状态 A 的下方标的是单词 Empty 的首字母 E）。</p>
+
+<ul>
+<li>A --1/0--&gt; A（自环）</li>
+<li>A --0/0--&gt; B</li>
+<li>B --0/0--&gt; B（自环）</li>
+<li>B --1/0--&gt; C</li>
+<li>C --1/0--&gt; D</li>
+<li>C --0/0--&gt; B</li>
+<li>D --0/0--&gt; E</li>
+<li>D --1/0--&gt; A</li>
+<li>E --0/0--&gt; B</li>
+<li>E --1/0--&gt; F</li>
+<li>F --0/1--&gt; B（输入 0、输出 1，即检测成功、输出为 1）</li>
+<li>F --1/0--&gt; D</li>
+</ul>
+
+<h3>第 10 页 · 步骤 2：触发器的数量</h3>
+
+<blockquote>原页标题：Step 2: Number of FFs</blockquote>
+
+<ul>
+<li>状态数（Number of states）= 6</li>
+<li>2&lt;sup&gt;N-1&lt;/sup&gt; &lt; 6 ≤ 2&lt;sup&gt;N&lt;/sup&gt; &amp;nbsp;→&amp;nbsp; N = 3</li>
+<li>行数（Number of Rows）= 2&lt;sup&gt;3+1&lt;/sup&gt; = 16</li>
+<li>列数（Number of Columns）：</li>
+</ul>
+
+<p>  （以下各项为红色文字）</p>
+
+<ul>
+<li>1（input，输入）</li>
+<li>1（output，输出）</li>
+<li>3（current state，现态）</li>
+<li>3（current state，现态）</li>
+<li>1（D）</li>
+<li>1（T）</li>
+<li>2（J , K）= 12</li>
+</ul>
+
+<p>  （译注：原文第 3、4 项均写作 &quot;3 (current state)&quot;，按上下文第二项应为次态 next state，此处按原文如实照录。）</p>
+
+<h3>第 11 页 · 步骤 3：构建状态表</h3>
+
+<blockquote>原页标题：Step 3: Construct the State Table</blockquote>
+
+<p>（页面上方为与第 9 页相同的 Mealy 状态图，此处略述其节点与转移：状态 A、B、C、D、E、F；A --1/0--&gt; A（自环）；A --0/0--&gt; B；B --0/0--&gt; B（自环）；B --1/0--&gt; C；C --1/0--&gt; D；C --0/0--&gt; B；D --0/0--&gt; E；D --1/0--&gt; A；E --0/0--&gt; B；E --1/0--&gt; F；F --0/1--&gt; B；F --1/0--&gt; D。原图为状态图。）</p>
+
+<p>状态表（State Table）：</p>
+
+<table>
+<tr><th>Current State（现态）</th><th>Input（输入）</th><th>Next State（次态）</th><th>Output（输出）</th></tr>
+<tr><td>A</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>A</td><td>1</td><td>A</td><td>0</td></tr>
+<tr><td>B</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>B</td><td>1</td><td>C</td><td>0</td></tr>
+<tr><td>C</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>C</td><td>1</td><td>D</td><td>0</td></tr>
+<tr><td>D</td><td>0</td><td>E</td><td>0</td></tr>
+<tr><td>D</td><td>1</td><td>A</td><td>0</td></tr>
+<tr><td>E</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>E</td><td>1</td><td>F</td><td>0</td></tr>
+<tr><td>F</td><td>0</td><td>B</td><td>1</td></tr>
+<tr><td>F</td><td>1</td><td>D</td><td>0</td></tr>
+</table>
+
+<h3>第 12 页 · 步骤 4：为每个状态分配编码</h3>
+
+<blockquote>原页标题：Step 4: Assign a Code for Each State</blockquote>
+
+<p>状态编码（state assignment）：</p>
+
+<ul>
+<li>A → 000</li>
+<li>B → 001</li>
+<li>C → 010</li>
+<li>D → 011</li>
+<li>E → 100</li>
+<li>F → 101</li>
+</ul>
+
+<p>（左侧为第 11 页的状态表，右侧为编码后的状态表，两者之间有一个红色箭头表示转换。）</p>
+
+<p><strong>左侧状态表：</strong></p>
+
+<table>
+<tr><th>Current State（现态）</th><th>Input（输入）</th><th>Next State（次态）</th><th>Output（输出）</th></tr>
+<tr><td>A</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>A</td><td>1</td><td>A</td><td>0</td></tr>
+<tr><td>B</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>B</td><td>1</td><td>C</td><td>0</td></tr>
+<tr><td>C</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>C</td><td>1</td><td>D</td><td>0</td></tr>
+<tr><td>D</td><td>0</td><td>E</td><td>0</td></tr>
+<tr><td>D</td><td>1</td><td>A</td><td>0</td></tr>
+<tr><td>E</td><td>0</td><td>B</td><td>0</td></tr>
+<tr><td>E</td><td>1</td><td>F</td><td>0</td></tr>
+<tr><td>F</td><td>0</td><td>B</td><td>1</td></tr>
+<tr><td>F</td><td>1</td><td>D</td><td>0</td></tr>
+</table>
+
+<p><strong>右侧编码后的状态表</strong>（表头为两级：Current State 下分 Q2、Q1、Q0；Input 为 X；Next State 下分 Q2\*、Q1\*、Q0\*；Output 为 Z）：</p>
+
+<table>
+<tr><th>Current State（现态）Q2</th><th>Current State（现态）Q1</th><th>Current State（现态）Q0</th><th>Input（输入）X</th><th>Next State（次态）Q2\*</th><th>Next State（次态）Q1\*</th><th>Next State（次态）Q0\*</th><th>Output（输出）Z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+</table>
+
+<h3>第 13 页 · 激励（设计）表</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Excitation (Design) Tables 激励（设计）表）*</p>
+
+<p>本页给出三种触发器的激励（设计）表，共三张，版式为：左上 D 触发器表、右上 T 触发器表、下方居中 JK 触发器表。</p>
+
+<p><strong>左上表（D 触发器）</strong></p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>D</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<p><strong>右上表（T 触发器）</strong></p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>T</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+
+<p><strong>下方表（JK 触发器）</strong></p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>J</th><th>K</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>X</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+</table>
+
+<h3>第 14 页 · 第 6 步：求触发器（FF）输入</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Step 6: Find the FFs Inputs 第 6 步：求触发器输入）*</p>
+
+<p>页面左侧同样重复列出三张激励表：左上为 D 触发器表（Q(t)、Q(t+1)、D），右上为 T 触发器表（Q(t)、Q(t+1)、T），下方为 JK 触发器表（Q(t)、Q(t+1)、J、K），内容与第 13 页完全相同。</p>
+
+<p>右侧为待填写的状态表（state table）与触发器输入列。表格分栏为：现态（Current State：Q2、Q1、Q0）｜输入（Input：X）｜次态（Next State：Q2*、Q1*、Q0*）｜触发器输入（Flip Flop inputs：D2、T1、J0、K0）｜输出（Output：Z）。</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>D2</th><th>T1</th><th>J0</th><th>K0</th><th>输出 Z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td></tr>
+</table>
+
+<p>注：原幻灯片中 D2、T1、J0、K0 四列在此页为空白单元格（待填写），故此处保留空白；Q2Q1 = 11 的四个现态为无关项，整行取 X。</p>
+
+<h3>第 15 页 · 第 6 步：求触发器（FF）输入</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Step 6: Find the FFs Inputs 第 6 步：求触发器输入）*</p>
+
+<p>左侧仍为 D、T、JK 三张激励表（与第 13 页相同）。右侧为已经填好触发器输入的状态表。表格分栏为：现态（Current State：Q2、Q1、Q0）｜输入（Input：X）｜次态（Next State：Q2*、Q1*、Q0*）｜触发器输入（Flip Flop inputs：D2、T1、J0、K0）｜输出（Output：Z）。</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>D2</th><th>T1</th><th>J0</th><th>K0</th><th>输出 Z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>X</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>X</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>X</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>X</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+</table>
+
+<p>（译注：原幻灯片此表中 Z = 1 所在的一行为现态 1 0 1、输入 X = 0；而右侧第 16 页由卡诺图得出的 Z = Q2Q0&#x27;X 应使现态 1 0 0、X = 1 的那一行输出为 1。此处按原幻灯片原样照录。）</p>
+
+<h3>第 16 页 · 第 7 步：求输出方程与触发器输入方程</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Step 7: Find Output and FF Inputs Equations 第 7 步：求输出与触发器输入方程）*</p>
+
+<p>页面中共有 5 张卡诺图（K-map），横、纵变量标注方式相同：列方向（上方）为 Q0X，依次为 00、01、11、10；行方向（左侧）为 Q2Q1，依次为 00、01、11、10。版式为：左上 D2、右上 T1、中间偏下 Z、左下 J0、右下 K0。图中用红、蓝、绿色框圈出卡诺图的化简分组。</p>
+
+<p><strong>左上：D2 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>01</td><td></td><td></td><td></td><td>1</td></tr>
+<tr><td>11</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td></td><td>1</td><td></td><td></td></tr>
+</table>
+
+<p>（红框：Q0X = 10 这一列中第 01 行与第 11 行（X）组成纵向二格组；蓝框：Q0X = 01 这一列中第 11 行（X）与第 10 行组成纵向二格组。）</p>
+
+<p>D2 = Q2Q0&#x27;X + Q1Q0X&#x27;</p>
+
+<p><strong>右上：T1 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td></td><td></td><td>1</td><td></td></tr>
+<tr><td>01</td><td>1</td><td></td><td>1</td><td>1</td></tr>
+<tr><td>11</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td></td><td></td><td>1</td><td></td></tr>
+</table>
+
+<p>（蓝框：Q0X = 11 这一整列由上到下四格组；红框：第 01 行与第 11 行（X）中 Q0X = 00 与 Q0X = 10 两端的二格组。）</p>
+
+<p>T1 = Q1X&#x27; + Q0X</p>
+
+<p><strong>中间偏下：Z 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>11</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td></td><td>1</td><td></td><td></td></tr>
+</table>
+
+<p>（红框：Q0X = 01 这一列中第 11 行（X）与第 10 行的 1 组成的纵向二格组。）</p>
+
+<p>Z = Q2Q0&#x27;X</p>
+
+<p><strong>左下：J0 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td>1</td><td></td><td>X</td><td>X</td></tr>
+<tr><td>01</td><td>1</td><td>1</td><td>X</td><td>X</td></tr>
+<tr><td>11</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td>1</td><td>1</td><td>X</td><td>X</td></tr>
+</table>
+
+<p>（红框：横跨 Q0X = 00 与 Q0X = 10 两端的两列（即 X&#x27; 区域），覆盖第 00 行与第 01 行；绿框：覆盖第 01 行与第 11 行、贯穿四列（Q1 区域）；蓝框：覆盖第 10 行、贯穿四列（Q2 区域）。）</p>
+
+<p>J0 = Q2 + Q1 + X&#x27;</p>
+
+<p><strong>右下：K0 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td>X</td><td>X</td><td>1</td><td></td></tr>
+<tr><td>01</td><td>X</td><td>X</td><td>1</td><td>1</td></tr>
+<tr><td>11</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td>X</td><td>X</td><td></td><td></td></tr>
+</table>
+
+<p>（红框：Q0X = 01 与 11 两列中、第 00 行与第 01 行的四个格（Q2&#x27;X 区域）；蓝框：覆盖第 01 行与第 11 行、贯穿四列（Q1 区域）。）</p>
+
+<p>K0 = Q1 + Q2&#x27;X</p>
+
+<h3>第 17 页 · 第 8 步：画出电路图</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Step 8: Draw the Circuit 第 8 步：画出电路）*</p>
+
+<p>（原图为电路图）电路由 3 个触发器、4 个或门（OR gate）和 1 个与门（AND gate）组成：</p>
+
+<ul>
+<li>或门 1（最上方，二输入）：输入为 Q2Q0&#x27;X 与 Q1Q0X&#x27;，输出接到 D2，即 2 号触发器的 D 输入端。</li>
+<li>或门 2（第二层，二输入）：输入为 Q1X&#x27; 与 Q0X，输出接到 T1，即 1 号触发器的 T 输入端。</li>
+<li>或门 3（第三层，三输入）：输入为 Q2、Q1、X&#x27;，输出接到 J0，即 0 号触发器的 J 输入端。</li>
+<li>或门 4（第四层，二输入）：输入为 Q1 与 Q2&#x27;X，输出接到 K0，即 0 号触发器的 K 输入端。</li>
+<li>2 号触发器为 D 触发器，标注 SET（置位）、CLR（清零），输出为 Q2 与 Q̄2（Q2 取反）。</li>
+<li>1 号触发器为 T 触发器，标注 SET、CLR，输出为 Q1 与 Q̄1。</li>
+<li>0 号触发器为 JK 触发器，标注 SET、CLR，输出为 Q0 与 Q̄0。</li>
+<li>时钟 CLK 由最下方引出，沿竖直线上行，接到三个触发器左侧的时钟三角输入端（edge-triggered 边沿触发）；CLK 竖线与各输入信号线交叉处画成小半圆跨线，表示两线不相连。</li>
+<li>与门（右侧，三输入）：三个输入分别是 Q2（由 2 号触发器的 Q2 端引出，经右侧竖线向下引入）、X（中间输入，线旁标注 X）、Q̄0（由 0 号触发器的 Q̄0 端引出，经竖线向上引入），输出为 Z。</li>
+</ul>
+
+<p>页面右侧列出的方程为：</p>
+
+<ul>
+<li>D2 = Q2Q0&#x27;X + Q1Q0X&#x27;</li>
+<li>T1 = Q1X&#x27; + Q0X</li>
+<li>J0 = Q2 + Q1 + X&#x27;</li>
+<li>K0 = Q1 + Q2&#x27;X</li>
+<li>Z = Q2Q0&#x27;X</li>
+</ul>
+
+<h3>第 18 页 · 摩尔型序列状态图</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Moore Sequence Diagram 摩尔型序列状态图）*</p>
+
+<p><strong>红色提示框：</strong></p>
+
+<p>摩尔型序列检测器（moore sequence detector）状态图中的状态数 = 序列长度 + 1。</p>
+
+<p><strong>绿色提示框：</strong></p>
+
+<p>本例（011010）需要 7 个状态。</p>
+
+<p><strong>说明（带项目符号的一行）：</strong></p>
+
+<ul>
+<li>A：Empty（空） ， B：0， C：01， D：011， E：0110， F：01101， G：011010</li>
+</ul>
+
+<p><strong>状态图</strong>（原图为状态图）：共 7 个状态，从左到右依次排成 A、B、C、D、E、F、G；每个状态用红色圆圈表示，圆圈中有一条水平红线，上半为状态名（A～G），下半为该状态的输出值（Moore 输出）：A、B、C、D、E、F 的输出均为 0，G 的输出为 1。每个状态圆圈下方用蓝色标出该状态所代表的已接收序列：E、0、01、011、0110、01101、011010。</p>
+
+<p>各状态之间的转移（箭头与标注）如下：</p>
+
+<ul>
+<li>A —0→ B（水平箭头）</li>
+<li>A —1→ A（A 上方的自环，标注 1）</li>
+<li>B —0→ B（B 上方的自环，标注 0）</li>
+<li>B —1→ C（水平箭头）</li>
+<li>C —0→ B（由 C 下方绕回 B 的弧线，标注 0）</li>
+<li>C —1→ D（水平箭头）</li>
+<li>D —0→ E（水平箭头）</li>
+<li>D —1→ A（由 D 上方绕回最左端 A 的弧线，标注 1）</li>
+<li>E —0→ B（由 E 上方绕回 B 的弧线，标注 0）</li>
+<li>E —1→ F（水平箭头）</li>
+<li>F —0→ G（水平箭头）</li>
+<li>F —1→ D（由 F 上方绕回 D 的弧线，标注 1）</li>
+<li>G —0→ B（最上方、最长的一条弧线，回到 B，标注 0）</li>
+<li>G —1→ C（其下方一条较长的弧线，回到 C，标注 1）</li>
+</ul>
+
+<h3>第 19 页 · 示例：任意计数器（arbitrary counter）的设计</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Example: Design of Arbitrary Counters 示例：任意计数器的设计）*</p>
+
+<p><strong>红色框：</strong></p>
+
+<p>设计一个计数器所需的触发器（FF）个数与位数相同。</p>
+
+<ul>
+<li>例如：一个 3 位计数器需要三个触发器。</li>
+</ul>
+
+<p><strong>绿色框：</strong></p>
+
+<p>计数器没有输出信号，其输出就是现态（current state）的显示。</p>
+
+<p><strong>紫色框：</strong></p>
+
+<p>既然状态以及状态之间的转移都已经已知，就不需要再画状态图（state diagram）。</p>
+
+<h3>第 20 页 · 加/减计数</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：Count Up and Down 加/减计数）*</p>
+
+<p><strong>深蓝色框：</strong></p>
+
+<p>用 D 触发器设计一个三位计数器，该计数器有一个输入 X。当 X = 1 时计数器向上计数（000 → 111），当 X = 0 时向下计数（111 → 000）。</p>
+
+<p><strong>红色框：</strong></p>
+
+<p>触发器个数（Number of FFs）：3</p>
+
+<p><strong>绿色框：</strong></p>
+
+<p>状态个数（Number of states）：2³ = 8</p>
+
+<p><strong>紫色框：</strong></p>
+
+<p>状态表中的行数（Number of Rows in the State Table）：</p>
+
+<ul>
+<li>2³⁺¹ = 16</li>
+</ul>
+
+<p><strong>蓝绿色框：</strong></p>
+
+<p>状态表中的列数（Number of Columns in the State Table）：</p>
+
+<ul>
+<li>1（输入 input）+ 3（现态 current state）+ 3（次态 next state）+ 3（触发器输入 FFs inputs）= 10</li>
+</ul>
+
+<h3>第 21 页 · 状态表</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：State Table 状态表）*</p>
+
+<p>页面左侧为 D 触发器的激励表（excitation table）：</p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>D</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<p>右侧为本例（3 位加/减计数器）的状态表。表格分栏为：现态（Current State：Q2、Q1、Q0）｜输入（Input：X）｜次态（Next State：Q2*、Q1*、Q0*）｜触发器输入（Flip Flop inputs：D2、D1、D0）。</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>D2</th><th>D1</th><th>D0</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td></tr>
+</table>
+
+<p>注：原幻灯片中 D2、D1、D0 三列在此页为空白单元格（待由卡诺图求出），故此处保留空白。</p>
+
+<h3>第 22 页 · 触发器（FF）输入</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA；标题栏：FF Inputs 触发器输入）*</p>
+
+<p>页面中共有 3 张卡诺图（K-map），横、纵变量标注方式与前面相同：列方向（上方）为 Q0X，依次为 00、01、11、10；行方向（左侧）为 Q2Q1，依次为 00、01、11、10。版式为：左上 D2、右上 D1、下方居中 D0。每张图下方给出待填写的方程。</p>
+
+<p><strong>左上：D2 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>01</td><td></td><td></td><td>1</td><td></td></tr>
+<tr><td>11</td><td>1</td><td>1</td><td></td><td>1</td></tr>
+<tr><td>10</td><td></td><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<p>D2 = ？？？？</p>
+
+<p><strong>右上：D1 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td>1</td><td></td><td>1</td><td></td></tr>
+<tr><td>01</td><td></td><td>1</td><td></td><td>1</td></tr>
+<tr><td>11</td><td></td><td>1</td><td></td><td>1</td></tr>
+<tr><td>10</td><td>1</td><td></td><td>1</td><td></td></tr>
+</table>
+
+<p>D1 = ？？？？？</p>
+
+<p><strong>下方居中：D0 的卡诺图</strong></p>
+
+<table>
+<tr><th>Q2Q1 ＼ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td>01</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td>11</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td>10</td><td>1</td><td>1</td><td></td><td></td></tr>
+</table>
+
+<p>D0 = ？？？？？？？</p>
+
+<p>（说明：原幻灯片中 &quot;?????&quot; 为待填写的空格，原样保留：D2 后为 4 个问号，D1 后为 5 个问号，D0 后为 7 个问号。）</p>
+
+<h3>第 23 页 · 敬请关注（Stay Tuned.）</h3>
+
+<p>*（页眉：诺丁汉大学 University of Nottingham · UK | CHINA | MALAYSIA）*</p>
+
+<p>页面为深色紫红色背景（带烟雾状光效），中央为大号白色文字：</p>
+
+<p><strong>Stay Tuned.</strong></p>
+
+<p>（即&quot;敬请期待 / 请继续关注&quot;。）</p>
+
+<hr/>
+
+<h2>下篇：讲义（Handout，第 1–10 页）</h2>
+
+<blockquote>源文件：<code>COMP1036-W8-Handout-Upd261127.pdf</code>（Week 8 – Sequential Circuit Design，共 10 页）</blockquote>
+
+<h3>第 1 页 · 时序电路设计</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标（Objectives）：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述（problem description），设计电路。包括状态图（state diagram）、状态表（state table）以及电路实现（circuit implementation）。</li>
+</ol>
+<ul>
+<li><strong>A. 问题描述（Problem description）：</strong> 我们用一个与第 20 页（pp. 20）类似的计数器练习作为示例</li>
+<li>设计一个 3 位计数器（3 bit counter），它按以下序列（sequence）变化：0, 5, 2, 6, 1, 3, 0, 5, 2, 6, 1, 3。</li>
+</ul>
+<p>         用一个 1 位输入 x 作为控制器：若 x = 1，则正向（forward）计数；若 x = 0，则反向（backward）计数。</p>
+
+<h3>第 2 页 · 画出状态转换图</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>B. 画出状态转换图（Draw the state transition diagram）</strong></li>
+<li>设计一个 3 位计数器，它按以下序列计数：0, 5, 2, 6, 1, 3, 0, 5, 2, 6, 1, 3, … 用一个 1 位输入 x 作为控制器：若 x = 1，则正向计数；若 x = 0，则反向计数。</li>
+<li>下面给出一个初始的状态图（state diagram）：</li>
+</ul>
+
+<pre><code>            0/x            0/x            0/x            0/x            0/x
+      ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐
+      ▼            │ ▼            │ ▼            │ ▼            │ ▼            │
+    ( 0 )──1/x──▶( 5 )──1/x──▶( 2 )──1/x──▶( 6 )──1/x──▶( 1 )──1/x──▶( 3 )
+      ▲                                                                      │
+      └───────────────────────── 1/x（长弧线）───────────────────────────────┘
+
+     ( 0 ) ──0/x（长弧线）──▶ ( 3 )</code></pre>
+
+<p>图中每条边标注为 <code>1/x</code> 或 <code>0/x</code>：<code>1/x</code> 表示正向（x = 1）的转移，<code>0/x</code> 表示反向（x = 0）的转移。完整的转移关系如下（与上图完全一致）：</p>
+
+<table>
+<tr><th>现态（current state）</th><th>x = 1（正向/forward）</th><th>x = 0（反向/backward）</th></tr>
+<tr><td>0</td><td>5</td><td>3</td></tr>
+<tr><td>5</td><td>2</td><td>0</td></tr>
+<tr><td>2</td><td>6</td><td>5</td></tr>
+<tr><td>6</td><td>1</td><td>2</td></tr>
+<tr><td>1</td><td>3</td><td>6</td></tr>
+<tr><td>3</td><td>0</td><td>1</td></tr>
+</table>
+
+<h3>第 3 页 · 画出状态转换图（状态编码）</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>B. 画出状态转换图（Draw the state transition diagram）</strong></li>
+<li>在这张图中，数字从 0 到 6，因此我们用 3 位（3 bits）来编码（encode）这些状态：</li>
+<li>输出（output）就是状态本身，这里不需要 &quot;z&quot;。所以我们把它写作 &quot;x&quot;。（原文如此：&quot;So we put the as &quot;x&quot;.&quot;，原句似有缺词）</li>
+</ul>
+
+<pre><code>            0/X            0/X            0/X            0/X            0/X
+      ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐
+      ▼            │ ▼            │ ▼            │ ▼            │ ▼            │
+   (000)──1/X──▶(101)──1/X──▶(010)──1/X──▶(110)──1/X──▶(001)──1/X──▶(011)
+      ▲                                                                      │
+      └───────────────────────── 1/X（长弧线）───────────────────────────────┘
+
+    (000) ──0/X（长弧线）──▶ (011)</code></pre>
+
+<p>状态编码（state encoding）与上述转移关系：</p>
+
+<table>
+<tr><th>现态（编码）</th><th>x = 1（正向）</th><th>x = 0（反向）</th></tr>
+<tr><td>000（0）</td><td>101（5）</td><td>011（3）</td></tr>
+<tr><td>101（5）</td><td>010（2）</td><td>000（0）</td></tr>
+<tr><td>010（2）</td><td>110（6）</td><td>101（5）</td></tr>
+<tr><td>110（6）</td><td>001（1）</td><td>010（2）</td></tr>
+<tr><td>001（1）</td><td>011（3）</td><td>110（6）</td></tr>
+<tr><td>011（3）</td><td>000（0）</td><td>001（1）</td></tr>
+</table>
+
+<h3>第 4 页 · 构建状态表——次态</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>B. 构建状态表——次态（Construct the state table – Next State）</strong></li>
+<li>根据边的方向和输入值来构建表格。</li>
+<li>像这道题一样，如果状态转换（state transition）很明显，你可以忽略状态图，直接构造出表格。</li>
+</ul>
+
+<p>状态表（state table，本页幻灯片中 D2、T1、D0 三列留空，将在下一页填写）：</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>触发器输入 D2</th><th>T1</th><th>D0</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td></tr>
+</table>
+
+<p>（X 表示无关项 don&#x27;t care：状态 100 与 111 不在计数序列中，其次态可任意。）</p>
+
+<h3>第 5 页 · 构建状态表——触发器输入</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>B. 构建状态表——触发器输入（Construct the state table – FF inputs）</strong></li>
+<li>如果没有要求，你可以选择任意类型的触发器（flip-flop, FF）。例如，我们对第二个状态位（state bit）使用 T 触发器（T-FF）。</li>
+<li>使用激励表（excitation table），其中 Q(t) 在这里就是 Qi，Q(t+1) 就是 Qi*。</li>
+</ul>
+
+<p><strong>D 触发器（D-FF）激励表：</strong></p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>D</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<p><strong>JK 触发器（JK-FF）激励表：</strong></p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>J</th><th>K</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>X</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+</table>
+
+<p><strong>T 触发器（T-FF）激励表：</strong></p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>T</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+
+<p>状态表（完整版，紫色/高亮框标出的是本页所选定的 T1 列）：</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>触发器输入 D2</th><th>T1</th><th>D0</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+</table>
+
+<h3>第 6 页 · 构建触发器输入前的电路与输出 Z（D2 的卡诺图）</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>C. 构建触发器输入之前的电路与输出 Z（Construct the circuit in front of FF inputs &amp; output Z）</strong></li>
+<li>使用卡诺图（K-map）。</li>
+<li>这里没有 Z，所以只考虑触发器输入之前的电路。</li>
+</ul>
+
+<p><strong>D2 的卡诺图：</strong></p>
+
+<table>
+<tr><th>Q2Q1 \ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td></td><td>1</td><td></td><td>1</td></tr>
+<tr><td>01</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td>11</td><td></td><td></td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td>X</td><td>X</td><td></td><td></td></tr>
+</table>
+
+<p>（卡诺图中的空白格表示 0。图中以彩色框标出的分组与下式三项一一对应：单元格 <code>Q2′Q1′Q0X′</code>（单个 1）、两格组 <code>Q2′Q0′X</code>、两格组 <code>Q2′Q1Q0′</code>。）</p>
+
+<p><strong>D2 = Q2′Q1′Q0X′ + Q2′Q0′X + Q2′Q1Q0′</strong></p>
+
+<p>（本页幻灯片同样重复了完整状态表，其中紫色/高亮框标出的是 D2 列。）</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>触发器输入 D2</th><th>T1</th><th>D0</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+</table>
+
+<h3>第 7 页 · 构建触发器输入前的电路与输出 Z（T1 的卡诺图）</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>C. 构建触发器输入之前的电路与输出 Z</strong></li>
+<li>使用卡诺图。</li>
+<li>这里没有 Z，所以只考虑触发器输入之前的电路。</li>
+</ul>
+
+<p><strong>T1 的卡诺图：</strong></p>
+
+<table>
+<tr><th>Q2Q1 \ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td>1</td><td></td><td>1</td><td>1</td></tr>
+<tr><td>01</td><td>1</td><td></td><td>1</td><td>1</td></tr>
+<tr><td>11</td><td></td><td>1</td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td>X</td><td>X</td><td>1</td><td></td></tr>
+</table>
+
+<p>（图中以彩色框标出的分组与下式三项一一对应：四格组 <code>Q2′Q0</code>、四格组 <code>Q2′X′</code>、四格组 <code>Q2X</code>。）</p>
+
+<p><strong>T1 = Q2′Q0 + Q2′X′ + Q2X</strong></p>
+
+<p>（本页幻灯片同样重复了完整状态表，其中紫色/高亮框标出的是 T1 列。）</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>触发器输入 D2</th><th>T1</th><th>D0</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+</table>
+
+<h3>第 8 页 · 构建触发器输入前的电路与输出 Z（D0 的卡诺图）</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>C. 构建触发器输入之前的电路与输出 Z</strong></li>
+<li>使用卡诺图。</li>
+<li>这里没有 Z，所以只考虑触发器输入之前的电路。</li>
+</ul>
+
+<p><strong>D0 的卡诺图：</strong></p>
+
+<table>
+<tr><th>Q2Q1 \ Q0X</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+<tr><td>00</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+<tr><td>01</td><td>1</td><td></td><td></td><td>1</td></tr>
+<tr><td>11</td><td></td><td>1</td><td>X</td><td>X</td></tr>
+<tr><td>10</td><td>X</td><td>X</td><td></td><td></td></tr>
+</table>
+
+<p>（图中以彩色框标出的分组与下式四项一一对应：两格组 <code>Q2′Q1′Q0′</code>、跨左右边界回卷的两格组 <code>Q2′Q1X′</code>、四格组 <code>Q2Q1X</code>、两格组 <code>Q2′Q1′X</code>。）</p>
+
+<p><strong>D0 = Q2′Q1′Q0′ + Q′2Q1X′ + Q2Q1X + Q2′Q1′X</strong></p>
+
+<p>（译注：第二项在原讲义上印作 <code>Q′2Q1X′</code>，撇号位置如此；其含义即 <code>Q2′Q1X′</code>。）</p>
+
+<p>（本页幻灯片同样重复了完整状态表，其中紫色/高亮框标出的是 D0 列。）</p>
+
+<table>
+<tr><th>现态 Q2</th><th>Q1</th><th>Q0</th><th>输入 X</th><th>次态 Q2*</th><th>Q1*</th><th>Q0*</th><th>触发器输入 D2</th><th>T1</th><th>D0</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+</table>
+
+<h3>第 9 页 · 构建触发器输入前的电路与输出 Z（电路实现）</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>目标：</strong></li>
+</ul>
+<ol>
+<li>给定问题描述，设计电路。包括状态图、状态表和电路实现。</li>
+</ol>
+<ul>
+<li><strong>C. 构建触发器输入之前的电路与输出 Z</strong></li>
+<li>使用卡诺图。</li>
+<li>这里没有 Z，所以只考虑触发器输入之前的电路。</li>
+</ul>
+
+<p><strong>由卡诺图得到的三条方程：</strong></p>
+
+<p><strong>D2 = Q2′Q1′Q0X′ + Q2′Q0′X + Q2′Q1Q0′</strong></p>
+
+<p><strong>T1 = Q2′Q0 + Q2′X′ + Q2X</strong></p>
+
+<p><strong>D0 = Q2′Q1′Q0′ + Q′2Q1X′ + Q2Q1X + Q2′Q1′X</strong></p>
+
+<p><strong>电路实现（circuit implementation）：</strong></p>
+
+<p>电路由三个或门（OR gate）分别驱动三个触发器（flip-flop, FF）的输入端：</p>
+
+<pre><code>  D2 门电路输入：
+      Q2′Q1′Q0X  ─┐
+      Q2′Q0′X    ─┼──▶(OR)──▶ D2 ──▶ ┌─────────┐
+      Q2′Q1Q0′   ─┘                 │ D-FF    │──▶ Q2
+                                     │ SET CLR │──▶ Q̄2（Q2 取反输出）
+  T1 门电路输入：                     └─────────┘
+      Q2′Q0      ─┐
+      Q2′X′      ─┼──▶(OR)──▶ T1 ──▶ ┌─────────┐
+      Q2X        ─┘                 │ T-FF    │──▶ Q1
+                                     │ SET CLR │──▶ Q̄1
+  D0 门电路输入：                     └─────────┘
+      Q2′Q1′(X+Q0′) ─┐
+      Q2′Q1X′       ─┼──▶(OR)──▶ D0 ──▶ ┌─────────┐
+      Q2Q1X         ─┘                  │ D-FF    │──▶ Q0
+                                        │ SET CLR │──▶ Q̄0
+                                        └─────────┘
+
+  三个触发器（FF）共用同一时钟 CLK；每个 FF 均有 SET 与 CLR 端。</code></pre>
+
+<p>说明：第一个或门的输入在电路图中标注为 <code>Q2′Q1′Q0X</code>，它对应上面的方程项 <code>Q2′Q1′Q0X′</code>；最后一个或门的第一个输入写为合并形式 <code>Q2′Q1′(X+Q0′)</code>，即 <code>Q2′Q1′X + Q2′Q1′Q0′</code>。</p>
+
+<h3>第 10 页 · 阅读与练习</h3>
+
+<p><strong>Sequential circuit design（时序电路设计）</strong></p>
+
+<ul>
+<li><strong>阅读（Reading）：</strong> 第 6 章全部内容（Chapter 6 all context）。</li>
+<li><strong>更多练习题（More practice problems）</strong> 可在第 6 章（Chapter 6）中找到。</li>
+<li><strong>注意（Note）：</strong> 请尽早为你的 Quiz 做准备，因为临近测验日期时，图书馆里的教材（textbook）可能会非常抢手（in high demand）。</li>
+</ul>
+
+<hr/>
+
+<h2>附录：术语对照表</h2>
+
+<table>
+<tr><th>英文</th><th>中文</th><th>英文</th><th>中文</th></tr>
+<tr><td>sequential circuit</td><td>时序电路</td><td>combinational circuit</td><td>组合电路</td></tr>
+<tr><td>state table</td><td>状态表</td><td>state diagram</td><td>状态图</td></tr>
+<tr><td>current state</td><td>现态</td><td>next state</td><td>次态</td></tr>
+<tr><td>state assignment</td><td>状态编码/状态分配</td><td>flip-flop (FF)</td><td>触发器</td></tr>
+<tr><td>characteristic table</td><td>特性表</td><td>excitation table</td><td>激励表</td></tr>
+<tr><td>Mealy machine</td><td>米利型状态机</td><td>Moore machine</td><td>摩尔型状态机</td></tr>
+<tr><td>sequence detector</td><td>序列检测器</td><td>overlapping</td><td>可重叠</td></tr>
+<tr><td>counter</td><td>计数器</td><td>arbitrary counter</td><td>任意计数器</td></tr>
+<tr><td>up/down counter</td><td>加/减计数器</td><td>K-map</td><td>卡诺图</td></tr>
+<tr><td>don&#x27;t care (X)</td><td>无关项</td><td>clock</td><td>时钟</td></tr>
+<tr><td>edge-triggered</td><td>边沿触发</td><td>SET</td><td>置位</td></tr>
+<tr><td>CLR</td><td>清零</td><td>gate</td><td>门电路</td></tr>
+<tr><td>binary code</td><td>二进制编码</td><td>vending machine</td><td>自动售货机</td></tr>
+<tr><td>output</td><td>输出</td><td>input</td><td>输入</td></tr>
+</table>
+</body></html>

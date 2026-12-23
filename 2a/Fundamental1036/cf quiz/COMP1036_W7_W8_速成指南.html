@@ -1,0 +1,563 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>COMP1036 W7-W8 考前速成指南</title><style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 10.5pt; line-height: 1.45; color:#111; }
+h1 { font-size: 20pt; color:#003c71; border-bottom: 2px solid #003c71; padding-bottom:4px; }
+h2 { font-size: 14pt; color:#003c71; margin-top: 16px; border-left: 5px solid #e87722; padding-left:8px; }
+h3 { font-size: 12pt; color:#1a4f8a; margin-top: 12px; }
+table { border-collapse: collapse; margin: 6px 0 10px; font-size: 9.2pt; }
+th, td { border: 1px solid #666; padding: 3px 6px; text-align: center; }
+th { background: #e8eef5; }
+pre { background: #f4f6f8; border-left: 4px solid #003c71; padding: 8px 10px; font-family: Consolas, monospace;
+      font-size: 9.2pt; white-space: pre-wrap; page-break-inside: avoid; }
+code { font-family: Consolas, monospace; background:#f0f2f4; padding: 0 2px; }
+blockquote { border-left: 4px solid #e87722; background:#fff7ef; margin:8px 0; padding:6px 10px; }
+ul, ol { margin: 4px 0 8px 20px; }
+li { margin: 2px 0; }
+hr { border: 0; border-top: 1px dashed #999; margin: 10px 0; }
+</style></head><body><h1>COMP1036 Week 7–8 考前速成指南</h1>
+
+<blockquote>课程：Computer Fundamentals（UNNC，Dr. Heng Yu）<br/>覆盖：<strong>Week 7 Sequential Circuit Analysis</strong> + <strong>Week 8 Sequential Circuit Design</strong><br/>资料来源：本目录下 4 个 PDF（W7 slides 26 页、W7 handout 7 页、W8 slides 23 页、W8 handout 16 页）<br/>标注 ⚠ 的地方是讲义前后不一致/容易踩坑处，考试按正确推导写并保留步骤。</blockquote>
+
+<hr/>
+
+<h2>0. 先搞清楚这两节课在考什么</h2>
+
+<p>只有两个任务，所有题都是它们的变体：</p>
+
+<table>
+<tr><th>任务</th><th>题目给你什么</th><th>你要输出什么</th><th>关键词</th></tr>
+<tr><td><strong>Analysis</strong>（Week 7）</td><td>一张时序电路图</td><td>state table → state diagram</td><td>写方程、填表、画图</td></tr>
+<tr><td><strong>Design</strong>（Week 8）</td><td>一段文字需求（检测序列/计数器）</td><td>state diagram → state table → FF 输入方程 → 电路</td><td>状态定义、激励表、K-map</td></tr>
+</table>
+
+<p>而两者共用同一套工具：<strong>D/T/JK 特性表、激励表、状态表、状态图、K-map</strong>。</p>
+
+<blockquote>一句话：Week 7 是&quot;看图说话&quot;，Week 8 是&quot;按话画图&quot;，中间靠 <strong>state table</strong> 连接。</blockquote>
+
+<hr/>
+
+<h2>1. 10 分钟核心概念（必须懂，简答题会考）</h2>
+
+<h3>1.1 组合电路 vs 时序电路</h3>
+
+<table>
+<tr><th></th><th>组合电路</th><th>时序电路</th></tr>
+<tr><td>有无记忆</td><td>无</td><td>有（FF/latch）</td></tr>
+<tr><td>输出取决于</td><td>当前输入</td><td>当前输入 + <strong>当前状态</strong></td></tr>
+<tr><td>描述工具</td><td>truth table</td><td><strong>state table / state diagram</strong></td></tr>
+<tr><td>状态更新</td><td>—</td><td>同步：只在时钟边沿更新</td></tr>
+</table>
+
+<ul>
+<li><strong>状态（state）</strong> = 所有触发器输出的组合。</li>
+<li>N 个 FF → 最多 <strong>2^N 个状态</strong>。</li>
+<li>当前状态（current state）：时钟边沿<strong>前</strong>；次态（next state）：时钟边沿<strong>后</strong>。</li>
+</ul>
+
+<h3>1.2 Mealy vs Moore（必考概念）</h3>
+
+<table>
+<tr><th></th><th>Moore</th><th>Mealy</th></tr>
+<tr><td>输出取决于</td><td><strong>只</strong> current state</td><td>current state <strong>+ input</strong></td></tr>
+<tr><td>状态图</td><td>输出写在<strong>节点</strong>里（state/Z）</td><td>输出写在<strong>边</strong>上（X/Z）</td></tr>
+<tr><td>状态表</td><td>output 列只与 current state 有关</td><td>output 列可能随 input 变</td></tr>
+<tr><td>序列检测器状态数</td><td>序列长度 <strong>+1</strong></td><td>序列长度</td></tr>
+</table>
+
+<p>判断口诀：<strong>输出只跟&quot;现在在哪&quot;有关 → Moore；跟&quot;这一步输入&quot;也有关 → Mealy。</strong></p>
+
+<h3>1.3 数量公式（送分题）</h3>
+
+<ul>
+<li>状态图节点数 = 2^(FF 数)（有 n 个 FF 就有 2^n 个节点）</li>
+<li>每个节点的出边数 = 2^(输入数 m)</li>
+<li>state table <strong>行数</strong> = 2^(输入数 + FF 数)</li>
+<li>state table <strong>列数</strong> = 输入数 + 输出数 + 2×(FF 数) + FF 输入端子数</li>
+<li>其中 2×(FF 数) 是 current state 列 + next state 列</li>
+<li>FF 输入端子：D/T 每个 FF 1 个，JK 每个 FF 2 个（J、K）</li>
+<li><strong>计数器没有单独输出</strong>（显示的就是状态），输出数按 0 算</li>
+</ul>
+
+<p>例：</p>
+<ul>
+<li>2 个 JK FF + 1 输入 + 1 输出：列数 = 1+1+4+4 = <strong>10</strong></li>
+<li>3 个 D FF + 1 输入、无输出（计数器）：列数 = 1+0+6+3 = <strong>10</strong></li>
+<li>3 个 FF（D2、T1、J0/K0 混用）+1 输入 +1 输出：列数 = 1+1+6+(1+1+2) = <strong>12</strong></li>
+</ul>
+
+<hr/>
+
+<h2>2. Week 7：时序电路分析</h2>
+
+<h3>2.1 三种触发器（必须背到条件反射）</h3>
+
+<p><strong>特性表（characteristic table）：已知输入，求 Q(t+1)</strong></p>
+
+<table>
+<tr><th>D</th><th>Q(t+1)</th><th></th><th>T</th><th>Q(t+1)</th><th></th><th>J</th><th>K</th><th>Q(t+1)</th></tr>
+<tr><td>0</td><td>0</td><td></td><td>0</td><td>Q(t)</td><td></td><td>0</td><td>0</td><td>Q(t)（保持）</td></tr>
+<tr><td>1</td><td>1</td><td></td><td>1</td><td>Q&#x27;(t)</td><td></td><td>0</td><td>1</td><td>0（清零）</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>0</td><td>1（置位）</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td>Q&#x27;(t)（翻转）</td></tr>
+</table>
+
+<p><strong>激励表（excitation table）：已知 Q(t)→Q(t+1)，求需要什么输入（分析/设计的桥梁）</strong></p>
+
+<table>
+<tr><th>Q(t)</th><th>Q(t+1)</th><th>D</th><th></th><th>Q(t)</th><th>Q(t+1)</th><th>T</th><th></th><th>Q(t)</th><th>Q(t+1)</th><th>J</th><th>K</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td></td><td>0</td><td>0</td><td>0</td><td></td><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td></td><td>0</td><td>1</td><td>1</td><td></td><td>0</td><td>1</td><td>1</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td></td><td>1</td><td>0</td><td>1</td><td></td><td>1</td><td>0</td><td>X</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td></td><td>1</td><td>1</td><td>0</td><td></td><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+</table>
+
+<p>记忆：</p>
+<ul>
+<li><strong>D</strong>：D = Q(t+1)，照抄次态。</li>
+<li><strong>T</strong>：T = Q(t) ⊕ Q(t+1)，<strong>变就 1，不变就 0</strong>。</li>
+<li><strong>JK</strong>：0→0 时 J=0,K=X；0→1 时 J=1,K=X；1→0 时 J=X,K=1；1→1 时 J=X,K=0。</li>
+</ul>
+<p>  （&quot;要置 1 就把 J 给 1；要清 0 就把 K 给 1；不变的另一个给 X&quot;）</p>
+
+<blockquote>X = don&#x27;t care。JK 设计题里 K-map 会出现大量 X，能圈就圈，这是送分点。</blockquote>
+
+<h3>2.2 波形题（负边沿触发）</h3>
+
+<p>规则只有 4 条：</p>
+<ol>
+<li><strong>只在指定边沿采样</strong>：题目说 negative edge-triggered，就只看<strong>下降沿</strong>；上升沿时 Q 不变。</li>
+<li><strong>边沿前一刻的输入决定边沿后的 Q</strong>；边沿后输入再变不影响本次。</li>
+<li>D：Q(next) = 边沿时的 D；T：边沿时 T=1 就翻转，T=0 保持。</li>
+<li>初值 Q(t) 题目会给，别忘了。</li>
+</ol>
+
+<p>画图步骤：</p>
+<ol>
+<li>在 CLK 上标出所有采样边沿（↓）。</li>
+<li>在每个 ↓ 处读 D/T 的值。</li>
+<li>用特性表算该边沿后的 Q。</li>
+<li>两个边沿之间 Q 画成水平线（保持不变）。</li>
+</ol>
+
+<p>常见错误：① 在上升沿更新；② 用边沿之后的输入值；③ 忘了初值；④ 把 T 当成 D。</p>
+
+<p><strong>讲义 p.11 原题（很可能考）</strong>：给出一段&quot;毛刺很多&quot;的 D or T 波形，三个下降沿处输入值依次为 <strong>1、0、1</strong>，初值 Q(t)=1。答案：</p>
+<ul>
+<li>QD：1 → 1 → 0 → 1（每个边沿采样 D）</li>
+<li>QT：1 → 0 → 0 → 1（只有 T=1 的边沿才翻转）</li>
+</ul>
+
+<p>关键：边沿之间的输入怎么抖动都不影响输出，只看三个下降沿那一瞬间。</p>
+
+<h3>2.3 分析五步法（给电路图 → 状态表 → 状态图）</h3>
+
+<p><strong>Step 1 写方程</strong>：从每个 FF 的输入往回推，写出</p>
+<ul>
+<li>每个 FF 输入（J/K 或 D/T）的布尔表达式</li>
+<li>输出 Z 的表达式</li>
+</ul>
+<p>（都写成 current state Q 和输入 X 的函数）</p>
+
+<p><strong>Step 2 定行数</strong>：行数 = 2^(输入数 + FF 数)。2 个 FF + 1 输入 → 8 行。</p>
+
+<p><strong>Step 3 填 state table</strong>，列顺序建议：</p>
+<pre><code>Current State | Input | FF inputs | Next State | Output
+  Q1  Q0      |   X   | J1 K1 J0 K0 | Q1* Q0*   |   Z</code></pre>
+<ul>
+<li>左半部分：current state + input（按二进制顺序列全）</li>
+<li>中间：把 Q、X 代进 Step 1 的方程，算 FF 输入</li>
+<li>右半：用<strong>特性表</strong>由 (Q, FF 输入) 得 next state</li>
+<li>输出列：代 Z 方程（Mealy 会依赖 X；Moore 只依赖 Q）</li>
+</ul>
+
+<p><strong>Step 4 画 state diagram</strong>：</p>
+<ul>
+<li>2^n 个节点（n 个 FF）</li>
+<li>每个节点 2^m 条出边（m 个输入）</li>
+<li>Mealy：边上写 <code>X/Z</code>；Moore：节点里写 <code>state/Z</code></li>
+<li>状态表的每一行对应一条边，逐行画不会漏</li>
+</ul>
+
+<p><strong>Step 5 回答问题</strong>：是 Mealy 还是 Moore？电路功能是什么（如序列检测器检测什么序列）？</p>
+
+<h3>2.4 讲义原题：JK 电路分析（很可能考类似题）</h3>
+
+<p>讲义电路方程（SET/CLR 视为无效）：</p>
+<pre><code>Z  = Q1 · Q0 · X
+J1 = Q0 · X&#x27;        K1 = Q0 + X
+J0 = Q1 + X         K0 = X&#x27;</code></pre>
+
+<p>完整 state table（已逐行验证）：</p>
+
+<table>
+<tr><th>Q1</th><th>Q0</th><th>X</th><th>J1</th><th>K1</th><th>J0</th><th>K0</th><th>Q1*</th><th>Q0*</th><th>Z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+</table>
+
+<p>状态图（Mealy，边的格式 <code>X/Z</code>）：</p>
+
+<table>
+<tr><th>From</th><th>X = 0</th><th>X = 1</th></tr>
+<tr><td>00</td><td>00 / 0</td><td>01 / 0</td></tr>
+<tr><td>01</td><td>10 / 0</td><td>01 / 0</td></tr>
+<tr><td>10</td><td>11 / 0</td><td>01 / 0</td></tr>
+<tr><td>11</td><td>00 / 0</td><td>01 / 1</td></tr>
+</table>
+
+<p>要点：</p>
+<ul>
+<li>4 个节点、每个节点 2 条出边、共 8 条边 = 8 行 ✓</li>
+<li>输出 Z=1 只在 <code>11</code> 且 <code>X=1</code> 这条边上 → <strong>Mealy</strong></li>
+<li>功能：<strong>检测输入序列 1001（允许重叠）</strong>。状态含义：01 = 最近一位是 1，10 = 最近两位是 10，11 = 最近三位是 100；再收到 1 就补成 1001，输出 1 并回到 01（末尾的 1 可继续用）。可自己模拟 <code>1,0,0,1</code> 验证：每来一位走一步，第 4 位时 Z=1。</li>
+</ul>
+
+<p><strong>Moore 变体（slides p.25，注意不是简单改输出）</strong>：讲义另给了一张 Moore 表：</p>
+<ul>
+<li>输出只由 current state 决定：只有状态 <code>11</code> 的 Z=1（即 <code>Z = Q1Q0</code>），其余状态 Z=0</li>
+<li>边上只标输入 X，输出写在节点里</li>
+<li>它的 next state 与上面的 Mealy 表<strong>不相同</strong>（如 <code>01,1→00</code>、<code>10,1→10</code>），因为它是另一个用来演示 Moore 格式的例子，不要求与 Mealy 版逐行对应</li>
+<li>考试要点：Moore 表的 output 列只随 current state 变，与 input 列无关</li>
+</ul>
+
+<h3>2.5 易错点</h3>
+
+<ul>
+<li>行数忘了加输入：2 个 FF + 1 输入是 8 行，不是 4 行。</li>
+<li>next state 用错表：D 是照抄、T 是异或、JK 要按 00/01/10/11 四种情况。</li>
+<li>输出列：Mealy 的 Z 可能在同一 current state 下随 X 不同而不同（如上面 11 行）。</li>
+<li>状态图边数 = 表行数；节点数 = 2^(FF 数)，别画成&quot;实际用到的状态数&quot;。</li>
+<li>写状态图时边不要漏：每个节点必须有 2^m 条出边。</li>
+</ul>
+
+<hr/>
+
+<h2>3. Week 8：时序电路设计</h2>
+
+<h3>3.1 八步流程（答题就按这个标题写，步骤分很值钱）</h3>
+
+<p><strong>Step 0 判断</strong>：如果状态和转移能从题目直接看出（如计数器），<strong>直接列 state table</strong>；否则先画 state diagram。</p>
+
+<p><strong>Step 1 画状态图/定义状态</strong>：状态 = &quot;已经匹配到哪个前缀&quot;。序列检测器的状态就是各前缀。</p>
+
+<p><strong>Step 2 决定 FF 数 N</strong>：<code>2^(N-1) &lt; 状态数 ≤ 2^N</code>。</p>
+
+<p><strong>Step 3 列 state table</strong>：</p>
+<ul>
+<li>行数 = 2^(输入数 + N)</li>
+<li>列：current state、input、next state、output、FF 输入（FF 类型定了以后加）</li>
+<li>未使用的状态编码：在 K-map 里当 <strong>don&#x27;t care (X)</strong> 处理。</li>
+</ul>
+
+<p><strong>Step 4 状态编码（state assignment）</strong>：给每个状态分配二进制码。题目不指定时可自选，但一旦选了全程一致。</p>
+
+<p><strong>Step 5 选 FF 类型</strong>：D 最简单（D=Q*）；T 适合&quot;翻转&quot;；JK 最灵活（可用 X 化简）。题目指定就按规定；可混用（讲义例题就混用 D2、T1、J0/K0）。</p>
+
+<p><strong>Step 6 用激励表填 FF 输入列</strong>：对每一行，由 Q(t)→Q(t+1) 查激励表。</p>
+
+<p><strong>Step 7 K-map 化简</strong>：分别对每个 FF 输入和输出 Z 画 K-map，得最简 SOP。</p>
+
+<p><strong>Step 8 画电路</strong>：每个方程 → 与/或/非门 → 接到对应 FF 输入；输出 Z 单独画出。</p>
+
+<h3>3.2 例题 A：011010 序列检测器（Week 8 核心原题）</h3>
+
+<p><strong>题目</strong>：Design a circuit that detects the sequence <strong>011010</strong> using D, T, and JK FFs.</p>
+
+<blockquote>讲义 p.7 先用一个 1001 的波形说明序列检测器：X 与 Z 每个时钟一位，检测到就输出 1，且允许重叠（1001001 会检出两次）。011010 的状态定义就是&quot;已匹配的前缀&quot;。</blockquote>
+
+<p><strong>Step 1：Mealy 状态定义</strong>（状态 = 已匹配的前缀）</p>
+
+<table>
+<tr><th>状态</th><th>含义</th></tr>
+<tr><td>A</td><td>空（没匹配任何前缀）</td></tr>
+<tr><td>B</td><td>0</td></tr>
+<tr><td>C</td><td>01</td></tr>
+<tr><td>D</td><td>011</td></tr>
+<tr><td>E</td><td>0110</td></tr>
+<tr><td>F</td><td>01101</td></tr>
+</table>
+
+<p>转移表（输出 1 只在 F 收到 0、补全 011010 时）：</p>
+
+<table>
+<tr><th>状态</th><th>X=0</th><th>X=1</th></tr>
+<tr><td>A</td><td>B / 0</td><td>A / 0</td></tr>
+<tr><td>B</td><td>B / 0</td><td>C / 0</td></tr>
+<tr><td>C</td><td>B / 0</td><td>D / 0</td></tr>
+<tr><td>D</td><td>E / 0</td><td>A / 0</td></tr>
+<tr><td>E</td><td>B / 0</td><td>F / 0</td></tr>
+<tr><td>F</td><td><strong>B / 1</strong></td><td>D / 0</td></tr>
+</table>
+
+<p><strong>Step 2：FF 数</strong>：6 个状态 → 2^2 &lt; 6 ≤ 2^3 → <strong>N=3</strong>；行数 = 2^(3+1) = <strong>16</strong>；列数 = 1 输入 + 1 输出 + 3 current + 3 next + (D2 1 + T1 1 + J0/K0 2) = <strong>12</strong>。</p>
+
+<p><strong>Step 3/4：状态编码 + 二进制 state table</strong></p>
+
+<p>A=000, B=001, C=010, D=011, E=100, F=101（未用 110、111 → X）</p>
+
+<table>
+<tr><th>Q2</th><th>Q1</th><th>Q0</th><th>X</th><th>Q2*</th><th>Q1*</th><th>Q0*</th><th>Z</th><th>D2</th><th>T1</th><th>J0</th><th>K0</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>X</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>X</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td><strong>1</strong></td><td>0</td><td>0</td><td>X</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td></tr>
+</table>
+
+<p>（未使用的 1100、1101、1110、1111 四行全部 X）</p>
+
+<p><strong>Step 7：K-map 结果（已独立验证）</strong></p>
+
+<pre><code>D2 = Q2·Q0&#x27;·X + Q1·Q0·X&#x27;
+T1 = Q1·X&#x27; + Q0·X
+J0 = Q2 + Q1 + X&#x27;
+K0 = Q1 + Q2&#x27;·X
+Z  = Q2·Q0·X&#x27;        ← ⚠ 见下</code></pre>
+
+<p>⚠ <strong>讲义笔误提醒</strong>：slides 第 16、17 页把输出写成 <code>Z = Q2·Q0&#x27;·X</code>。但第 12 页的二进制状态表和状态图都明确：Z=1 在 <strong>F(101), X=0</strong> 这一行，因此正确方程是 <strong><code>Z = Q2·Q0·X&#x27;</code></strong>。不只方程错——p.16 的 Z K-map 也把 1 圈在了 <strong>100,1（E,1）</strong> 那一格（行 Q2Q1=10、列 Q0X=01），正确位置应是 <strong>101,0（F,0）</strong>，即行 10、列 10。考试遇到时，先按状态图/状态表推导，写出你的依据；若老师按旧课件批改，可指出这个矛盾。</p>
+
+<p><strong>Step 8 画电路</strong>：</p>
+<ul>
+<li>D2 的输入 = 一个与门 <code>Q2 Q0&#x27; X</code> + 一个与门 <code>Q1 Q0 X&#x27;</code>，再或起来 → D2 FF</li>
+<li>T1 = <code>Q1 X&#x27;</code> 与 <code>Q0 X</code> 或起来 → T1 FF</li>
+<li>J0 = <code>Q2 + Q1 + X&#x27;</code> → J0 端；K0 = <code>Q1 + Q2&#x27;X</code> → K0 端</li>
+<li>Z = <code>Q2 Q0 X&#x27;</code> 与门输出</li>
+<li>三个 FF 共用 CLK</li>
+</ul>
+
+<p><strong>Moore 版本（同样重要）</strong>：状态数 = 序列长度 + 1 = <strong>7 个</strong>（A 空、B 0、C 01、D 011、E 0110、F 01101、G 011010）。输出写在节点里：只有 G 的 Z=1，其余 0。N=3（7 ≤ 8，正好），状态表 16 行、1 个未用编码。转移：G --0--&gt; B，G --1--&gt; C；F --0--&gt; G；其余前缀转移同 Mealy。</p>
+
+<h3>3.3 例题 B：任意计数器（handout 原题）</h3>
+
+<p><strong>题目</strong>：3-bit counter 按 <code>0, 5, 2, 6, 1, 3</code> 循环；输入 X=1 正向、X=0 反向。</p>
+
+<p><strong>Step 1 状态图</strong>（6 个状态，输出就是状态本身，没有独立 Z）：</p>
+
+<table>
+<tr><th>状态</th><th>X=0（反向）</th><th>X=1（正向）</th></tr>
+<tr><td>000 (0)</td><td>011 (3)</td><td>101 (5)</td></tr>
+<tr><td>101 (5)</td><td>000 (0)</td><td>010 (2)</td></tr>
+<tr><td>010 (2)</td><td>101 (5)</td><td>110 (6)</td></tr>
+<tr><td>110 (6)</td><td>010 (2)</td><td>001 (1)</td></tr>
+<tr><td>001 (1)</td><td>110 (6)</td><td>011 (3)</td></tr>
+<tr><td>011 (3)</td><td>001 (1)</td><td>000 (0)</td></tr>
+</table>
+
+<p><strong>Step 2</strong>：6 状态 → 3 个 FF；行数 2^(1+3)=16；状态 100、111 不用 → X。</p>
+
+<p><strong>Step 3/5/6</strong>：选 <strong>D2、T1、D0</strong>（混用三种）。表（12 个有效行）：</p>
+
+<table>
+<tr><th>Q2 Q1 Q0</th><th>X</th><th>Next Q2* Q1* Q0*</th><th>D2</th><th>T1</th><th>D0</th></tr>
+<tr><td>0 0 0</td><td>0</td><td>0 1 1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0 0 0</td><td>1</td><td>1 0 1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1 0 1</td><td>0</td><td>0 0 0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1 0 1</td><td>1</td><td>0 1 0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0 1 0</td><td>0</td><td>1 0 1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0 1 0</td><td>1</td><td>1 1 0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1 1 0</td><td>0</td><td>0 1 0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1 1 0</td><td>1</td><td>0 0 1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0 0 1</td><td>0</td><td>1 1 0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0 0 1</td><td>1</td><td>0 1 1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0 1 1</td><td>0</td><td>0 0 1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0 1 1</td><td>1</td><td>0 0 0</td><td>0</td><td>1</td><td>0</td></tr>
+</table>
+
+<p><strong>Step 7 方程（已独立验证，与 handout 一致）</strong></p>
+
+<pre><code>D2 = Q2&#x27;·Q1&#x27;·Q0·X&#x27; + Q2&#x27;·Q0&#x27;·X + Q2&#x27;·Q1·Q0&#x27;
+T1 = Q2&#x27;·Q0 + Q2&#x27;·X&#x27; + Q2·X
+D0 = Q2&#x27;·Q1&#x27;·Q0&#x27; + Q2&#x27;·Q1·X&#x27; + Q2·Q1·X + Q2&#x27;·Q1&#x27;·X</code></pre>
+
+<p>答题技巧：</p>
+<ul>
+<li>状态转移&quot;一眼能看出&quot;（计数器就属于这种），<strong>可以跳过状态图直接列表</strong>。</li>
+<li>未用状态 100、111 的项在 K-map 里填 X，能大幅化简。</li>
+<li>用一行回代验证（如 000,1 → 101：D2=1、T1=0、D0=1 ✓）。</li>
+</ul>
+
+<h3>3.4 例题 C：3-bit 加/减计数器（slides 第 19–22 页，K-map 填空原题）</h3>
+
+<p><strong>题目</strong>：Use D FFs to design a 3-bit counter. X=1 时向上计数（000→111），X=0 时向下计数（111→000）。</p>
+
+<ul>
+<li>8 个状态、3 个 FF；行数 2^(1+3)=16；列数 = 1 输入 + 3 current + 3 next + 3 D = <strong>10</strong>（计数器无独立输出）。</li>
+<li>由于是 D FF，<strong>D2=Q2\*、D1=Q1\*、D0=Q0\</strong>*，即每个 FF 的 D 直接等于次态对应位。</li>
+</ul>
+
+<p>转移规律：X=1 时 +1，X=0 时 −1（模 8）；000 减 1 得 111，111 加 1 得 000。</p>
+
+<p>K-map 中的 1（行 Q2Q1 = 00,01,11,10；列 Q0X = 00,01,11,10）：</p>
+
+<table>
+<tr><th></th><th>列 00</th><th>列 01</th><th>列 11</th><th>列 10</th></tr>
+<tr><td>D2 row 00</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>D2 row 01</td><td></td><td></td><td>1</td><td></td></tr>
+<tr><td>D2 row 11</td><td>1</td><td>1</td><td></td><td>1</td></tr>
+<tr><td>D2 row 10</td><td></td><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<table>
+<tr><th></th><th>列 00</th><th>列 01</th><th>列 11</th><th>列 10</th></tr>
+<tr><td>D1 row 00</td><td>1</td><td></td><td>1</td><td></td></tr>
+<tr><td>D1 row 01</td><td></td><td>1</td><td></td><td>1</td></tr>
+<tr><td>D1 row 11</td><td></td><td>1</td><td></td><td>1</td></tr>
+<tr><td>D1 row 10</td><td>1</td><td></td><td>1</td><td></td></tr>
+</table>
+
+<p>D0：所有行在列 00、01（即 Q0=0）处都为 1。</p>
+
+<p><strong>化简结果（已验证）</strong></p>
+
+<pre><code>D0 = Q0&#x27;
+D1 = Q1&#x27;·Q0&#x27;·X&#x27; + Q1&#x27;·Q0·X + Q1·Q0&#x27;·X + Q1·Q0·X&#x27;
+   = Q1 XNOR Q0 XNOR X          （三输入同或，更好记）
+D2 = Q2·Q1&#x27;·Q0 + Q2·Q1·X&#x27; + Q2·Q0&#x27;·X + Q2&#x27;·Q1&#x27;·Q0&#x27;·X&#x27; + Q2&#x27;·Q1·Q0·X
+   = Q2 ⊕ ( X·Q1·Q0 + X&#x27;·Q1&#x27;·Q0&#x27; )   （等价写法，检查用）</code></pre>
+
+<p><strong>秒懂规律</strong>（记不住方程时现场推）：</p>
+<ul>
+<li>最低位 Q0：每拍必翻转 → <code>D0 = Q0&#x27;</code></li>
+<li>Q1：当 Q0 与&quot;计数方向&quot;一致时翻转（X=1 且 Q0=1，或 X=0 且 Q0=0）→ 翻转条件 = <code>Q0 XNOR X</code>，所以 <code>D1 = Q1 ⊕ (Q0 XNOR X) = Q1 XNOR Q0 XNOR X</code></li>
+<li>Q2：当低两位全 1 且向上，或全 0 且向下时翻转 → <code>T2 = X·Q1·Q0 + X&#x27;·Q1&#x27;·Q0&#x27;</code>，<code>D2 = Q2 ⊕ T2</code></li>
+</ul>
+
+<h3>3.5 设计题答题模板（照抄结构就有步骤分）</h3>
+
+<ol>
+<li><strong>State diagram</strong>：画图，标清输入/输出（Mealy 在边、Moore 在节点）</li>
+<li><strong>Number of FFs</strong>：写 <code>2^(N-1) &lt; S ≤ 2^N → N = ...</code></li>
+<li><strong>State table</strong>：写行数/列数公式，列表</li>
+<li><strong>State assignment</strong>：写明每个状态的编码</li>
+<li><strong>FF selection</strong>：写&quot;使用 D/T/JK（可混用）&quot;</li>
+<li><strong>Excitation table</strong>：画/写激励表，填 FF 输入列</li>
+<li><strong>K-map</strong>：每个 FF 输入一张图，圈组，写最简 SOP</li>
+<li><strong>Circuit</strong>：按方程画门电路</li>
+</ol>
+
+<h3>3.6 K-map 速成（4 变量，考试够用）</h3>
+
+<ul>
+<li>行/列都按 <strong>Gray 码</strong>：00, 01, 11, 10。</li>
+<li>圈组大小 1、2、4、8；可跨边界（环绕）；X 可以当 1 圈。</li>
+<li>每组对应一个乘积项：组内<strong>不变的变量</strong>保留（值为 1 写原变量，0 写反变量），变化的变量消掉。</li>
+<li>只做 <strong>SOP</strong>（与项再或），不需要 POS。</li>
+<li>检查：每个 1 至少被圈一次；圈尽量大；圈的个数尽量少。</li>
+</ul>
+
+<hr/>
+
+<h2>4. 考前 30 分钟速记卡</h2>
+
+<h3>三张表</h3>
+
+<table>
+<tr><th>D</th><th>Q*</th><th></th><th>T</th><th>Q*</th><th></th><th>J K</th><th>Q*</th></tr>
+<tr><td>0</td><td>0</td><td></td><td>0</td><td>Q</td><td></td><td>0 0</td><td>Q</td></tr>
+<tr><td>1</td><td>1</td><td></td><td>1</td><td>Q&#x27;</td><td></td><td>0 1</td><td>0</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1 0</td><td>1</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1 1</td><td>Q&#x27;</td></tr>
+</table>
+
+<p>激励：<code>D=Q*</code>；<code>T=Q⊕Q*</code>；JK：<code>0→0:0X</code>、<code>0→1:1X</code>、<code>1→0:X1</code>、<code>1→1:X0</code></p>
+
+<h3>公式</h3>
+
+<pre><code>行数 = 2^(输入数 + FF数)
+列数 = 输入 + 输出 + 2×FF + FF输入端子(D/T:1, JK:2)
+节点数 = 2^FF数        每节点出边 = 2^输入数
+FF数: 2^(N-1) &lt; 状态数 ≤ 2^N</code></pre>
+
+<h3>两个流程</h3>
+
+<p><strong>分析</strong>：写方程 → 数行 → 填表（左 Q/X，中 FF 输入，右次态/Z）→ 画图 → 判 Mealy/Moore</p>
+<p><strong>设计</strong>：定义状态 → 算 N → 列表 → 编码 → 选 FF → 激励表 → K-map → 画电路</p>
+
+<h3>四个原题答案（背下来）</h3>
+
+<pre><code>W7 分析原题（JK 电路，2 FF, 1 输入）:
+Z = Q1Q0X   J1 = Q0X&#x27;   K1 = Q0+X   J0 = Q1+X   K0 = X&#x27;
+状态表: 00,0→00,0  00,1→01,0  01,0→10,0  01,1→01,0
+        10,0→11,0  10,1→01,0  11,0→00,0  11,1→01,1
+功能: 检测 1001（重叠）；Z=1 在 11,1 这条边 → Mealy
+波形原题: 三个下降沿输入 1,0,1，Q 初值 1 → QD 1,1,0,1；QT 1,0,0,1
+
+检测 011010（Mealy, 6 态, A..F=000..101）:
+D2 = Q2Q0&#x27;X + Q1Q0X&#x27;
+T1 = Q1X&#x27; + Q0X
+J0 = Q2 + Q1 + X&#x27;
+K0 = Q1 + Q2&#x27;X
+Z  = Q2Q0X&#x27;   （讲义误写 Q2Q0&#x27;X）
+Moore 版：7 态，输出在 G
+
+任意计数 0,5,2,6,1,3（D2,T1,D0）:
+D2 = Q2&#x27;Q1&#x27;Q0X&#x27; + Q2&#x27;Q0&#x27;X + Q2&#x27;Q1Q0&#x27;
+T1 = Q2&#x27;Q0 + Q2&#x27;X&#x27; + Q2X
+D0 = Q2&#x27;Q1&#x27;Q0&#x27; + Q2&#x27;Q1X&#x27; + Q2Q1X + Q2&#x27;Q1&#x27;X
+
+3-bit 加/减计数器（全 D）:
+D0 = Q0&#x27;
+D1 = Q1 XNOR Q0 XNOR X
+D2 = Q2Q1&#x27;Q0 + Q2Q1X&#x27; + Q2Q0&#x27;X + Q2&#x27;Q1&#x27;Q0&#x27;X&#x27; + Q2&#x27;Q1Q0X</code></pre>
+
+<hr/>
+
+<h2>5. 冲刺计划</h2>
+
+<h3>还有 3 小时</h3>
+
+<table>
+<tr><th>时间</th><th>做什么</th></tr>
+<tr><td>0:00–0:20</td><td>读 §1、§2.1、§2.3，背三张表</td></tr>
+<tr><td>0:20–0:50</td><td>手推 §2.4 JK 例题（盖住答案自己填表）</td></tr>
+<tr><td>0:50–1:30</td><td>读 §3.1–3.2，手推 011010 检测器（重点：状态定义、激励表、K-map）</td></tr>
+<tr><td>1:30–2:00</td><td>手推 §3.3 任意计数器 + §3.4 加/减计数器 K-map</td></tr>
+<tr><td>2:00–2:40</td><td>做《模拟卷》，对答案，错题回看对应小节</td></tr>
+<tr><td>2:40–3:00</td><td>只看 §4 速记卡 + §3.6 K-map 规则</td></tr>
+</table>
+
+<h3>只有 1 小时</h3>
+
+<ol>
+<li>背 §4 速记卡（10 分钟）</li>
+<li>看 §2.4 和 §3.2 两张完整表（20 分钟）</li>
+<li>自己重画 011010 检测器的状态图 + 写 5 个方程（15 分钟）</li>
+<li>看 §3.4 加/减计数器 K-map 1 的位置和方程（10 分钟）</li>
+<li>考场策略过一遍（5 分钟）</li>
+</ol>
+
+<hr/>
+
+<h2>6. 考场策略</h2>
+
+<ol>
+<li><strong>先写公式再算</strong>：行数/列数/FF 数公式写出来，即使算错也有步骤分。</li>
+<li><strong>表格画大一点</strong>：state table 一行一行填，next state 用特性表；不要跳步。</li>
+<li><strong>K-map 画变量顺序</strong>：行 Q2Q1、列 Q0X 标清楚，圈组用不同笔迹。</li>
+<li><strong>方程写完回代一行</strong>：挑一行代进方程验证，能抓 90% 的低级错误。</li>
+<li><strong>Mealy/Moore 判断</strong>：输出是否依赖输入？依赖就是 Mealy。</li>
+<li><strong>未用状态写 X</strong>：K-map 里 X 是朋友，但状态表里未用行要注明 don&#x27;t care。</li>
+<li><strong>波形题标边沿</strong>：先在 CLK 上打 ↓，再逐点算，Q 在边沿之间保持水平。</li>
+<li><strong>不会的题写流程</strong>：写出&quot;下一步该做什么&quot;也能拿分；不要留空。</li>
+<li><strong>量纲检查</strong>：2 个 FF 却有 5 个状态 → 一定错了。</li>
+<li><strong>原题优先</strong>：讲师出 quiz 很可能复用 lecture 例题（1001 分析电路、011010 检测器、加/减计数器、任意计数器），把这几题的图表和方程背熟。</li>
+</ol>
+
+<hr/>
+
+<blockquote>配套文件：《模拟卷》（先做后对答案）、《速记卡》（打印/截图）。</blockquote>
+</body></html>

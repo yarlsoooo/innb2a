@@ -1,0 +1,20 @@
+// ============================================================================
+// Eq16.hdl - signed/bitwise equality test for 16-bit values
+//
+// a = b  <=>  NOT (a < b)  AND  NOT (b < a)     (valid for signed comparison,
+// because the "<" relation on all 16-bit patterns is a total order).
+//
+//   a, b : 16-bit operands
+//   eq   : 1 if the two buses are identical, else 0
+// ============================================================================
+
+CHIP Eq16 {
+    IN a[16], b[16];
+    OUT eq;
+
+    PARTS:
+    Less16(a=a, b=b, less=aLessB);
+    Less16(a=b, b=a, less=bLessA);
+    Or(a=aLessB, b=bLessA, out=notEqual);
+    Not(in=notEqual, out=eq);
+}
