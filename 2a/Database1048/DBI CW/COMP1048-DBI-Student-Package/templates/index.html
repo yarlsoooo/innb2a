@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% set active_page = 'index' %}
+
+{% block content %}
+  <div class="row align-items-center justify-content-center">
+    <div class="col-lg-5 col-md-6 col-sm-12 mb-4 mb-md-0">
+      <img src="{{ url_for('static', filename='img/cover.jpeg') }}" class="img-fluid w-100" alt="iMusic cover image">
+    </div>
+    <div class="col-lg-5 col-md-6 col-sm-12">
+      <div class="p-4 p-lg-5 bg-light rounded h-100">
+        <h1 class="display-6">iMusic Staff Order System</h1>
+        <hr class="my-4">
+        <p>Use this system to import orders from a CSV file and to search and review the invoices that have been recorded.</p>
+        <p>
+          <a href="/import/" class="btn btn-primary me-2">Import orders</a>
+          <a href="/invoices/" class="btn btn-outline-secondary">Browse invoices</a>
+        </p>
+        <p class="text-danger mb-0 small">The system is under active development!</p>
+      </div>
+    </div>
+  </div>
+{% endblock %}

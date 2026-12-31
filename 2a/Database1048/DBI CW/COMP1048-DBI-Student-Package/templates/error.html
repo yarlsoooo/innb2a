@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Error{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">Error</h1>
+  {% for message in messages %}
+    <div class="alert alert-danger" role="alert">{{ message }}</div>
+  {% endfor %}
+  <a href="/" class="btn btn-primary">Return to the home page</a>
+{% endblock %}

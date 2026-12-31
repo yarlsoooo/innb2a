@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Import Orders{% endblock %}
+{% set active_page = 'import' %}
+
+{% block content %}
+  <h1 class="mb-4">Import Orders</h1>
+
+  <div class="alert alert-info" role="alert">
+    <p>
+      Upload a CSV file describing one or more orders. The file must have a header row with the columns
+      <code>OrderRef</code>, <code>CustomerId</code>, <code>TrackId</code> and <code>Quantity</code>
+      (in any order). Rows that share an <code>OrderRef</code> belong to the same invoice.
+    </p>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Upload Orders</h3>
+        </div>
+        <div class="card-body">
+          <form action="/import/" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="fileUpload" class="form-label">Choose a CSV File</label>
+              <input
+                class="form-control"
+                type="file"
+                id="fileUpload"
+                name="file"
+                accept=".csv"
+                required
+              >
+              <div class="form-text">
+                Upload a CSV file containing OrderRef, CustomerId, TrackId and Quantity columns.
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Upload and Import</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
